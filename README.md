@@ -1,0 +1,99 @@
+# Surva
+
+**Native Python surrogate variable analysis.** Surva estimates hidden nuisance
+covariates while protecting effects specified in a biological model. It implements
+the iterative reweighted SVA algorithm, supervised SVA, the `svaseq` moderated-log
+path, and Buja–Eyuboglu permutation dimension estimation.
+
+Version **0.1.0a1** is an early, bounded implementation adapted from
+[Bioconductor sva 3.60.0](https://bioconductor.org/packages/sva/). It has numerical
+comparisons against real R output on committed synthetic fixtures; that evidence
+does not establish equivalence for all datasets or replace scientific validation.
+See the [support matrix](docs/support.md) and [validation evidence](docs/validation.md).
+
+## Install
+
+Python 3.11 or newer is required. From a checkout:
+
+```bash
+python -m pip install .
+```
+
+Runtime dependencies are NumPy and SciPy. R is used only to regenerate reference
+fixtures. This repository does not claim a PyPI release is available.
+
+## Use
+
+```python
+import numpy as np
+from surva import sva
+
+# expression: finite dense matrix with FEATURES in rows, SAMPLES in columns.
+# condition: one numeric treatment indicator per sample, in the same order.
+model = np.column_stack([np.ones(expression.shape[1]), condition])
+null_model = model[:, :1]
+
+fit = sva(expression, model, null_model, n_sv=2)
+augmented_model = np.column_stack([model, fit.sv])
+```
+
+`fit.sv` has shape `(samples, n_sv)`. Include these covariates in a downstream
+model appropriate to the assay. Surva does not return a “batch-corrected” matrix.
+Surrogate signs are arbitrary; compare subspaces, not signed vectors. Sample and
+feature identifiers are positional: align them before passing arrays.
+
+Run [the complete synthetic example](examples/quickstart.py):
+
+```bash
+python examples/quickstart.py
+```
+
+For a nonnegative assay matrix use `svaseq(counts, model, null_model, n_sv=2)`;
+this applies `log(counts + 1)` before SVA. It does not normalize library sizes.
+For supervised SVA, pass `controls=probabilities`, one value per feature in
+`[0, 1]`; 1 identifies a negative control expected to reflect nuisance variation.
+Controls multiply the data directly, as in upstream `ssva`.
+
+If `n_sv` is omitted, Surva uses the permutation estimator with 20 permutations
+and a reproducible NumPy seed of 0. For an auditable estimate:
+
+```python
+from surva import estimate_n_sv
+
+estimate = estimate_n_sv(expression, model, n_permutations=100, seed=42)
+fit = sva(expression, model, null_model, n_sv=estimate.n_sv)
+```
+
+A fixed NumPy seed does not reproduce R's random draws. Shared explicit
+permutation schedules are supported for cross-language validation.
+
+## Scope and interpretation
+
+Models must be full rank and nested, with an intercept in the null model and
+positive residual degrees of freedom after adding surrogates. Filter constant
+features before IRW. Missing values, sparse inputs, unsupported methods and
+degenerate weighted fits are rejected. Surva cannot identify confounded
+biological and nuisance effects from a design that does not distinguish them.
+
+The package does not implement ComBat, ComBat-seq, frozen SVA, two-step SVA,
+Leek dimension estimation, feature filtering, or a full Bioconductor object/API
+layer. Existing Python tools already cover some related functionality; see
+[alternatives and provenance](docs/provenance.md).
+
+## Development and attribution
+
+```bash
+python -m pip install -e '.[dev]'
+pytest -q
+ruff check .
+python reference/measure.py
+python -m build
+```
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before extending numerical scope.
+Surva is **GPL-3.0-or-later**: its SVA adaptation includes Artistic-2.0 upstream
+work, and its R stats numerical adaptation includes GPL-2.0-or-later upstream
+work. [NOTICE.md](NOTICE.md) records attribution and modifications; complete
+license texts are included. Surva is an independent PyRverse project and does
+not imply upstream endorsement.
+

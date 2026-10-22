@@ -1,0 +1,64 @@
+{
+  "python": "3.12.10",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "reference": {
+    "R": "4.6.1",
+    "packages": {
+      "sva": "3.60.0",
+      "mgcv": "1.9.4",
+      "genefilter": "1.94.0",
+      "BiocParallel": "1.46.0",
+      "jsonlite": "2.0.0"
+    },
+    "upstream_commit": "87a4798db8134fd0952a516489dd555545a92d36",
+    "method": "Synthetic data; direct calls to sva, svaseq, f.pvalue, num.sv and edge.lfdr",
+    "rng": "R Mersenne-Twister, Inversion, Rejection; explicit seeds in generate.R"
+  },
+  "metrics": {
+    "irw_one": {
+      "max_projector_absolute_difference": 7.099560522805248e-11,
+      "max_subspace_angle_radians": 4.103360238778988e-10,
+      "max_pprob_gam_absolute_difference": 1.1793263698933742e-08,
+      "max_pprob_b_absolute_difference": 1.200545618473825e-08
+    },
+    "irw_two": {
+      "max_projector_absolute_difference": 1.5737295841478094e-10,
+      "max_subspace_angle_radians": 7.952085444443593e-10,
+      "max_pprob_gam_absolute_difference": 7.683192415619544e-09,
+      "max_pprob_b_absolute_difference": 1.1699846425017313e-08
+    },
+    "supervised": {
+      "max_projector_absolute_difference": 4.718447854656915e-16,
+      "max_subspace_angle_radians": 8.392810861078715e-16,
+      "max_pprob_gam_absolute_difference": 0.0
+    },
+    "svaseq": {
+      "max_projector_absolute_difference": 1.4340582887850672e-10,
+      "max_subspace_angle_radians": 4.498493057539435e-10,
+      "max_pprob_gam_absolute_difference": 5.4365936197342535e-09,
+      "max_pprob_b_absolute_difference": 1.929385429200181e-08
+    },
+    "f_test": {
+      "max_pvalue_absolute_difference": 1.252442594079639e-12
+    },
+    "local_fdr": {
+      "max_absolute_difference": 1.712194319658522e-08
+    },
+    "dimension": {
+      "python": 2,
+      "R": 2,
+      "max_permutation_statistic_absolute_difference": 2.636779683484747e-16
+    }
+  },
+  "fixture_sha256": {
+    "dimension.json": "c5e4c3f50f4e2952fc22bf3d52373815ba08601fc29e5e721f09623bbc2479e9",
+    "f_test.json": "01a29e9c942f1841c23acb37957e30e8369617b16951ca033da959f3fb63a511",
+    "irw_one.json": "d29a0522ef58db6f8baf7963b060e82d30707b16c6d94c32b1d965736bfd50eb",
+    "irw_two.json": "e148746085a6a8e1166ac7797aac4056deb9d8547ad99859f842984dba94604c",
+    "local_fdr.json": "251e22ee0039cd8dc31f9b0f5450c66d2dcf9231e7d9224215e9e57931ead26d",
+    "provenance.json": "917aa2ee9b65804d853f211649815416ee83ff946636d365f9961e5c4793dd1c",
+    "supervised.json": "0c3fc1622750ed45e7d5a49783db76246b6a76ca3607aacfaa7ac7ecae39a1ae",
+    "svaseq.json": "5773b5476f3cb3b763d8345413c47cd7f1bb6074930ccd67c1199a9cc464807f"
+  }
+}

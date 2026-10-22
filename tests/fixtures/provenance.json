@@ -1,0 +1,1 @@
+{"R":"4.6.1","packages":{"sva":"3.60.0","mgcv":"1.9.4","genefilter":"1.94.0","BiocParallel":"1.46.0","jsonlite":"2.0.0"},"upstream_commit":"87a4798db8134fd0952a516489dd555545a92d36","method":"Synthetic data; direct calls to sva, svaseq, f.pvalue, num.sv and edge.lfdr","rng":"R Mersenne-Twister, Inversion, Rejection; explicit seeds in generate.R"}
