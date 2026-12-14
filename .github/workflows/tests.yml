@@ -21,3 +21,21 @@ jobs:
       - run: pytest -q
       - run: python examples/quickstart.py
       - run: python -m build
+      - name: Test installed wheel and source archive
+        shell: bash
+        run: |
+          python -u tests/check_distributions.py 2>&1 | tee "$RUNNER_TEMP/distributions.log"
+      - name: Test minimum runtime dependencies
+        if: matrix.python-version == '3.11'
+        shell: bash
+        run: |
+          python -u tests/check_distributions.py --minimum 2>&1 | tee "$RUNNER_TEMP/minimum.log"
+      - name: Retain installation logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: install-logs-${{ matrix.python-version }}
+          path: |
+            ${{ runner.temp }}/distributions.log
+            ${{ runner.temp }}/minimum.log
+          if-no-files-found: warn
