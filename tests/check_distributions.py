@@ -1,0 +1,119 @@
+"""Inspect a local build and exercise each artifact in its own clean environment."""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import tarfile
+import tempfile
+import tomllib
+import venv
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+VERSION = PROJECT["version"]
+BASE = f"surva-{VERSION}"
+LICENSES = {"LICENSE", "NOTICE.md", "LICENSES/Artistic-2.0.txt", "LICENSES/GPL-2.0.txt"}
+LOCAL_PATH = re.compile(
+    rb"(?i)(?:/(?:Users|home|private/tmp|tmp|var/folders)/|[a-z]:[\\/]Users[\\/])"
+)
+
+
+def expected_files(wheel: bool) -> dict[str, Path | None]:
+    """Map archive names to source files. Only build metadata is generated."""
+    modules = list((ROOT / "src/surva").glob("*.py"))
+    if wheel:
+        info = f"{BASE}.dist-info"
+        return {
+            **{f"surva/{p.name}": p for p in modules},
+            **{f"{info}/licenses/{name}": ROOT / name for name in LICENSES},
+            **{f"{info}/{name}": None for name in ("METADATA", "WHEEL", "RECORD")},
+        }
+
+    # Only the documented synthetic data belong in the source distribution.
+    report = json.loads((ROOT / "docs/validation-results.json").read_text())
+    names = LICENSES | {
+        ".gitattributes",
+        ".gitignore",
+        ".github/workflows/tests.yml",
+        "CONTRIBUTING.md",
+        "README.md",
+        "pyproject.toml",
+        "docs/validation-results.json",
+        "examples/quickstart.py",
+        "reference/generate.R",
+        "reference/measure.py",
+    }
+    for name, digest in report["fixture_sha256"].items():
+        fixture = f"tests/fixtures/{name}"
+        if hashlib.sha256((ROOT / fixture).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Fixture differs from the validation report: {name}")
+        names.add(fixture)
+    files = [ROOT / name for name in names] + modules
+    files.extend(ROOT.glob("docs/*.md"))
+    files.extend(ROOT.glob("tests/*.py"))
+    return {
+        f"{BASE}/PKG-INFO": None,
+        **{f"{BASE}/{p.relative_to(ROOT).as_posix()}": p for p in files},
+    }
+
+
+def check_contents(contents: dict[str, bytes], expected: dict[str, Path | None]) -> None:
+    if contents.keys() != expected.keys():
+        missing = sorted(expected.keys() - contents.keys())
+        extra = sorted(contents.keys() - expected.keys())
+        raise ValueError(f"Missing files: {missing}, unexpected files: {extra}")
+    for name, source in expected.items():
+        data = contents[name]
+        if LOCAL_PATH.search(data) or bytes(ROOT) in data:
+            raise ValueError(f"Machine-specific path in {name}")
+        if source is not None and data != source.read_bytes():
+            raise ValueError(f"Content differs from checkout: {name}")
+
+
+def inspect_archive(path: Path) -> None:
+    wheel = path.suffix == ".whl"
+    if wheel:
+        with zipfile.ZipFile(path) as archive:
+            contents = {item.filename: archive.read(item) for item in archive.infolist()}
+            if len(contents) != len(archive.infolist()):
+                raise ValueError("Duplicate wheel entry")
+    else:
+        with tarfile.open(path) as archive:
+            contents = {}
+            for item in archive:
+                if not item.isfile() or item.name in contents:
+                    raise ValueError(f"Unexpected archive entry: {item.name}")
+                contents[item.name] = archive.extractfile(item).read()
+    check_contents(contents, expected_files(wheel))
+    print(f"Verified {len(contents)} files in {path.name}", flush=True)
+
+
+def smoke_test(path: Path, pins: list[str]) -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        env = Path(tmp) / "env"
+        venv.create(env, with_pip=True)
+        python = env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        subprocess.run([python, "-Im", "pip", "install", path, *pins], cwd=tmp, check=True)
+        subprocess.run([python, "-Im", "pip", "check"], cwd=tmp, check=True)
+        subprocess.run([python, "-I", ROOT / "tests/installed.py", VERSION], cwd=tmp, check=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--minimum", action="store_true", help="Pin the declared dependency floors")
+    args = parser.parse_args()
+    pins = []
+    if args.minimum:
+        for requirement in PROJECT["dependencies"]:
+            if not re.fullmatch(r"[\w.-]+>=[\d.]+", requirement):
+                raise ValueError(f"Expected a simple dependency floor: {requirement}")
+            pins.append(requirement.replace(">=", "=="))
+    for suffix in ("-py3-none-any.whl", ".tar.gz"):
+        artifact = ROOT / "dist" / (BASE + suffix)
+        inspect_archive(artifact)
+        smoke_test(artifact, pins)
