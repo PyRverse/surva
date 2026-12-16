@@ -46,6 +46,8 @@ def expected_files(wheel: bool) -> dict[str, Path | None]:
         "docs/validation-results.json",
         "reference/stress.R",
         "reference/stress.py",
+        "reference/trace_low.py",
+        "docs/low-trace.csv",
         "docs/stress.csv",
         "examples/quickstart.py",
         "reference/generate.R",
