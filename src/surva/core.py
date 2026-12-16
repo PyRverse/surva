@@ -211,7 +211,7 @@ def sva(data, model, null_model=None, *, n_sv=None, method="irw", controls=None,
         weighted = data * weights[:, None]
         weighted = weighted[~np.all(weighted == 0, axis=1)]
         weighted = weighted - weighted.mean(axis=1, keepdims=True)
-        if np.linalg.matrix_rank(weighted) < n_sv:
+        if weighted.shape[0] < n_sv or np.linalg.matrix_rank(weighted) < n_sv:
             raise ValueError("controls provide fewer independent surrogate directions than n_sv")
         return SVAResult(_right_vectors(weighted, n_sv), weights.copy(), None,
                          n_sv, method, 0)

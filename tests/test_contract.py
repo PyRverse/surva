@@ -150,3 +150,19 @@ def test_f_test_constant_feature_rejected(experiment):
     with pytest.raises(ValueError, match="constant"):
         f_pvalues(np.ones_like(data), model, null)
 
+
+def test_empty_weighted_controls_do_not_require_matrix_rank(experiment, monkeypatch):
+    # NumPy 1.26 cannot reduce the singular values of a zero-row matrix.
+    matrix_rank = np.linalg.matrix_rank
+
+    def nonempty_rank(matrix):
+        assert matrix.shape[0] > 0
+        return matrix_rank(matrix)
+
+    monkeypatch.setattr(np.linalg, "matrix_rank", nonempty_rank)
+    controls = np.zeros(experiment[0].shape[0])
+    with pytest.raises(ValueError, match="controls provide fewer"):
+        sva(*experiment, n_sv=1, controls=controls)
+    result = sva(*experiment, n_sv=0, controls=controls)
+    assert result.sv.shape == (experiment[0].shape[1], 0)
+    np.testing.assert_array_equal(result.pprob_gam, controls)
