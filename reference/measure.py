@@ -44,30 +44,6 @@ dimension = estimate_n_sv(ref["data"], ref["model"], permutations=ref["permutati
 results["dimension"] = {"python": dimension.n_sv, "R": ref["n_sv"],
                          "max_permutation_statistic_absolute_difference": float(np.max(np.abs(
                              dimension.permuted - ref["permuted"])))}
-auto = json.loads((fixtures / "automatic.json").read_text())
-for name, case in auto["cases"].items():
-    data = np.asarray(ref["data"])
-    m, n = data.shape
-    if name == "zero":
-        data = np.eye(n)[np.arange(m) % n]
-    options = {}
-    if name == "controls":
-        options["controls"] = np.resize([1, 0, 0.5, 0], m)
-    if name == "moderated":
-        data = np.rint(10 * data.clip(min=0))
-        options["constant"] = 2.5
-    method = svaseq if name == "moderated" else sva
-    fit = method(data, ref["model"], auto["null_model"],
-                 permutations=ref["permutations"], **options)
-    metrics = {"python": fit.n_sv, "R": case["n_sv"],
-               "max_projector_absolute_difference": float(np.max(np.abs(
-                   fit.sv @ fit.sv.T - case["projector"]))),
-               "max_pprob_gam_absolute_difference": float(np.max(np.abs(
-                   fit.pprob_gam - case["gamma"])))}
-    if case["biology"] is not None:
-        metrics["max_pprob_b_absolute_difference"] = float(np.max(np.abs(
-            fit.pprob_b - case["biology"])))
-    results["automatic_" + name] = metrics
 report = {
     "python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__,
     "reference": json.loads((fixtures / "provenance.json").read_text()),

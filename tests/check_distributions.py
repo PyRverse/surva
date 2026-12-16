@@ -48,8 +48,12 @@ def expected_files(wheel: bool) -> dict[str, Path | None]:
         "reference/generate.R",
         "reference/measure.py",
         "reference/automatic.R",
+        "reference/measure_automatic.py",
+        "docs/automatic-results.json",
     }
-    for name, digest in report["fixture_sha256"].items():
+    automatic = json.loads((ROOT / "docs/automatic-results.json").read_text())
+    digests = {**report["fixture_sha256"], **automatic["fixture_sha256"]}
+    for name, digest in digests.items():
         fixture = f"tests/fixtures/{name}"
         if hashlib.sha256((ROOT / fixture).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Fixture differs from the validation report: {name}")
