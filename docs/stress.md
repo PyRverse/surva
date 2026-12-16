@@ -22,3 +22,24 @@ errors (sample SD divided by square root of successful runs), target 0.05
 or less. Keep failures and warnings. The diagnostics measure sensitivity
 and marginal false positives in this generator. They cannot establish
 causal interpretation of the protected effect.
+
+Run `python reference/stress.py fresh-output` with the pinned R installation
+on PATH. Compare stress.csv with the [observed runs](stress.csv). The script
+exits 1 for discrepancies. Use a new destination to preserve earlier runs.
+
+All 20 partial, tied and tiny cases per scenario passed. Maximum projector
+errors were 6.18e-10, 3.34e-16 and 6.11e-16 or less. Both tools rejected
+all 20 deficient inputs. The R errors are preserved in the CSV.
+**Low-count projector comparisons failed** at seeds 75108 and 75111
+(1.59e-6 and 6.62e-7 approximately). The original 1e-7 gate remains.
+
+| Case | Mean null positive rate ± MCSE | Mean sensitivity ± MCSE |
+| --- | --- | --- |
+| Partial | 0.0791 ± 0.0113 | 0.8200 ± 0.0146 |
+| Low | 0.0484 ± 0.0038 | 0.2925 ± 0.0190 |
+
+Both tools had the same rates over all 20 fits per case, including the
+two discrepancies. All precision targets passed. Partial confounding raised
+the observed false positive rate above nominal. The low-count construction
+scales the latent linear predictor by 0.4 before exponentiation. Differences
+in sensitivity therefore cannot be attributed to depth alone.
