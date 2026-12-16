@@ -44,10 +44,10 @@ def expected_files(wheel: bool) -> dict[str, Path | None]:
         "README.md",
         "pyproject.toml",
         "docs/validation-results.json",
-        "reference/automatic.R",
         "examples/quickstart.py",
         "reference/generate.R",
         "reference/measure.py",
+        "reference/automatic.R",
     }
     for name, digest in report["fixture_sha256"].items():
         fixture = f"tests/fixtures/{name}"
