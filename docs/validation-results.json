@@ -49,9 +49,36 @@
       "python": 2,
       "R": 2,
       "max_permutation_statistic_absolute_difference": 2.636779683484747e-16
+    },
+    "automatic_irw": {
+      "python": 2,
+      "R": 2,
+      "max_projector_absolute_difference": 1.245345770950479e-10,
+      "max_pprob_gam_absolute_difference": 1.8592473116640917e-09,
+      "max_pprob_b_absolute_difference": 8.35818503297503e-09
+    },
+    "automatic_zero": {
+      "python": 0,
+      "R": 0,
+      "max_projector_absolute_difference": 0.0,
+      "max_pprob_gam_absolute_difference": 0.0
+    },
+    "automatic_moderated": {
+      "python": 2,
+      "R": 2,
+      "max_projector_absolute_difference": 7.842479998743102e-10,
+      "max_pprob_gam_absolute_difference": 3.43957440307463e-09,
+      "max_pprob_b_absolute_difference": 7.968514847966901e-09
+    },
+    "automatic_controls": {
+      "python": 2,
+      "R": 2,
+      "max_projector_absolute_difference": 6.938893903907228e-16,
+      "max_pprob_gam_absolute_difference": 0.0
     }
   },
   "fixture_sha256": {
+    "automatic.json": "a1df57e56c03d78a0b30ad243818d78ff188f38e69e9b1c4fb58996980d94d32",
     "dimension.json": "c5e4c3f50f4e2952fc22bf3d52373815ba08601fc29e5e721f09623bbc2479e9",
     "f_test.json": "01a29e9c942f1841c23acb37957e30e8369617b16951ca033da959f3fb63a511",
     "irw_one.json": "d29a0522ef58db6f8baf7963b060e82d30707b16c6d94c32b1d965736bfd50eb",
@@ -60,5 +87,10 @@
     "provenance.json": "917aa2ee9b65804d853f211649815416ee83ff946636d365f9961e5c4793dd1c",
     "supervised.json": "0c3fc1622750ed45e7d5a49783db76246b6a76ca3607aacfaa7ac7ecae39a1ae",
     "svaseq.json": "5773b5476f3cb3b763d8345413c47cd7f1bb6074930ccd67c1199a9cc464807f"
+  },
+  "automatic_run": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
   }
 }

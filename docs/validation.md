@@ -62,3 +62,26 @@ on every density. R's RNG and upstream rank-rounding corner case are intentional
 not reproduced. Further validation should expand these regimes before expanding
 the scientific claims.
 
+
+## Selection through the final fit
+
+Run `Rscript --vanilla reference/automatic.R` after generating the base fixtures,
+then `python reference/measure.py` and `python -m pytest -q tests/test_automatic.py`.
+The generator checks all 12 row-wise schedules against seed 310828 in R 4.6.1
+and calls sva 3.60.0's num.sv before fitting the selected dimension. This
+keeps permutation count separate from five IRW iterations. Use the same
+zero-based schedule via `sva(..., permutations=schedule)` or `svaseq`.
+An explicit dimension and schedule together raise an error.
+
+The 160 by 20 input has a balanced two-group full design and intercept-only
+null. The integer rank is two. The rank convention in the support matrix avoids
+rounding an almost-integer hat trace upward. Require exact monotonized BE
+probabilities (cumulative exceedance counts divided by 12) and dimension.
+IRW, log(count + 2.5) and supervised fits selected two. Controls affect
+the final fit only. Maximum projector error was 7.85e-10 or less and maximum
+posterior error below 8.36e-9. Existing tolerances apply. A repeated identity
+matrix selected zero. R warns on the explicit zero fit. Surva returns a
+20 by 0 matrix, zero latent probabilities and no biological posterior.
+The supervised case returns the supplied controls and no biological posterior.
+The appended automatic metrics have a separate environment entry in the
+archived report. The original measurements remain unchanged.
