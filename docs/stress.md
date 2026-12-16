@@ -74,9 +74,10 @@ cases, tolerances or archived results.
 ## First-round low-count diagnostic for #12
 
 The first IRW group test compares nested models including the initial
-surrogates, which are orthogonal to the protected design. Two features
-have exactly equal group means after transformation. The integer products
-of one plus each count are identical between groups. The exact reduction
+surrogates, which are orthogonal to the protected design. In each failing
+seed, the feature with the largest first-round p-value discrepancy has
+exactly equal group means after transformation. The integer products of one
+plus each count are identical between groups. The exact reduction
 in residual sum of squares is therefore zero. Subtracting nearly equal
 residual sums can yield a small positive reduction in either implementation.
 The probit transform near p = 1 amplifies this difference during weighting.
@@ -101,3 +102,19 @@ python reference/trace_low.py "$work" "$work/low-trace.csv"
 ```
 
 The diagnostic exits 1 if the original projector gate fails.
+
+Ties are necessary context, not a sufficient explanation. The largest
+first-round discrepancy falls on an exactly tied feature in 5 of 20
+low-count seeds: 75104, 75108, 75110, 75111 and 75120. Seeds 75104, 75110
+and 75120 still pass the 1e-7 gate, with original errors of 6.05e-9,
+3.17e-9 and 1.25e-8. Whether a tie produces a failure depends on how far
+cancellation moves each implementation's p-value and on how the weighting
+propagates that change.
+
+At seed 75111 Python returns p = 1 exactly, which is the exact value for a
+tied feature, while R returns 0.9999999530. The remaining discrepancy there
+comes from cancellation on the R side. The projection calculation removes
+cancellation only in Python, so it cannot close this gap by design. Its
+result at 75111 shows that the 1e-7 projector gate is sensitive to
+reference rounding for p-values near one, not that the Python estimate is
+less accurate.
