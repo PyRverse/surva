@@ -13,7 +13,16 @@ Keep the input and individual-level metadata outside Git.
 
 Run with R 4.6.1, Biobase 2.72.0 and sha256sum. The script checks the archive
 digest before reading the ExpressionSet, requires unique ordered labels and
-finite, nonconstant features, verifies rank and tests a sample shift.
+finite, nonconstant features, and verifies rank. The archive SHA-256 is
+`431b6c2e2b751f706a897a2d6162e6735617975d8f3d783775418a35c6e9de74`.
+
+Matching row names alone would accept values moved under fixed names. The
+script therefore also requires the packaged `sample` index to equal column
+order, each detailed `outcome` to map to its phenotype, and the ordered
+phenotype and batch labels to match a pinned SHA-256 digest, so the labels
+themselves stay outside Git. Its self-test rejects a shift of whole rows with
+their names, a shift of values under fixed row names and a shift of the batch
+column alone.
 
 ```bash
 work=$(mktemp -d)
@@ -45,6 +54,14 @@ ordered matrix. Reject any label mismatch or unreported change in rank.
 Require finite output, equal dimensions and maximum absolute differences
 of 1e-7 for sample projection matrices and 1e-6 for both posterior vectors.
 These follow existing synthetic checks. Report principal angles as well.
+
+Known risk, gate unchanged: in the synthetic low-count stress study (#12),
+features whose first-round group test p-value is mathematically one, from
+exactly equal group means, reached p-values that differed between tools by
+about 5e-8 through cancellation. The probit step near p = 1 amplified this
+into projector differences up to 1.59e-6. The 1e-7 projector gate may
+therefore fail on this cohort for numerical reasons. Report any such failure
+with the affected features and p-values rather than relaxing the gate.
 
 For each probe fit the full and null models both before and after appending
 the same surrogate columns to both designs. Compare nested F-test p-values
