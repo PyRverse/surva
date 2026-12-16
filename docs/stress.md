@@ -43,3 +43,34 @@ two discrepancies. All precision targets passed. Partial confounding raised
 the observed false positive rate above nominal. The low-count construction
 scales the latent linear predictor by 0.4 before exponentiation. Differences
 in sensitivity therefore cannot be attributed to depth alone.
+
+## First-round low-count diagnostic for #12
+
+The first IRW group test compares nested models including the initial
+surrogates, which are orthogonal to the protected design. Two features
+have exactly equal group means after transformation. The integer products
+of one plus each count are identical between groups. The exact reduction
+in residual sum of squares is therefore zero. Subtracting nearly equal
+residual sums can yield a small positive reduction in either implementation.
+The probit transform near p = 1 amplifies this difference during weighting.
+
+| Seed | Feature (1-based) | Python p | R p | Original projector error | With one shared p | Projection calculation |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 75108 | 104 | 0.9999999438 | 1 | 1.59e-6 | 9.53e-10 | 9.53e-10 |
+| 75111 | 132 | 1 | 0.9999999530 | 6.62e-7 | 2.32e-10 | 6.62e-7 |
+
+For each low-count seed, the [diagnostic](low-trace.csv) substitutes the
+single largest first-round p-value discrepancy with the R value, then
+reruns the remaining steps in Python. A separate run computes the numerator
+from the squared norm of the difference of nested residual vectors. This
+avoids cancellation but leaves seed 75111 outside tolerance. The production
+estimator and original failures are unchanged. Neither diagnostic substitutes
+for independent review. Use a new directory from the repository root.
+
+```sh
+work=$(mktemp -d)
+Rscript --vanilla reference/stress.R "$work"
+python reference/trace_low.py "$work" "$work/low-trace.csv"
+```
+
+The diagnostic exits 1 if the original projector gate fails.
