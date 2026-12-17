@@ -118,3 +118,71 @@ cancellation only in Python, so it cannot close this gap by design. Its
 result at 75111 shows that the 1e-7 projector gate is sensitive to
 reference rounding for p-values near one, not that the Python estimate is
 less accurate.
+
+## Spectrum cases: nearly repeated values and mixed weights
+
+These two cases complete the #4 regimes that the scope notes above leave
+open. They use new seeds 75121–75140, supervised fits, 200 features by 24
+samples and the same intercept and group design. Right singular directions
+are orthonormal and orthogonal to both design columns, so row centering
+leaves the construction unchanged. Exactly low-rank data have zero residual
+variance, so the IRW path is not exercised. [stress.csv](stress.csv) and its
+results are unchanged.
+
+| Case | Construction and estimand |
+| --- | --- |
+| near | Unit controls, singular values 1, 0.5 and 0.5(1 − g) with g = 1e-2, 1e-6 and 1e-10. Fit 1, 2 and 3 surrogates. With 2, the cutoff falls between nearly equal values. |
+| mixed | Rank-one block of 100 rows with weight 1 and a rank-two block of 100 rows with weight w = 1e-4, 1e-8, 1e-12, 1e-13, 1e-14 and 1e-16. Fit 2 surrogates. |
+
+The script fixes these rules before the comparison. The conditioning number
+is κ = ε σ₁ / (σₖ − σₖ₊₁) for k requested surrogates and machine epsilon ε,
+from the exact singular values of the construction. A projector difference
+is gated at 1e-10 only when κ ≤ 1e-11. Otherwise the difference is
+reported and the row is labelled nonidentifiable (near) or ill-conditioned
+(mixed). Every fitted row must also match the leading direction within
+1e-10. For near with two surrogates, both tools' projectors must lie within
+1e-10 of the three-dimensional span of the construction, the identifiable
+subspace. Python must reject a mixed input if and only if σ₂ ≤ σ₁ max(m, n) ε,
+the NumPy rank tolerance. The script exits 1 on any failure.
+
+```sh
+python reference/stress_spectrum.py fresh-output
+```
+
+The [observed runs](stress-spectrum.csv) have 300 rows and no failures.
+A second run gave a byte-identical CSV.
+
+| Case | Parameter | Surrogates | Status (20 seeds) | Max projector difference | Max error vs construction, Python / R |
+| --- | --- | ---: | --- | ---: | --- |
+| near | g = 1e-2 | 1, 2, 3 | matched | 1.03e-13 | 1.12e-13 / 1.11e-13 |
+| near | g = 1e-6 | 1, 3 | matched | 3.33e-16 | 3.09e-15 / 3.07e-15 |
+| near | g = 1e-6 | 2 | nonidentifiable | 6.80e-11 | 6.79e-10 / 6.83e-10 |
+| near | g = 1e-10 | 1, 3 | matched | 5.00e-16 | 3.89e-16 / 3.33e-16 |
+| near | g = 1e-10 | 2 | nonidentifiable | 1.34e-5 | 7.52e-6 / 1.74e-5 |
+| mixed | w = 1e-4 | 2 | matched | 4.41e-16 | 7.56e-16 / 1.20e-15 |
+| mixed | w = 1e-8 | 2 | ill-conditioned | 2.78e-15 | 8.88e-16 / 3.05e-15 |
+| mixed | w = 1e-12 | 2 | ill-conditioned | 2.20e-9 | 1.71e-9 / 2.66e-9 |
+| mixed | w = 1e-13 | 2 | ill-conditioned | 2.20e-7 | 1.71e-7 / 2.66e-7 |
+| mixed | w = 1e-14 | 2 | Python rank rejection | — | — / 2.66e-5 |
+| mixed | w = 1e-16 | 2 | Python rank rejection | — | — / 0.666 |
+
+With nearly repeated values, the two-surrogate span is not identifiable.
+At g = 1e-10, Python and R chose different two-dimensional subspaces,
+with differences up to 1.34e-5. Both stayed within 1.8e-16 of the
+three-dimensional span, and the leading direction and the three-surrogate
+fits agreed within 5e-16. The difference therefore lies along a
+nonidentifiable rotation, not in the numerical result. Request a dimension
+whose cutoff falls in a clear gap, or report the larger identifiable span.
+
+With mixed weights, the leading direction agreed within 2.2e-16 in every
+fitted row. The second direction is identifiable in exact arithmetic but
+determined only to roughly ε/w. The two tools differed by 2.2e-9 at
+w = 1e-12 and 2.2e-7 at w = 1e-13, each about as far from the
+construction as the other. Python accepted these by its rank tolerance.
+It rejected w = 1e-14 and 1e-16. R returned a direction 2.66e-5 from the
+construction at 1e-14 and an arbitrary one at 1e-16. The tolerance is
+therefore somewhat conservative at 1e-14 but correctly rejects
+1e-16. κ uses the largest singular value. Rounding in a block scaled by w is
+relative to that block, so κ overstates the error at w = 1e-8, where the tools
+agreed within 2.8e-15. Treat weights many orders below the others as
+an unstable specification even when Python accepts them.
