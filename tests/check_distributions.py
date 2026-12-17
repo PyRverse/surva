@@ -52,6 +52,7 @@ def expected_files(wheel: bool) -> dict[str, Path | None]:
         "examples/quickstart.py",
         "reference/generate.R",
         "reference/check_bladder.R",
+        "reference/check_inputs.py",
         "reference/measure.py",
         "reference/automatic.R",
         "reference/measure_automatic.py",

@@ -24,6 +24,11 @@ themselves stay outside Git. Its self-test rejects a shift of whole rows with
 their names, a shift of values under fixed row names and a shift of the batch
 column alone.
 
+`reference/check_inputs.py` applies the same rules in Python to exported
+labels and uses the same pinned digest. `tests/test_inputs.py` runs these
+three rejections and the other input checks on a small synthetic cohort,
+without a download or R.
+
 ```bash
 work=$(mktemp -d)
 curl -fL https://bioconductor.org/packages/3.23/data/experiment/src/contrib/bladderbatch_1.50.0.tar.gz -o "$work/bladder.tar.gz"
