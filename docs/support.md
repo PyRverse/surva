@@ -9,13 +9,13 @@ calibration. See [validation.md](validation.md) for tolerances and limitations.
 | IRW SVA, fixed dimension | Yes | 1 and 2 variables; 3 and 5 iterations | Dense finite matrix, >=2 nonconstant features; warnings below 100 features |
 | `svaseq` | Yes | Counts, `constant=1`, 2 variables | Moderated natural log only; no library normalization |
 | Supervised SVA | Yes | Mixed 0, 0.5 and 1 controls, 2 variables | Requires sufficient independent weighted feature directions |
-| Zero-variable result | Yes | Python contract tests | Always a samples-by-0 matrix, including svaseq |
+| Zero-variable result | Yes | R zero-selection case | Always a samples-by-0 matrix, including svaseq |
 | Nested-model F tests | Yes | Intercept, group and continuous covariate | Full-rank nested designs; intercept in null |
 | Probit local FDR, private helper | Yes | Mixture p-values, ties, 0/1; exercised in IRW | Fixed upstream defaults, 512-point density, GCV spline |
 | BE dimension estimate | Yes | 12 shared row-wise permutation replicates | Integer model rank; NumPy RNG differs from R |
-| Automatic dimension followed by SVA | Yes | Components tested; not a separate R end-to-end fixture | Estimated dimension must fit residual degrees of freedom |
-| Custom positive `svaseq` constant | Yes | Contract tested, not directly compared to R | Constant=1 is the validated setting |
-| Negative-control dimension estimation | Yes, standard estimator | Not separately compared | Supplying explicit `n_sv` is preferred for a validated path |
+| Automatic dimension followed by SVA | Yes | Shared schedule through fitted projectors, 0 and 2 selected | Estimated dimension must fit residual degrees of freedom |
+| Custom positive `svaseq` constant | Yes | Automatic selection with constant=2.5 | Other constants lack direct comparison |
+| Negative-control dimension estimation | Yes, standard estimator | BE on full matrix then supervised fit | Controls affect the fit only |
 | Feature variance filtering (`vfilter`) | No | No | Filter explicitly and preserve alignment yourself |
 | Two-step SVA / Leek dimension estimator | No | No | Rejected / absent |
 | ComBat / ComBat-seq / fsva / qsva | No | No | Separate methods outside this release |

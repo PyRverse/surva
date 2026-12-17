@@ -165,7 +165,7 @@ def _right_vectors(data, n_sv):
 
 
 def sva(data, model, null_model=None, *, n_sv=None, method="irw", controls=None,
-        n_iter=5, seed=0, n_permutations=20):
+        n_iter=5, seed=0, n_permutations=20, permutations=None):
     """Estimate surrogate covariates using iterative reweighting or controls.
 
     ``data`` is features x samples. ``model`` protects the biological effects
@@ -174,7 +174,9 @@ def sva(data, model, null_model=None, *, n_sv=None, method="irw", controls=None,
     estimation. ``method='irw'`` performs the actual sva iterative posterior
     reweighting, not unweighted PCA. ``controls`` selects supervised SVA and
     contains one probability in [0,1] per feature; 1 marks a negative control.
-    Control weights multiply data directly, matching upstream.
+    Control weights multiply data directly, matching upstream. For automatic
+    selection supply a row-wise schedule as in :func:`estimate_n_sv`. Its
+    length overrides ``n_permutations`` and it takes precedence over ``seed``.
 
     No covariates are removed from the input matrix. Include the returned
     sample covariates in a downstream model appropriate to the assay.
@@ -198,7 +200,10 @@ def sva(data, model, null_model=None, *, n_sv=None, method="irw", controls=None,
             raise ValueError("IRW needs at least two nonconstant features; filter constant rows")
         n_iter = _integer(n_iter, "n_iter", 1)
     if n_sv is None:
-        n_sv = estimate_n_sv(data, model, n_permutations=n_permutations, seed=seed).n_sv
+        n_sv = estimate_n_sv(data, model, n_permutations=n_permutations, seed=seed,
+                             permutations=permutations).n_sv
+    elif permutations is not None:
+        raise ValueError("permutations require automatic dimension selection")
     n_sv = _integer(n_sv, "n_sv")
     if n_sv == 0:
         return SVAResult(np.empty((data.shape[1], 0)),
