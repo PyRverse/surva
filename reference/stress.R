@@ -22,7 +22,16 @@ for (seed in 75101:75120) {
             fit <- fun(data, full, null, controls=weights, n.sv=2, B=5)
             p <- if(is.null(weights)) f.pvalue(if(name=="low") log1p(data) else data,
                     cbind(full,fit$sv), cbind(null,fit$sv)) else NULL
-            list(projector=tcrossprod(fit$sv),p=p)
+            result <- list(projector=tcrossprod(fit$sv),p=p)
+            if (name=="low") {
+                # Reconstruct the first group test in sva 3.60.0 irwsva.build.
+                logged <- log(data+1)
+                residual <- logged %*% (diag(nrow(full)) -
+                    full %*% solve(crossprod(full)) %*% t(full))
+                initial <- eigen(t(residual) %*% residual)$vectors[,1:2]
+                result$first <- f.pvalue(logged, cbind(full,initial), cbind(null,initial))
+            }
+            result
         }, warning=function(w) {
             notes <<- c(notes,conditionMessage(w))
             invokeRestart("muffleWarning")
