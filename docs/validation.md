@@ -94,3 +94,10 @@ matrix selected zero. R warns on the explicit zero fit. Surva returns a
 The supervised case returns the supplied controls and no biological posterior.
 The automatic metrics and their environment are recorded separately in
 `automatic-results.json`.
+
+## Public cohort
+
+The [bladderbatch comparison](bladder.md) follows the merged
+[protocol](bladder-protocol.md) and writes its own
+[metrics](bladder-results.json). It needs the public archive and R, so it is
+not part of the normal test suite.

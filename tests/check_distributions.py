@@ -52,10 +52,14 @@ def expected_files(wheel: bool) -> dict[str, Path | None]:
         "examples/quickstart.py",
         "reference/generate.R",
         "reference/check_bladder.R",
+        "reference/check_inputs.py",
         "reference/measure.py",
         "reference/automatic.R",
         "reference/measure_automatic.py",
         "docs/automatic-results.json",
+        "reference/bladder.R",
+        "reference/bladder.py",
+        "docs/bladder-results.json",
     }
     automatic = json.loads((ROOT / "docs/automatic-results.json").read_text())
     digests = {**report["fixture_sha256"], **automatic["fixture_sha256"]}

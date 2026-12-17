@@ -72,3 +72,7 @@ on adding batch. For signal preservation report Cancer versus Normal coefficient
 correlation, median absolute shift and sign reversals. Flag rank losses or zero
 denominators explicitly. These observational diagnostics have no target
 direction. Report failures and sensitivity separately from numerical agreement.
+
+## Results
+
+See the [comparison report](bladder.md) for results under this protocol.
