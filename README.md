@@ -5,11 +5,13 @@ covariates while protecting effects specified in a biological model. It implemen
 the iterative reweighted SVA algorithm, supervised SVA, the `svaseq` moderated-log
 path, and Buja–Eyuboglu permutation dimension estimation.
 
-Version **0.1.0a1** is an early, bounded implementation adapted from
-[Bioconductor sva 3.60.0](https://bioconductor.org/packages/sva/). It has numerical
-comparisons against real R output on committed synthetic fixtures; that evidence
+Version **0.1.0rc1** is a release candidate of a bounded research implementation
+adapted from [Bioconductor sva 3.60.0](https://bioconductor.org/packages/sva/).
+It has numerical comparisons against real R output on committed synthetic
+fixtures, a seeded stress study and one public microarray cohort. That evidence
 does not establish equivalence for all datasets or replace scientific validation.
-See the [support matrix](docs/support.md) and [validation evidence](docs/validation.md).
+See the [support matrix](docs/support.md), [validation evidence](docs/validation.md),
+[release evidence](docs/release-0.1.0rc1.md) and [changelog](CHANGELOG.md).
 
 ## Install
 

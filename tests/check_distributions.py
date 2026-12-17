@@ -40,6 +40,7 @@ def expected_files(wheel: bool) -> dict[str, Path | None]:
         ".gitattributes",
         ".gitignore",
         ".github/workflows/tests.yml",
+        "CHANGELOG.md",
         "CONTRIBUTING.md",
         "README.md",
         "pyproject.toml",
