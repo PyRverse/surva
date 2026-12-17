@@ -46,6 +46,7 @@ def expected_files(wheel: bool) -> dict[str, Path | None]:
         "docs/validation-results.json",
         "examples/quickstart.py",
         "reference/generate.R",
+        "reference/check_bladder.R",
         "reference/measure.py",
     }
     for name, digest in report["fixture_sha256"].items():
