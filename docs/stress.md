@@ -35,6 +35,7 @@ control row drops to a vector rather than an intentional rank rejection. The
 R errors are preserved in the CSV.
 **Low-count projector comparisons failed** at seeds 75108 and 75111
 (1.59e-6 and 6.62e-7 approximately). The original 1e-7 gate remains.
+This is recorded as a [known limitation](support.md#known-limitations).
 
 | Case | Mean null positive rate ± MCSE | Mean sensitivity ± MCSE |
 | --- | --- | --- |
