@@ -56,3 +56,22 @@ monotonized component `pvalues`, `observed` singular-value proportions,
    `svaseq` uses a different zero case. Surva's default random seed is 0; R's RNG
    defaults and sequence are not emulated.
 
+## Known limitations
+
+- **Low-count IRW projectors can exceed the 1e-7 gate (#12).** In the
+  synthetic [stress study](stress.md), `svaseq` projector differences
+  against sva 3.60.0 were 1.59e-6 at seed 75108 and 6.62e-7 at seed 75111.
+  The original 1e-7 gate and the failing rows in [stress.csv](stress.csv)
+  are retained. In each failing seed the most discrepant first-round
+  feature has exactly equal group means after transformation, so its
+  exact group-test p-value is one. Cancellation moves one implementation's
+  p-value slightly below one and the probit step near p = 1 amplifies the
+  difference. Ties are not sufficient for a failure: the most discrepant
+  feature is exactly tied in 5 of 20 low-count seeds, and 3 of those 5 pass
+  the gate. At seed 75111 Python returns p = 1 exactly and the residual
+  difference comes from cancellation in the R reference. See the
+  [diagnostic](stress.md#first-round-low-count-diagnostic-for-12) and
+  [low-trace.csv](low-trace.csv).
+  Maintainer scope decision, 2026-12-17: this is a documented limitation
+  with no runtime change. Low-count inputs whose features have exactly
+  tied group means may not agree with sva within 1e-7.
