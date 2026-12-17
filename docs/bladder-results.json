@@ -1,0 +1,531 @@
+{
+  "protocol": "docs/bladder-protocol.md",
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "surva": "0.1.0a1",
+  "reference": {
+    "R": "4.6.1",
+    "packages": {
+      "sva": "3.60.0",
+      "Biobase": "2.72.0",
+      "jsonlite": "2.0.0",
+      "limma": "3.68.4",
+      "genefilter": "1.94.0",
+      "mgcv": "1.9.4",
+      "BiocParallel": "1.46.0"
+    },
+    "blas": "libopenblasp-r0.3.26.so",
+    "lapack": "3.12.0"
+  },
+  "archive_sha256": "431b6c2e2b751f706a897a2d6162e6735617975d8f3d783775418a35c6e9de74",
+  "script_sha256": {
+    "bladder.R": "292d322a3c97279f806b6b2bc36ba77527fa2ca217ca78b22020b0233767af76",
+    "bladder.py": "5396a4fb70c033e25857950f85c6af8c660f11ea15769f276c56bf1080767360",
+    "check_bladder.R": "77e75eb041927e489f36a12b513b8baa67e00b4c82d3a90aaa8429ffe09ca534",
+    "check_inputs.py": "5f5feb3ffc8d50a40eeae9a575d3277715c372ef58ec47f3da960234115c8659"
+  },
+  "input": {
+    "features": 22283,
+    "samples": 57,
+    "full_rank": 3,
+    "combined_rank": 7,
+    "label_check": "passed"
+  },
+  "gates": {
+    "projector": 1e-07,
+    "pprob_gam": 1e-06,
+    "pprob_b": 1e-06,
+    "f_pvalue": 1e-06
+  },
+  "primary_n_sv": 2,
+  "n_iter": 5,
+  "unadjusted": {
+    "f_pvalue": 1.59539048638635e-13,
+    "bh_0.05": {
+      "python": 15193,
+      "R": 15193,
+      "differences": []
+    },
+    "partial_batch_r2": {
+      "design_rank": 7,
+      "design_columns": 7,
+      "zero_denominators": 0,
+      "median": 0.200555060950406,
+      "iqr": [
+        0.11831147690965205,
+        0.30441805025070334
+      ]
+    },
+    "passed": true
+  },
+  "fits": [
+    {
+      "n_sv": 1,
+      "seconds_python": 1.5500102248042822,
+      "metrics": {
+        "finite": true,
+        "equal_dimensions": true,
+        "projector": 1.3585766192591997e-10,
+        "principal_angles_radians": [
+          1.3614276792186435e-09
+        ],
+        "pprob_gam": 9.669060950789898e-07,
+        "pprob_b": 1.3287922984162037e-09,
+        "f_pvalue": 9.146576829266451e-10,
+        "f_pvalue_python_test_on_r_surrogates": 9.625633623500107e-14,
+        "first_round_p": 1.0835776720341528e-13,
+        "first_round_p_above_1_minus_1e-7": {
+          "python": 0,
+          "R": 0
+        },
+        "bh_0.05": {
+          "python": 15523,
+          "R": 15523,
+          "differences": []
+        }
+      },
+      "gates": {
+        "projector": true,
+        "pprob_gam": true,
+        "pprob_b": true,
+        "f_pvalue": true,
+        "finite": true,
+        "equal_dimensions": true
+      },
+      "passed": true,
+      "largest_pprob_gam_differences": [
+        {
+          "feature": "AFFX-r2-P1-cre-5_at",
+          "python": 0.007063744783789128,
+          "R": 0.007064711689884207,
+          "first_round_p_python": 5.521741194614016e-06,
+          "first_round_p_R": 5.521741194614016e-06
+        },
+        {
+          "feature": "AFFX-r2-P1-cre-3_at",
+          "python": 0.007063744783789128,
+          "R": 0.007064711689884207,
+          "first_round_p_python": 2.3096333233718624e-06,
+          "first_round_p_R": 2.30963332326084e-06
+        },
+        {
+          "feature": "AFFX-r2-Ec-bioD-5_at",
+          "python": 0.007063744783789128,
+          "R": 0.007064711689884207,
+          "first_round_p_python": 0.02135958750645739,
+          "first_round_p_R": 0.02135958750645739
+        },
+        {
+          "feature": "AFFX-HSAC07/X00351_5_at",
+          "python": 0.007063744783789128,
+          "R": 0.007064711689884207,
+          "first_round_p_python": 1.8054083014140687e-06,
+          "first_round_p_R": 1.805408301525091e-06
+        },
+        {
+          "feature": "AFFX-CreX-5_at",
+          "python": 0.007063744783789128,
+          "R": 0.007064711689884207,
+          "first_round_p_python": 2.0798380060083055e-05,
+          "first_round_p_R": 2.0798380060083055e-05
+        }
+      ],
+      "largest_pprob_b_differences": [
+        {
+          "feature": "204961_s_at",
+          "python": 0.11477550332107223,
+          "R": 0.11477550464986452,
+          "first_round_p_python": 0.5207346541235829,
+          "first_round_p_R": 0.5207346541235747
+        },
+        {
+          "feature": "205170_at",
+          "python": 0.11374717530672152,
+          "R": 0.11374717662010259,
+          "first_round_p_python": 0.5572636717240731,
+          "first_round_p_R": 0.5572636717240806
+        },
+        {
+          "feature": "211618_s_at",
+          "python": 0.11378581000600063,
+          "R": 0.11378581131396515,
+          "first_round_p_python": 0.624216291553942,
+          "first_round_p_R": 0.624216291553924
+        },
+        {
+          "feature": "215955_x_at",
+          "python": 0.1137367237780269,
+          "R": 0.11373672508567956,
+          "first_round_p_python": 0.6764589653049473,
+          "first_round_p_R": 0.6764589653049244
+        },
+        {
+          "feature": "205715_at",
+          "python": 0.11384061163984205,
+          "R": 0.11384061294746828,
+          "first_round_p_python": 0.6274282574353345,
+          "first_round_p_R": 0.6274282574353419
+        }
+      ],
+      "diagnostics": {
+        "python": {
+          "design_rank": 4,
+          "design_columns": 4,
+          "partial_batch_r2": {
+            "design_rank": 8,
+            "design_columns": 8,
+            "zero_denominators": 0,
+            "median": 0.17971183685305483,
+            "iqr": [
+              0.09730248938186628,
+              0.2891817643167468
+            ]
+          },
+          "cancer_vs_normal": {
+            "correlation": 0.9969014417074454,
+            "median_absolute_shift": 0.019001492293652278,
+            "sign_reversals": 405
+          }
+        },
+        "R": {
+          "design_rank": 4,
+          "design_columns": 4,
+          "partial_batch_r2": {
+            "design_rank": 8,
+            "design_columns": 8,
+            "zero_denominators": 0,
+            "median": 0.1797118367281633,
+            "iqr": [
+              0.09730248935996834,
+              0.28918176432104037
+            ]
+          },
+          "cancer_vs_normal": {
+            "correlation": 0.9969014417061777,
+            "median_absolute_shift": 0.019001492309921042,
+            "sign_reversals": 405
+          }
+        }
+      },
+      "R_warnings": [],
+      "seconds_R": 1.911
+    },
+    {
+      "n_sv": 2,
+      "seconds_python": 1.516349368263036,
+      "metrics": {
+        "finite": true,
+        "equal_dimensions": true,
+        "projector": 9.037028070313369e-12,
+        "principal_angles_radians": [
+          7.296264660158525e-11,
+          3.5240717532522e-11
+        ],
+        "pprob_gam": 2.98414826183091e-09,
+        "pprob_b": 5.315977658071347e-10,
+        "f_pvalue": 1.6786105838662024e-10,
+        "f_pvalue_python_test_on_r_surrogates": 1.092459456231154e-13,
+        "first_round_p": 1.0613732115416497e-13,
+        "first_round_p_above_1_minus_1e-7": {
+          "python": 0,
+          "R": 0
+        },
+        "bh_0.05": {
+          "python": 14813,
+          "R": 14813,
+          "differences": []
+        }
+      },
+      "gates": {
+        "projector": true,
+        "pprob_gam": true,
+        "pprob_b": true,
+        "f_pvalue": true,
+        "finite": true,
+        "equal_dimensions": true
+      },
+      "passed": true,
+      "largest_pprob_gam_differences": [
+        {
+          "feature": "214841_at",
+          "python": 0.07139012703723213,
+          "R": 0.07139012405308387,
+          "first_round_p_python": 0.9369118554297126,
+          "first_round_p_R": 0.9369118554297005
+        },
+        {
+          "feature": "221895_at",
+          "python": 0.07213251020662459,
+          "R": 0.07213250724425646,
+          "first_round_p_python": 0.011117913259837575,
+          "first_round_p_R": 0.011117913259837131
+        },
+        {
+          "feature": "201169_s_at",
+          "python": 0.07028511911120094,
+          "R": 0.07028511620740607,
+          "first_round_p_python": 0.32360958057104483,
+          "first_round_p_R": 0.3236095805710463
+        },
+        {
+          "feature": "44065_at",
+          "python": 0.07392533925351896,
+          "R": 0.07392533639492571,
+          "first_round_p_python": 0.6201205503767173,
+          "first_round_p_R": 0.6201205503766984
+        },
+        {
+          "feature": "219925_at",
+          "python": 0.07128830511433693,
+          "R": 0.07128830227365379,
+          "first_round_p_python": 0.21407307752236515,
+          "first_round_p_R": 0.21407307752236393
+        }
+      ],
+      "largest_pprob_b_differences": [
+        {
+          "feature": "202897_at",
+          "python": 0.3809187050416175,
+          "R": 0.3809187055732153,
+          "first_round_p_python": 0.3725444818727346,
+          "first_round_p_R": 0.37254448187272915
+        },
+        {
+          "feature": "66053_at",
+          "python": 0.02662189792125602,
+          "R": 0.026621897412708706,
+          "first_round_p_python": 0.7953984507496437,
+          "first_round_p_R": 0.7953984507496642
+        },
+        {
+          "feature": "65630_at",
+          "python": 0.02662189792125602,
+          "R": 0.026621897412708706,
+          "first_round_p_python": 0.9805529357319515,
+          "first_round_p_R": 0.9805529357319457
+        },
+        {
+          "feature": "64418_at",
+          "python": 0.02662189792125602,
+          "R": 0.026621897412708706,
+          "first_round_p_python": 0.7730580287453187,
+          "first_round_p_R": 0.7730580287453321
+        },
+        {
+          "feature": "63009_at",
+          "python": 0.02662189792125602,
+          "R": 0.026621897412708706,
+          "first_round_p_python": 0.7634420914638349,
+          "first_round_p_R": 0.7634420914638602
+        }
+      ],
+      "diagnostics": {
+        "python": {
+          "design_rank": 5,
+          "design_columns": 5,
+          "partial_batch_r2": {
+            "design_rank": 9,
+            "design_columns": 9,
+            "zero_denominators": 0,
+            "median": 0.09921488175685325,
+            "iqr": [
+              0.05663826468305761,
+              0.15894769155852995
+            ]
+          },
+          "cancer_vs_normal": {
+            "correlation": 0.9575277601592327,
+            "median_absolute_shift": 0.13660083042962917,
+            "sign_reversals": 1881
+          }
+        },
+        "R": {
+          "design_rank": 5,
+          "design_columns": 5,
+          "partial_batch_r2": {
+            "design_rank": 9,
+            "design_columns": 9,
+            "zero_denominators": 0,
+            "median": 0.09921488175334658,
+            "iqr": [
+              0.05663826468305537,
+              0.15894769156056798
+            ]
+          },
+          "cancer_vs_normal": {
+            "correlation": 0.9575277601607495,
+            "median_absolute_shift": 0.13660083041189008,
+            "sign_reversals": 1881
+          }
+        }
+      },
+      "R_warnings": [],
+      "seconds_R": 1.352
+    },
+    {
+      "n_sv": 3,
+      "seconds_python": 1.606932993978262,
+      "metrics": {
+        "finite": true,
+        "equal_dimensions": true,
+        "projector": 3.330408171464683e-11,
+        "principal_angles_radians": [
+          1.3880674493546705e-10,
+          1.1287762838157213e-10,
+          4.8019011707699165e-11
+        ],
+        "pprob_gam": 2.211779093208577e-09,
+        "pprob_b": 1.1681871026070212e-09,
+        "f_pvalue": 2.2625468165671236e-10,
+        "f_pvalue_python_test_on_r_surrogates": 1.0946799022804043e-13,
+        "first_round_p": 1.0480505352461478e-13,
+        "first_round_p_above_1_minus_1e-7": {
+          "python": 0,
+          "R": 0
+        },
+        "bh_0.05": {
+          "python": 15037,
+          "R": 15037,
+          "differences": []
+        }
+      },
+      "gates": {
+        "projector": true,
+        "pprob_gam": true,
+        "pprob_b": true,
+        "f_pvalue": true,
+        "finite": true,
+        "equal_dimensions": true
+      },
+      "passed": true,
+      "largest_pprob_gam_differences": [
+        {
+          "feature": "208676_s_at",
+          "python": 0.008960374690945905,
+          "R": 0.008960372479166812,
+          "first_round_p_python": 4.3705239427538345e-10,
+          "first_round_p_R": 4.3705239427538345e-10
+        },
+        {
+          "feature": "218783_at",
+          "python": 0.10868756259363399,
+          "R": 0.10868756050144301,
+          "first_round_p_python": 0.6169027408961272,
+          "first_round_p_R": 0.6169027408961183
+        },
+        {
+          "feature": "202356_s_at",
+          "python": 0.10676967332903375,
+          "R": 0.10676967137554738,
+          "first_round_p_python": 0.26615429015277337,
+          "first_round_p_R": 0.2661542901527607
+        },
+        {
+          "feature": "205288_at",
+          "python": 0.12129210012887137,
+          "R": 0.12129209830218024,
+          "first_round_p_python": 0.20925511648721162,
+          "first_round_p_R": 0.2092551164872114
+        },
+        {
+          "feature": "202750_s_at",
+          "python": 0.014287264194736249,
+          "R": 0.014287262375458076,
+          "first_round_p_python": 2.3729105729231037e-06,
+          "first_round_p_R": 2.3729105729231037e-06
+        }
+      ],
+      "largest_pprob_b_differences": [
+        {
+          "feature": "202897_at",
+          "python": 0.3862250201923927,
+          "R": 0.3862250213605798,
+          "first_round_p_python": 0.36863434798367045,
+          "first_round_p_R": 0.3686343479836627
+        },
+        {
+          "feature": "209380_s_at",
+          "python": 0.387674749326953,
+          "R": 0.38767475042937694,
+          "first_round_p_python": 0.5627682907294629,
+          "first_round_p_R": 0.5627682907294651
+        },
+        {
+          "feature": "201312_s_at",
+          "python": 0.3890233946687063,
+          "R": 0.3890233957650483,
+          "first_round_p_python": 0.5634341254454823,
+          "first_round_p_R": 0.5634341254454704
+        },
+        {
+          "feature": "206420_at",
+          "python": 0.38929516803408704,
+          "R": 0.3892951691202451,
+          "first_round_p_python": 0.6040035761497935,
+          "first_round_p_R": 0.6040035761498044
+        },
+        {
+          "feature": "212992_at",
+          "python": 0.3928267375258696,
+          "R": 0.392826738611574,
+          "first_round_p_python": 0.38785540358115556,
+          "first_round_p_R": 0.387855403581153
+        }
+      ],
+      "diagnostics": {
+        "python": {
+          "design_rank": 6,
+          "design_columns": 6,
+          "partial_batch_r2": {
+            "design_rank": 10,
+            "design_columns": 10,
+            "zero_denominators": 0,
+            "median": 0.09466475922054012,
+            "iqr": [
+              0.05385841973708445,
+              0.1528484917314939
+            ]
+          },
+          "cancer_vs_normal": {
+            "correlation": 0.9666156121508194,
+            "median_absolute_shift": 0.12243854956049949,
+            "sign_reversals": 1663
+          }
+        },
+        "R": {
+          "design_rank": 6,
+          "design_columns": 6,
+          "partial_batch_r2": {
+            "design_rank": 10,
+            "design_columns": 10,
+            "zero_denominators": 0,
+            "median": 0.09466475921879773,
+            "iqr": [
+              0.05385841973531162,
+              0.152848491722606
+            ]
+          },
+          "cancer_vs_normal": {
+            "correlation": 0.9666156121504594,
+            "median_absolute_shift": 0.12243854954897238,
+            "sign_reversals": 1663
+          }
+        }
+      },
+      "R_warnings": [],
+      "seconds_R": 1.341
+    }
+  ],
+  "python_subspace_sensitivity_radians": {
+    "1_within_2": [
+      0.03005843620834004
+    ],
+    "2_within_3": [
+      0.054497464756576956,
+      0.016329343442674574
+    ]
+  },
+  "flags": [],
+  "passed": true
+}
