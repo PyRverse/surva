@@ -1,0 +1,28 @@
+# Changelog
+
+## 0.1.0rc1 (unreleased)
+
+Release candidate for dense SVA, supervised SVA, `svaseq`, nested-model F tests
+and permutation dimension estimation. Not tagged or published.
+
+- Automatic dimension selection is compared through the final fit with shared
+  permutation schedules (#1, PR #11).
+- Supervised SVA rejects insufficient control rows before computing matrix
+  rank, including at the NumPy dependency floor (#8, PR #9).
+- Installed wheels and source archives are tested in clean environments
+  (#5, PR #7, contributed by zzh-bio).
+- Public-cohort protocol and input checks for bladderbatch, with a Python port
+  of the input rules and misalignment tests (#2, PRs #10 and #16).
+- Seeded stress study covering partial confounding, low counts, tied and
+  nearly repeated singular values, near-zero and mixed weights and deficient
+  weighted rank (#4, PRs #13 and #17).
+- Diagnosis of low-count projector differences at tied first-round tests,
+  documented as a known limitation without runtime change (#12, PRs #14 and #15).
+- bladderbatch comparison against sva 3.60.0 with machine-readable metrics
+  (#3, PR #18).
+- Release evidence, support matrix scope and notices updated (#6).
+
+## 0.1.0a1
+
+Initial implementation adapted from sva 3.60.0 with committed R reference
+fixtures.

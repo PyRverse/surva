@@ -57,6 +57,21 @@ The dimension fixture replays R's row-wise `sample.int` draws using a fixed seed
 and verifies that its explicit schedule recovers the actual `num.sv` result.
 This separates algorithm comparison from RNG differences.
 
+## Stress and public-cohort references
+
+[`reference/stress.R`](../reference/stress.R) and
+[`reference/stress_spectrum.R`](../reference/stress_spectrum.R) generate
+seeded synthetic data and call sva 3.60.0 directly. Their results are archived
+as CSV files in `docs/`. The bladderbatch comparison
+([`reference/bladder.R`](../reference/bladder.R)) reads the public
+bladderbatch 1.50.0 archive (Artistic-2.0; GEO series GSE3167) after checking
+its SHA-256. The expression data and sample metadata are not bundled. Raw
+outputs stay in a temporary directory and only aggregate metrics and probe
+identifiers are archived in [`bladder-results.json`](bladder-results.json).
+[`reference/check_inputs.py`](../reference/check_inputs.py) is original
+project code that ports the input rules of
+[`reference/check_bladder.R`](../reference/check_bladder.R).
+
 ## Existing Python work
 
 Python SVA work already exists. This project makes no claim to be the first:

@@ -1,6 +1,6 @@
 # Attribution and licensing notices
 
-Surva 0.1.0a1 is a modified native Python adaptation, released in 2026 by PyRverse
+Surva 0.1.0rc1 is a modified native Python adaptation, released in 2026 by PyRverse
 contributors under **GNU GPL version 3 or later**. The distinct name and this
 notice identify it as a modified work; upstream authors do not endorse it.
 
@@ -35,6 +35,13 @@ distribution license is in `LICENSE`.
 Changes replace R's runtime routines with NumPy binning/FFT, SciPy cubic B-splines,
 exact interval quadrature, generalized eigenvalue decomposition and bounded GCV
 optimization. No R runtime or compiled R code is bundled.
+
+## Reference data
+
+No upstream or public dataset is bundled. The optional bladderbatch comparison
+downloads the Bioconductor bladderbatch 1.50.0 archive (Artistic-2.0), which
+packages GEO series GSE3167. Its terms and the GEO disclaimer apply to that
+input. See `docs/bladder-protocol.md`.
 
 ## Dependencies
 

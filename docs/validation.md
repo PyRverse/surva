@@ -7,8 +7,9 @@ from Python. The normal Python tests consume these files without running R.
 The initial local run used Python 3.12.10, NumPy 2.5.4 and SciPy 1.18.1. The exact
 environment, measured metrics and fixture SHA-256 values are recorded in
 [`validation-results.json`](validation-results.json); consult that file if versions
-or evidence change. CI is configured for Python 3.11 and 3.13 but has not been run
-on GitHub at the time of this initial local report.
+or evidence change. CI runs the tests on Python 3.11 and 3.13 and at the minimum
+NumPy and SciPy versions. See the [release evidence](release-0.1.0rc1.md) for the
+revision and CI runs checked for 0.1.0rc1.
 
 ## Direct comparisons
 
@@ -52,11 +53,14 @@ only `tests/fixtures/`; the measurement script writes the JSON report.
 
 ## What this evidence does not establish
 
-There are no public biological-cohort validations, power/FDR calibration studies,
-large-data performance claims or complete R API parity claims. The initial IRW
-fixtures use one well-conditioned design and limited synthetic signal regimes.
-Extreme confounding, ill conditioning, almost repeated singular values, many
-surrogates, severe low counts and near-zero posterior weights need broader study.
+There are no power or FDR calibration studies, large-data performance claims
+or complete R API parity claims. The only public-cohort comparison is one
+microarray cohort ([bladder.md](bladder.md)). The initial IRW fixtures use one
+well-conditioned design and limited synthetic signal regimes. The
+[stress study](stress.md) covers partial confounding, nearly repeated singular
+values, low counts, near-zero and mixed weights and deficient weighted rank in
+fixed seeded constructions, including the documented low-count limitation.
+Many surrogates, extreme confounding and other assays remain unstudied.
 The GCV optimizer is numerically close on these cases, not guaranteed identical
 on every density. R's RNG and upstream rank-rounding corner case are intentionally
 not reproduced. Further validation should expand these regimes before expanding
