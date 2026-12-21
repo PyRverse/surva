@@ -92,6 +92,8 @@ monotonized component `pvalues`, `observed` singular-value proportions,
   difference comes from cancellation in the R reference. See the
   [diagnostic](stress.md#first-round-low-count-diagnostic-for-12) and
   [low-trace.csv](low-trace.csv).
+  The [tie study](ties.md) (#20) shows that the tie matters when it is the
+  most extreme p-value, because it then sets the density grid for every feature.
   Maintainer scope decision, 2026-12-17: this is a documented limitation
   with no runtime change. Low-count inputs whose features have exactly
   tied group means may not agree with sva within 1e-7.

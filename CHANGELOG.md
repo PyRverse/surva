@@ -18,6 +18,8 @@ and permutation dimension estimation. Not tagged or published.
   weighted rank (#4, PRs #13 and #17).
 - Diagnosis of low-count projector differences at tied first-round tests,
   documented as a known limitation without runtime change (#12, PRs #14 and #15).
+- Tie study tracing low-count differences to the most extreme first-round
+  p-value, with a regression fixture. No runtime change (#20).
 - bladderbatch comparison against sva 3.60.0 with machine-readable metrics
   (#3, PR #18).
 - Release evidence, support matrix scope and notices updated (#6).

@@ -120,6 +120,9 @@ result at 75111 shows that the 1e-7 projector gate is sensitive to
 reference rounding for p-values near one, not that the Python estimate is
 less accurate.
 
+The [tie study](ties.md) for #20 explains why only some ties fail and tests
+one-count perturbations and candidate calculations.
+
 ## Spectrum cases: nearly repeated values and mixed weights
 
 These two cases complete the #4 regimes that the scope notes above leave
