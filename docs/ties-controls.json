@@ -1,0 +1,172 @@
+{
+  "runtime": {
+    "stress": {
+      "deficient": {
+        "runs": 20,
+        "status": {
+          "rank rejection": 20
+        },
+        "max_projector": 0.0
+      },
+      "low": {
+        "runs": 20,
+        "status": {
+          "matched": 18,
+          "failed": 2
+        },
+        "max_projector": 1.5865623904098847e-06
+      },
+      "partial": {
+        "runs": 20,
+        "status": {
+          "matched": 20
+        },
+        "max_projector": 6.175327471602543e-10
+      },
+      "tied": {
+        "runs": 20,
+        "status": {
+          "matched": 20
+        },
+        "max_projector": 3.3306690738754696e-16
+      },
+      "tiny": {
+        "runs": 20,
+        "status": {
+          "matched": 20
+        },
+        "max_projector": 6.106226635438361e-16
+      }
+    },
+    "bladderbatch": {
+      "passed": true,
+      "unadjusted_f_pvalue": 1.59539048638635e-13,
+      "fits": {
+        "1": {
+          "finite": true,
+          "equal_dimensions": true,
+          "projector": 1.3585766192591997e-10,
+          "pprob_gam": 9.669060950789898e-07,
+          "pprob_b": 1.3287922984162037e-09,
+          "f_pvalue": 9.146576829266451e-10,
+          "bh_0.05": {
+            "python": 15523,
+            "R": 15523,
+            "differences": []
+          }
+        },
+        "2": {
+          "finite": true,
+          "equal_dimensions": true,
+          "projector": 9.037028070313369e-12,
+          "pprob_gam": 2.98414826183091e-09,
+          "pprob_b": 5.315977658071347e-10,
+          "f_pvalue": 1.6786105838662024e-10,
+          "bh_0.05": {
+            "python": 14813,
+            "R": 14813,
+            "differences": []
+          }
+        },
+        "3": {
+          "finite": true,
+          "equal_dimensions": true,
+          "projector": 3.330408171464683e-11,
+          "pprob_gam": 2.211779093208577e-09,
+          "pprob_b": 1.1681871026070212e-09,
+          "f_pvalue": 2.2625468165671236e-10,
+          "bh_0.05": {
+            "python": 15037,
+            "R": 15037,
+            "differences": []
+          }
+        }
+      }
+    }
+  },
+  "projection": {
+    "stress": {
+      "deficient": {
+        "runs": 20,
+        "status": {
+          "rank rejection": 20
+        },
+        "max_projector": 0.0
+      },
+      "low": {
+        "runs": 20,
+        "status": {
+          "matched": 19,
+          "failed": 1
+        },
+        "max_projector": 6.620537739143728e-07
+      },
+      "partial": {
+        "runs": 20,
+        "status": {
+          "matched": 20
+        },
+        "max_projector": 6.175275291120386e-10
+      },
+      "tied": {
+        "runs": 20,
+        "status": {
+          "matched": 20
+        },
+        "max_projector": 3.3306690738754696e-16
+      },
+      "tiny": {
+        "runs": 20,
+        "status": {
+          "matched": 20
+        },
+        "max_projector": 6.106226635438361e-16
+      }
+    },
+    "bladderbatch": {
+      "passed": true,
+      "unadjusted_f_pvalue": 1.7752466163756253e-13,
+      "fits": {
+        "1": {
+          "finite": true,
+          "equal_dimensions": true,
+          "projector": 6.250365156001969e-11,
+          "pprob_gam": 4.5157043848664813e-07,
+          "pprob_b": 1.328700927061277e-09,
+          "f_pvalue": 4.95837149117051e-10,
+          "bh_0.05": {
+            "python": 15523,
+            "R": 15523,
+            "differences": []
+          }
+        },
+        "2": {
+          "finite": true,
+          "equal_dimensions": true,
+          "projector": 9.03704888699508e-12,
+          "pprob_gam": 2.9841593640611563e-09,
+          "pprob_b": 5.316046491898874e-10,
+          "f_pvalue": 1.6786083634201532e-10,
+          "bh_0.05": {
+            "python": 14813,
+            "R": 14813,
+            "differences": []
+          }
+        },
+        "3": {
+          "finite": true,
+          "equal_dimensions": true,
+          "projector": 3.33052752043983e-11,
+          "pprob_gam": 2.211745786517838e-09,
+          "pprob_b": 1.1681661193918558e-09,
+          "f_pvalue": 2.2622947959405337e-10,
+          "bh_0.05": {
+            "python": 15037,
+            "R": 15037,
+            "differences": []
+          }
+        }
+      }
+    }
+  }
+}
