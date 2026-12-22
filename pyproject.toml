@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.27"]
+requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
@@ -10,20 +10,28 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE", "LICENSES/*", "NOTICE.md"]
-authors = [{name = "PyRverse contributors"}]
-dependencies = ["numpy>=1.26", "scipy>=1.14"]
+authors = [{ name = "Yaoxiang Li" }]
+keywords = ["surrogate variable analysis", "batch effects", "sva"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
+dependencies = ["numpy>=1.26,<3", "scipy>=1.14,<2"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.9", "build>=1.2"]
 
 [project.urls]
 Repository = "https://github.com/PyRverse/surva"
+Documentation = "https://github.com/PyRverse/surva#readme"
+Changelog = "https://github.com/PyRverse/surva/blob/main/CHANGELOG.md"
 Issues = "https://github.com/PyRverse/surva/issues"
 
 [tool.hatch.build.targets.wheel]

@@ -10,8 +10,8 @@ adapted from [Bioconductor sva 3.60.0](https://bioconductor.org/packages/sva/).
 It has numerical comparisons against real R output on committed synthetic
 fixtures, a seeded stress study and one public microarray cohort. That evidence
 does not establish equivalence for all datasets or replace scientific validation.
-See the [support matrix](docs/support.md), [validation evidence](docs/validation.md),
-[release evidence](docs/release-0.1.0rc1.md) and [changelog](CHANGELOG.md).
+See the [support matrix](https://github.com/PyRverse/surva/blob/main/docs/support.md), [validation evidence](https://github.com/PyRverse/surva/blob/main/docs/validation.md),
+[release evidence](https://github.com/PyRverse/surva/blob/main/docs/release-0.1.0rc1.md) and [changelog](https://github.com/PyRverse/surva/blob/main/CHANGELOG.md).
 
 ## Install
 
@@ -44,7 +44,7 @@ model appropriate to the assay. Surva does not return a “batch-corrected” ma
 Surrogate signs are arbitrary; compare subspaces, not signed vectors. Sample and
 feature identifiers are positional: align them before passing arrays.
 
-Run [the complete synthetic example](examples/quickstart.py):
+Run [the complete synthetic example](https://github.com/PyRverse/surva/blob/main/examples/quickstart.py):
 
 ```bash
 python examples/quickstart.py
@@ -80,7 +80,7 @@ biological and nuisance effects from a design that does not distinguish them.
 The package does not implement ComBat, ComBat-seq, frozen SVA, two-step SVA,
 Leek dimension estimation, feature filtering, or a full Bioconductor object/API
 layer. Existing Python tools already cover some related functionality; see
-[alternatives and provenance](docs/provenance.md).
+[alternatives and provenance](https://github.com/PyRverse/surva/blob/main/docs/provenance.md).
 
 ## Development and attribution
 
@@ -92,10 +92,10 @@ python reference/measure.py
 python -m build
 ```
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before extending numerical scope.
+Read [CONTRIBUTING.md](https://github.com/PyRverse/surva/blob/main/CONTRIBUTING.md) before extending numerical scope.
 Surva is **GPL-3.0-or-later**: its SVA adaptation includes Artistic-2.0 upstream
 work, and its R stats numerical adaptation includes GPL-2.0-or-later upstream
-work. [NOTICE.md](NOTICE.md) records attribution and modifications; complete
+work. [NOTICE.md](https://github.com/PyRverse/surva/blob/main/NOTICE.md) records attribution and modifications; complete
 license texts are included. Surva is an independent PyRverse project and does
 not imply upstream endorsement.
 

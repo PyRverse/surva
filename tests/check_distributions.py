@@ -39,8 +39,11 @@ def expected_files(wheel: bool) -> dict[str, Path | None]:
     names = LICENSES | {
         ".gitattributes",
         ".gitignore",
+        ".github/workflows/platforms.yml",
+        ".github/workflows/release.yml",
         ".github/workflows/tests.yml",
         "CHANGELOG.md",
+        "CITATION.cff",
         "CONTRIBUTING.md",
         "README.md",
         "pyproject.toml",
@@ -137,9 +140,10 @@ if __name__ == "__main__":
     pins = []
     if args.minimum:
         for requirement in PROJECT["dependencies"]:
-            if not re.fullmatch(r"[\w.-]+>=[\d.]+", requirement):
+            floor = re.fullmatch(r"([\w.-]+)>=([\d.]+)(?:,<\d+)?", requirement)
+            if not floor:
                 raise ValueError(f"Expected a simple dependency floor: {requirement}")
-            pins.append(requirement.replace(">=", "=="))
+            pins.append(f"{floor[1]}=={floor[2]}")
     for suffix in ("-py3-none-any.whl", ".tar.gz"):
         artifact = ROOT / "dist" / (BASE + suffix)
         inspect_archive(artifact)
