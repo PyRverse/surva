@@ -3,8 +3,9 @@
 This study for #20 measures how a feature with exactly equal group means changes
 the fitted surrogate subspace. It extends the
 [first-round diagnostic](stress.md#first-round-low-count-diagnostic-for-12) from
-#12. **The runtime, the 1e-7 projector gate and the archived failures are
-unchanged.**
+#12. **The 1e-7 projector gate and the archived failures are
+unchanged.** "Runtime" below means 0.1.0rc1. The recommended calculation was
+adopted in 0.1.0rc2.
 
 ## Finding
 
@@ -94,15 +95,15 @@ It also held on the [existing controls](ties-controls.json):
 Dimensions matched and all bladderbatch outputs were finite. No fit raised an R
 warning.
 
-## Recommendation
+## Outcome
 
-Keep the gate and the failures. Consider the projection calculation for the
-runtime in a separate reviewed change. It is closer to the exact answer, removed
-two of three failures and harmed no control. Agreement with sva would still fail
-where R rounds upward, as at 75111, and that is not an error in Surva.
+Version 0.1.0rc2 uses the projection calculation. It is closer to the exact answer,
+removed two of three failures and harmed no control. A rerun of the
+[stress study](stress-0.1.0rc2.csv) changed one result, seed 75108, from failed to
+matched. Every error rate and sensitivity stayed the same.
 
-Until then, treat an exact tie as a possible cause when low-count results differ
-from sva by about 1e-6. Do not adjust data to avoid ties.
+Agreement with sva still fails where R rounds upward, as at 75111. That is not an
+error in Surva. Do not adjust data to avoid ties.
 
 ## Reproduce
 

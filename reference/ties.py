@@ -5,8 +5,8 @@ Usage: python reference/ties.py TRACE_DIRECTORY NEW_OUTPUT_DIRECTORY
 TRACE_DIRECTORY comes from reference/ties.R. Writes cases.csv with one row per
 input, rounds.csv with one row per input and iteration, and fixture.json with
 the two archived failures for the regression test. Exits 1 if any
-ordinary comparison exceeds the original 1e-7 projector gate. Every variant
-other than "direct" is a diagnostic and none is part of the runtime.
+ordinary comparison exceeds the original 1e-7 projector gate. "direct" is
+the F test of 0.1.0rc1 and "projection" the one used since 0.1.0rc2.
 """
 
 import csv
@@ -17,7 +17,7 @@ from unittest.mock import patch
 
 import numpy as np
 from scipy import special
-from trace_low import projection_pvalues
+from trace_low import direct_pvalues, projection_pvalues
 
 from surva import core
 
@@ -26,7 +26,7 @@ MODEL = np.column_stack((np.ones(24), np.repeat([0, 1], 12)))
 VARIANTS = ("direct", "projection", "shared", "exact")
 
 
-def fit(counts, test=core._f_pvalues, ties=(), values=None):
+def fit(counts, test=direct_pvalues, ties=(), values=None):
     """Run svaseq with ``test``, optionally fixing the first group p-value of ``ties``."""
     tests, densities = [], []
     estimate = core.local_fdr

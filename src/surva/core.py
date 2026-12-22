@@ -91,13 +91,16 @@ def _residual(data, model):
 
 
 def _f_pvalues(data, model, null):
-    rss = np.sum(_residual(data, model) ** 2, axis=1)
-    rss0 = np.sum(_residual(data, null) ** 2, axis=1)
+    residual = _residual(data, model)
+    rss = np.sum(residual ** 2, axis=1)
+    # Designs are nested, so this equals the drop in residual sum of squares.
+    # Subtracting the two sums instead loses all accuracy when a feature is tied.
+    gain = np.sum((_residual(data, null) - residual) ** 2, axis=1)
     denominator_df = data.shape[1] - model.shape[1]
     numerator_df = model.shape[1] - null.shape[1]
     if np.any(rss <= np.finfo(float).tiny):
         raise ValueError("a feature has zero residual variance; remove degenerate features")
-    f_stat = np.maximum(rss0 - rss, 0) / numerator_df / (rss / denominator_df)
+    f_stat = gain / numerator_df / (rss / denominator_df)
     # R reference uses 1-pf, including cancellation at extreme upper tails.
     return 1 - stats.f.cdf(f_stat, numerator_df, denominator_df)
 
