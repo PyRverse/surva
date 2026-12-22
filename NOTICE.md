@@ -1,6 +1,6 @@
 # Attribution and licensing notices
 
-Surva 0.1.0rc1 is a modified native Python adaptation, released in 2026 by PyRverse
+Surva is a modified native Python adaptation, released in 2026 by PyRverse
 contributors under **GNU GPL version 3 or later**. The distinct name and this
 notice identify it as a modified work; upstream authors do not endorse it.
 
