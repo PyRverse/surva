@@ -5,24 +5,24 @@ covariates while protecting effects specified in a biological model. It implemen
 the iterative reweighted SVA algorithm, supervised SVA, the `svaseq` moderated-log
 path, and Buja–Eyuboglu permutation dimension estimation.
 
-Version **0.1.0rc1** is a release candidate of a bounded research implementation
+Version **0.1.0rc2** is a release candidate of a bounded research implementation
 adapted from [Bioconductor sva 3.60.0](https://bioconductor.org/packages/sva/).
 It has numerical comparisons against real R output on committed synthetic
 fixtures, a seeded stress study and one public microarray cohort. That evidence
 does not establish equivalence for all datasets or replace scientific validation.
 See the [support matrix](https://github.com/PyRverse/surva/blob/main/docs/support.md), [validation evidence](https://github.com/PyRverse/surva/blob/main/docs/validation.md),
-[release evidence](https://github.com/PyRverse/surva/blob/main/docs/release-0.1.0rc1.md) and [changelog](https://github.com/PyRverse/surva/blob/main/CHANGELOG.md).
+[release evidence](https://github.com/PyRverse/surva/blob/main/docs/release-0.1.0rc2.md) and [changelog](https://github.com/PyRverse/surva/blob/main/CHANGELOG.md).
 
 ## Install
 
-Python 3.11 or newer is required. From a checkout:
+Python 3.11 or newer is required.
 
 ```bash
-python -m pip install .
+python -m pip install surva==0.1.0rc2
 ```
 
 Runtime dependencies are NumPy and SciPy. R is used only to regenerate reference
-fixtures. This repository does not claim a PyPI release is available.
+fixtures.
 
 ## Use
 
@@ -30,12 +30,18 @@ fixtures. This repository does not claim a PyPI release is available.
 import numpy as np
 from surva import sva
 
-# expression: finite dense matrix with FEATURES in rows, SAMPLES in columns.
-# condition: one numeric treatment indicator per sample, in the same order.
+# Simulate 500 features (rows) by 20 samples (columns) with a hidden batch.
+rng = np.random.default_rng(1)
+condition = np.repeat([0.0, 1.0], 10)  # One value per sample, in column order.
+batch = np.tile([0.0, 1.0], 10)
+expression = rng.normal(size=(500, 20))
+expression[:50] += 2 * condition
+expression[200:400] += 2 * batch
+
 model = np.column_stack([np.ones(expression.shape[1]), condition])
 null_model = model[:, :1]
 
-fit = sva(expression, model, null_model, n_sv=2)
+fit = sva(expression, model, null_model, n_sv=1)
 augmented_model = np.column_stack([model, fit.sv])
 ```
 
