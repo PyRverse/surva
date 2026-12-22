@@ -39,8 +39,11 @@ def expected_files(wheel: bool) -> dict[str, Path | None]:
     names = LICENSES | {
         ".gitattributes",
         ".gitignore",
+        ".github/workflows/platforms.yml",
+        ".github/workflows/release.yml",
         ".github/workflows/tests.yml",
         "CHANGELOG.md",
+        "CITATION.cff",
         "CONTRIBUTING.md",
         "README.md",
         "pyproject.toml",
