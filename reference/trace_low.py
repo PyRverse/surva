@@ -25,8 +25,16 @@ def projection_pvalues(data, model, null):
     return 1 - stats.f.cdf((gain / df1) / (rss / df2), df1, df2)
 
 
+def direct_pvalues(data, model, null):
+    """The F test of 0.1.0rc1, which subtracts the two residual sums of squares."""
+    rss, rss0 = (np.sum(core._residual(data, d) ** 2, axis=1) for d in (model, null))
+    df1 = model.shape[1] - null.shape[1]
+    df2 = data.shape[1] - model.shape[1]
+    return 1 - stats.f.cdf(np.maximum(rss0 - rss, 0) / df1 / (rss / df2), df1, df2)
+
+
 def inspect(ref):
-    original = core._f_pvalues
+    original = direct_pvalues
     first = None
 
     def capture(*args):

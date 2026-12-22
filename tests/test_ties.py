@@ -48,3 +48,25 @@ def test_archived_failures_are_retained():
     failed = {(r["seed"], r["case"]) for r in rows if r["status"] == "failed"}
     assert failed == {("75108", "original"), ("75111", "original"), ("75110", "group1_plus_one")}
     assert all(float(r["exact_in_both"]) < 1e-7 for r in rows)
+
+
+def test_runtime_gives_one_for_exact_ties():
+    from surva import f_pvalues
+
+    model = np.column_stack((np.ones(24), np.repeat([0, 1], 12)))
+    for case in CASES:
+        rows = np.array(case["ties"]) - 1
+        logged = np.log(np.array(case["counts"], dtype=float) + 1)
+        # The 0.1.0rc1 subtraction could miss by about 5e-8.
+        np.testing.assert_allclose(f_pvalues(logged, model, model[:, :1])[rows], 1, rtol=0, atol=1e-13)
+
+
+def test_stress_rerun_changes_only_the_expected_status():
+    before, after = (
+        list(csv.DictReader((ROOT / f"docs/{name}.csv").open()))
+        for name in ("stress", "stress-0.1.0rc2")
+    )
+    changed = [(b["seed"], b["case"], a["status"])
+               for b, a in zip(before, after, strict=True) if b["status"] != a["status"]]
+    assert changed == [("75108", "low", "matched")]
+    assert [a["seed"] for a in after if a["status"] == "failed"] == ["75111"]

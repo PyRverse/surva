@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0rc2 (unreleased)
+
+- The nested F test uses the squared difference of the residuals instead of
+  subtracting two sums. Exactly tied features now give p = 1. One of two
+  low-count comparison failures is resolved (#20).
+
 ## 0.1.0rc1 (unreleased)
 
 Release candidate for dense SVA, supervised SVA, `svaseq`, nested-model F tests

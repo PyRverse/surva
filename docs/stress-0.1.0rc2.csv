@@ -1,0 +1,101 @@
+seed,case,r_error,warnings,python_error,status,error,fpr,sensitivity,r_fpr,r_sensitivity
+75101,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75102,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75103,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75104,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75105,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75106,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75107,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75108,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75109,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75110,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75111,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75112,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75113,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75114,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75115,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75116,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75117,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75118,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75119,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75120,deficient,'x' must be an array of at least two dimensions,,controls provide fewer independent surrogate directions than n_sv,rank rejection,,,,,
+75101,low,,,,matched,4.635117983875503e-10,0.05625,0.325,0.05625,0.325
+75102,low,,,,matched,2.745558086436617e-10,0.04375,0.35,0.04375,0.35
+75103,low,,,,matched,2.529467399425833e-10,0.05,0.2,0.05,0.2
+75104,low,,,,matched,6.048187117801973e-09,0.05625,0.275,0.05625,0.275
+75105,low,,,,matched,1.3545145560733829e-09,0.05625,0.175,0.05625,0.175
+75106,low,,,,matched,1.9307085097342025e-10,0.025,0.3,0.025,0.3
+75107,low,,,,matched,7.35927867256958e-10,0.06875,0.3,0.06875,0.3
+75108,low,,,,matched,9.528395294999825e-10,0.0375,0.325,0.0375,0.325
+75109,low,,,,matched,1.183529940718131e-09,0.05,0.525,0.05,0.525
+75110,low,,,,matched,2.4023872335909857e-09,0.0375,0.225,0.0375,0.225
+75111,low,,,,failed,6.620537739143728e-07,0.06875,0.4,0.06875,0.4
+75112,low,,,,matched,6.255310349562171e-10,0.05625,0.3,0.05625,0.3
+75113,low,,,,matched,9.921377803513709e-11,0.03125,0.275,0.03125,0.275
+75114,low,,,,matched,6.350061310111954e-10,0.06875,0.275,0.06875,0.275
+75115,low,,,,matched,8.038676946320322e-10,0.06875,0.25,0.06875,0.25
+75116,low,,,,matched,1.0511806702862003e-09,0.03125,0.35,0.03125,0.35
+75117,low,,,,matched,3.957676963928236e-10,0.01875,0.125,0.01875,0.125
+75118,low,,,,matched,5.889665838365588e-10,0.05625,0.25,0.05625,0.25
+75119,low,,,,matched,9.542999862555135e-10,0.06875,0.275,0.06875,0.275
+75120,low,,,,matched,2.762001460876462e-10,0.01875,0.35,0.01875,0.35
+75101,partial,,,,matched,5.75850783723908e-10,0.10625,0.875,0.10625,0.875
+75102,partial,,,,matched,2.2922540254821655e-10,0.0375,0.85,0.0375,0.85
+75103,partial,,,,matched,5.24030457915714e-10,0.0375,0.925,0.0375,0.925
+75104,partial,,,,matched,3.123921815673114e-10,0.0375,0.825,0.0375,0.825
+75105,partial,,,,matched,3.925176017549603e-10,0.05,0.8,0.05,0.8
+75106,partial,,,,matched,4.872866693483857e-10,0.09375,0.875,0.09375,0.875
+75107,partial,,,,matched,2.49945987518263e-10,0.0875,0.8,0.0875,0.8
+75108,partial,,,,matched,3.760040750977467e-10,0.14375,0.725,0.14375,0.725
+75109,partial,,,,matched,2.459552561617784e-10,0.04375,0.8,0.04375,0.8
+75110,partial,,,,matched,7.477940835998176e-11,0.10625,0.875,0.10625,0.875
+75111,partial,,,,matched,2.980998607682306e-10,0.09375,0.8,0.09375,0.8
+75112,partial,,,,matched,2.0733411515427846e-10,0.03125,0.775,0.03125,0.775
+75113,partial,,,,matched,2.2418539594171172e-10,0.1125,0.85,0.1125,0.85
+75114,partial,,,,matched,5.375949685415549e-10,0.06875,0.825,0.06875,0.825
+75115,partial,,,,matched,6.175275291120386e-10,0.05,0.825,0.05,0.825
+75116,partial,,,,matched,2.0678429801801457e-10,0.04375,0.85,0.04375,0.85
+75117,partial,,,,matched,1.7326352852453653e-10,0.04375,0.725,0.04375,0.725
+75118,partial,,,,matched,3.1181369986033047e-10,0.2375,0.65,0.2375,0.65
+75119,partial,,,,matched,3.127059999830095e-10,0.11875,0.9,0.11875,0.9
+75120,partial,,,,matched,2.0157639446516384e-10,0.0375,0.85,0.0375,0.85
+75101,tied,,,,matched,5.551115123125783e-17,,,,
+75102,tied,,,,matched,2.220446049250313e-16,,,,
+75103,tied,,,,matched,0.0,,,,
+75104,tied,,,,matched,2.220446049250313e-16,,,,
+75105,tied,,,,matched,2.7755575615628914e-17,,,,
+75106,tied,,,,matched,1.1102230246251565e-16,,,,
+75107,tied,,,,matched,1.1102230246251565e-16,,,,
+75108,tied,,,,matched,8.326672684688674e-17,,,,
+75109,tied,,,,matched,1.1102230246251565e-16,,,,
+75110,tied,,,,matched,1.3877787807814457e-17,,,,
+75111,tied,,,,matched,1.3877787807814457e-16,,,,
+75112,tied,,,,matched,1.0061396160665481e-16,,,,
+75113,tied,,,,matched,3.3306690738754696e-16,,,,
+75114,tied,,,,matched,1.1102230246251565e-16,,,,
+75115,tied,,,,matched,5.551115123125783e-17,,,,
+75116,tied,,,,matched,4.163336342344337e-17,,,,
+75117,tied,,,,matched,1.3877787807814457e-16,,,,
+75118,tied,,,,matched,1.3877787807814457e-16,,,,
+75119,tied,,,,matched,1.6653345369377348e-16,,,,
+75120,tied,,,,matched,1.6653345369377348e-16,,,,
+75101,tiny,,,,matched,1.3877787807814457e-16,,,,
+75102,tiny,,,,matched,3.3306690738754696e-16,,,,
+75103,tiny,,,,matched,1.3877787807814457e-16,,,,
+75104,tiny,,,,matched,4.996003610813204e-16,,,,
+75105,tiny,,,,matched,3.3306690738754696e-16,,,,
+75106,tiny,,,,matched,1.6653345369377348e-16,,,,
+75107,tiny,,,,matched,2.636779683484747e-16,,,,
+75108,tiny,,,,matched,1.1102230246251565e-16,,,,
+75109,tiny,,,,matched,1.942890293094024e-16,,,,
+75110,tiny,,,,matched,1.942890293094024e-16,,,,
+75111,tiny,,,,matched,3.0531133177191805e-16,,,,
+75112,tiny,,,,matched,6.106226635438361e-16,,,,
+75113,tiny,,,,matched,2.220446049250313e-16,,,,
+75114,tiny,,,,matched,1.214306433183765e-16,,,,
+75115,tiny,,,,matched,2.498001805406602e-16,,,,
+75116,tiny,,,,matched,1.6653345369377348e-16,,,,
+75117,tiny,,,,matched,1.5265566588595902e-16,,,,
+75118,tiny,,,,matched,4.996003610813204e-16,,,,
+75119,tiny,,,,matched,2.42861286636753e-16,,,,
+75120,tiny,,,,matched,1.6653345369377348e-16,,,,

@@ -1,9 +1,10 @@
-"""Check the projection F test, a diagnostic, on the existing stress and bladderbatch controls.
+"""Check the projection F test, used since 0.1.0rc2, on the existing stress and bladderbatch controls.
 
 Usage: python reference/projection_controls.py STRESS_DIRECTORY BLADDER_ARCHIVE OUTPUT.json
 
 STRESS_DIRECTORY comes from reference/stress.R. Reports each control with the
-runtime test and with the projection. Exits 1 if any runtime comparison fails.
+0.1.0rc1 test, labelled "runtime", and with the projection. Exits 1 if any
+0.1.0rc1 comparison fails.
 """
 
 import json
@@ -15,11 +16,11 @@ from unittest.mock import patch
 
 import bladder
 from stress import compare
-from trace_low import projection_pvalues
+from trace_low import direct_pvalues, projection_pvalues
 
 from surva import core
 
-TESTS = {"runtime": core._f_pvalues, "projection": projection_pvalues}
+TESTS = {"runtime": direct_pvalues, "projection": projection_pvalues}
 
 
 def stress(source, test):

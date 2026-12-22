@@ -94,6 +94,7 @@ monotonized component `pvalues`, `observed` singular-value proportions,
   [low-trace.csv](low-trace.csv).
   The [tie study](ties.md) (#20) shows that the tie matters when it is the
   most extreme p-value, because it then sets the density grid for every feature.
-  Maintainer scope decision, 2026-12-17: this is a documented limitation
-  with no runtime change. Low-count inputs whose features have exactly
+  Since 0.1.0rc2 the F test avoids this cancellation, and seed 75108
+  [passes](stress-0.1.0rc2.csv). Seed 75111 still fails because R rounds
+  there. Low-count inputs whose features have exactly
   tied group means may not agree with sva within 1e-7.
