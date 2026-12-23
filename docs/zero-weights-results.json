@@ -1,0 +1,208 @@
+{
+ "protocol": "docs/corrections-protocol.md",
+ "python": "3.14.5",
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "R": "4.6.1",
+ "sva": "3.60.0",
+ "settings": [
+  {
+   "features": 200,
+   "samples": 24,
+   "data_sets": 300,
+   "stopped": [
+    {
+     "data_set": 6,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 2,
+     "largest_group_p": 0.7843495092273562,
+     "group_p_below_0.05": 0.8,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.0
+    },
+    {
+     "data_set": 28,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 1,
+     "largest_group_p": 0.6918699660663741,
+     "group_p_below_0.05": 0.94,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.9
+    },
+    {
+     "data_set": 94,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 1,
+     "largest_group_p": 0.7671398349826529,
+     "group_p_below_0.05": 0.93,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.11666666666666667
+    },
+    {
+     "data_set": 131,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 4,
+     "largest_group_p": 0.7932396835891837,
+     "group_p_below_0.05": 0.86,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.9055555555555556
+    },
+    {
+     "data_set": 158,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 2,
+     "largest_group_p": 0.7703834140455895,
+     "group_p_below_0.05": 0.7,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.027777777777777776
+    },
+    {
+     "data_set": 174,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 4,
+     "largest_group_p": 0.7672418427006775,
+     "group_p_below_0.05": 0.77,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.011111111111111112
+    },
+    {
+     "data_set": 179,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 1,
+     "largest_group_p": 0.7287707929616976,
+     "group_p_below_0.05": 0.95,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.65
+    },
+    {
+     "data_set": 184,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 1,
+     "largest_group_p": 0.7928463810780408,
+     "group_p_below_0.05": 0.865,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.005555555555555556
+    },
+    {
+     "data_set": 240,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 2,
+     "largest_group_p": 0.7893465655757272,
+     "group_p_below_0.05": 0.78,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.06666666666666667
+    },
+    {
+     "data_set": 284,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 1,
+     "largest_group_p": 0.7019083102835748,
+     "group_p_below_0.05": 0.915,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.005555555555555556
+    },
+    {
+     "data_set": 287,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 3,
+     "largest_group_p": 0.7832188549967511,
+     "group_p_below_0.05": 0.87,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.4777777777777778
+    }
+   ]
+  },
+  {
+   "features": 200,
+   "samples": 96,
+   "data_sets": 300,
+   "stopped": [
+    {
+     "data_set": 58,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 2,
+     "largest_group_p": 0.7884145599135,
+     "group_p_below_0.05": 0.85,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.03333333333333333
+    },
+    {
+     "data_set": 93,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 1,
+     "largest_group_p": 0.7769006857427763,
+     "group_p_below_0.05": 0.885,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.005555555555555556
+    },
+    {
+     "data_set": 128,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 2,
+     "largest_group_p": 0.7632951969194309,
+     "group_p_below_0.05": 0.885,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.08888888888888889
+    },
+    {
+     "data_set": 232,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 1,
+     "largest_group_p": 0.7721522131172164,
+     "group_p_below_0.05": 0.95,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.9222222222222223
+    },
+    {
+     "data_set": 246,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 1,
+     "largest_group_p": 0.7417043283622407,
+     "group_p_below_0.05": 0.95,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.06111111111111111
+    },
+    {
+     "data_set": 247,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 1,
+     "largest_group_p": 0.7795292132387797,
+     "group_p_below_0.05": 0.905,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.1388888888888889
+    },
+    {
+     "data_set": 271,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 3,
+     "largest_group_p": 0.7826784009603459,
+     "group_p_below_0.05": 0.845,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.0
+    }
+   ]
+  },
+  {
+   "features": 500,
+   "samples": 24,
+   "data_sets": 300,
+   "stopped": [
+    {
+     "data_set": 229,
+     "error": "posterior weights support fewer surrogate directions than n_sv; every feature has a weight of zero, because no p-value of the group is 0.8 or more, and every feature then counts as affected by the group; this happens by chance with a strong hidden factor and few features",
+     "iteration": 1,
+     "largest_group_p": 0.7999101687946818,
+     "group_p_below_0.05": 0.936,
+     "nonzero_weights": 0,
+     "R_below_0.05": 0.03333333333333333
+    }
+   ]
+  },
+  {
+   "features": 1000,
+   "samples": 24,
+   "data_sets": 300,
+   "stopped": []
+  }
+ ]
+}

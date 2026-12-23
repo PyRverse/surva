@@ -289,8 +289,8 @@ def _zero_weights(pprob_gam, pprob_b):
                 "surrogates; there may be no hidden factor")
     if (pprob_b == 1).all():
         return ("; every feature has a weight of zero, because no p-value of the group is 0.8 or "
-                "more, and every feature then counts as affected by the group; this happens by "
-                "chance with a strong hidden factor and few features")
+                "more, and every feature then counts as affected by the group; this can happen "
+                "with a strong hidden factor, mostly with few features")
     return ""
 
 

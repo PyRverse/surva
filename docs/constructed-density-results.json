@@ -1,0 +1,155 @@
+{
+ "protocol": "docs/corrections-protocol.md",
+ "python": "3.14.5",
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "R": "4.6.1",
+ "sva": "3.60.0",
+ "limit": 1e-07,
+ "cases": {
+  "-1, None": {
+   "passed": false,
+   "largest_difference": 3.1773664020962045e-06,
+   "R_negative": 2,
+   "R_smallest": -0.16079233037847174,
+   "R_median": 0.022205872618317385,
+   "surva_median": 0.022205654782680925
+  },
+  "-1, 3": {
+   "passed": false,
+   "largest_difference": 1.6912058790966022e-06,
+   "R_negative": 1,
+   "R_smallest": -0.028372554218914114,
+   "R_median": 0.04774752280340395,
+   "surva_median": 0.04774583159752485
+  },
+  "-1, 3.5": {
+   "passed": false,
+   "largest_difference": 4.6127023484165974e-07,
+   "R_negative": 1,
+   "R_smallest": -0.017751420081292546,
+   "R_median": 0.012156144806728214,
+   "surva_median": 0.01215599437028102
+  },
+  "-1, 4": {
+   "passed": false,
+   "largest_difference": 3.276755922931862e-06,
+   "R_negative": 1,
+   "R_smallest": -0.02481002451142394,
+   "R_median": 0.009422676185537968,
+   "surva_median": 0.009422737338626794
+  },
+  "-1, 4.5": {
+   "passed": false,
+   "largest_difference": 8.51474557955062e-07,
+   "R_negative": 1,
+   "R_smallest": -0.06566449965665307,
+   "R_median": 0.012288979963471062,
+   "surva_median": 0.012288500453727752
+  },
+  "-1, 10": {
+   "passed": false,
+   "largest_difference": 2.4516574139515912e-05,
+   "R_negative": 0,
+   "R_smallest": 0.15622995280606572,
+   "R_median": 0.15622995280606572,
+   "surva_median": 0.15625446938020524
+  },
+  "-1.5, None": {
+   "passed": false,
+   "largest_difference": 7.986678394189539e-07,
+   "R_negative": 0,
+   "R_smallest": 0.024236205075314272,
+   "R_median": 0.024236205075314272,
+   "surva_median": 0.024235423159305925
+  },
+  "-1.5, 3": {
+   "passed": false,
+   "largest_difference": 5.130455955175417e-07,
+   "R_negative": 1,
+   "R_smallest": -0.018335282961955742,
+   "R_median": 0.02105147193027003,
+   "surva_median": 0.021051984975865547
+  },
+  "-1.5, 3.5": {
+   "passed": false,
+   "largest_difference": 4.0151239389940585e-06,
+   "R_negative": 1,
+   "R_smallest": -0.0063417813520277935,
+   "R_median": 0.006996485722188402,
+   "surva_median": 0.006996412017948656
+  },
+  "-1.5, 4": {
+   "passed": false,
+   "largest_difference": 8.924983178060231e-07,
+   "R_negative": 1,
+   "R_smallest": -0.005667569945950098,
+   "R_median": 0.003827390955705292,
+   "surva_median": 0.003827411789705582
+  },
+  "-1.5, 4.5": {
+   "passed": false,
+   "largest_difference": 4.283718388120583e-06,
+   "R_negative": 1,
+   "R_smallest": -0.007693026768835098,
+   "R_median": 0.0034260042981623783,
+   "surva_median": 0.0034260015199391925
+  },
+  "-1.5, 10": {
+   "passed": false,
+   "largest_difference": 1.1473285089352858e-07,
+   "R_negative": 1,
+   "R_smallest": -0.021907622176352087,
+   "R_median": 0.003547234802496335,
+   "surva_median": 0.0035472629952181703
+  },
+  "-2, None": {
+   "passed": false,
+   "largest_difference": 9.632135864467983e-07,
+   "R_negative": 0,
+   "R_smallest": 0.00232896784564963,
+   "R_median": 0.00232896784564963,
+   "surva_median": 0.0023289204745735774
+  },
+  "-2, 3": {
+   "passed": false,
+   "largest_difference": 4.0814408958089743e-07,
+   "R_negative": 0,
+   "R_smallest": 0.009246765182625702,
+   "R_median": 0.009246765182625702,
+   "surva_median": 0.00924716191909937
+  },
+  "-2, 3.5": {
+   "passed": false,
+   "largest_difference": 4.5404369486412577e-07,
+   "R_negative": 1,
+   "R_smallest": -0.003252317834593905,
+   "R_median": 0.0024928341834004717,
+   "surva_median": 0.0024928154573239493
+  },
+  "-2, 4": {
+   "passed": false,
+   "largest_difference": 1.1772957831390762e-06,
+   "R_negative": 1,
+   "R_smallest": -0.0018890256371717055,
+   "R_median": 0.001469492334055987,
+   "surva_median": 0.0014694990067759385
+  },
+  "-2, 4.5": {
+   "passed": false,
+   "largest_difference": 5.863806151196194e-07,
+   "R_negative": 1,
+   "R_smallest": -0.001801998424568003,
+   "R_median": 0.0010606131020333626,
+   "surva_median": 0.0010606149588315856
+  },
+  "-2, 10": {
+   "passed": false,
+   "largest_difference": 1.624787574985853e-05,
+   "R_negative": 0,
+   "R_smallest": 0.04020643419527904,
+   "R_median": 0.04020643419527904,
+   "surva_median": 0.04021066324662217
+  }
+ }
+}
