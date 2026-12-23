@@ -19,7 +19,8 @@ from ._labels import _labels, _match, _order, _show
 
 _PRIOR = 1e-4  # Prior count of the reference implementation.
 _BLOCK = 2**21  # Largest number of elements in a temporary gene-by-gene block.
-_LARGEST = 2**53  # Larger whole numbers are not exact in double precision.
+_LARGEST = 2.0**53  # Larger whole numbers are not exact in double precision.
+_SUSPICIOUS = 100  # Warn if a corrected count is this many times the largest count of its gene.
 
 
 @dataclass(frozen=True)
@@ -31,7 +32,8 @@ class ComBatSeqFit:
     ``dispersion_star`` are the values after shrinkage, and equal to the others without it.
     The corrected counts follow a dispersion that is the mean of ``dispersion_star`` over
     batches. Rows follow ``batches`` and columns the genes of ``counts``; genes that were left
-    unchanged have NaN. ``common_dispersion`` has one value per batch.
+    unchanged have NaN, and are False in ``adjusted``. ``common_dispersion`` has one value per
+    batch.
     """
 
     corrected: object
@@ -130,6 +132,15 @@ def _covariate_columns(covariates, n):
     return values[:, kept], [names[j] for j in kept]
 
 
+def _standardized(covariates):
+    """Centre and scale numeric covariates. Columns of 0 and 1 are categories and stay."""
+    out = covariates.copy()
+    numeric = ~np.isin(covariates, (0, 1)).all(axis=0)
+    out[:, numeric] -= out[:, numeric].mean(axis=0)
+    out[:, numeric] /= out[:, numeric].std(axis=0, ddof=1)
+    return out
+
+
 def _check_confounding(batches, group, covariates, names):
     """Raise an error unless batch, group and covariate effects can be told apart."""
     if _redundant(both := np.hstack([batches, group]), both):
@@ -159,7 +170,9 @@ def _batch_dispersions(y, offset, model, level):
     else:
         values = np.linalg.eigvalsh(model.T @ model)
         if values[0] <= 1e-13 * values[-1]:
-            raise ValueError("the covariates have very different scales; standardise them first")
+            raise ValueError(f"the covariates cannot be told apart numerically in batch {level!r}, "
+                             "because their scales are too different or they hardly vary there; "
+                             "use standardize=True, or remove a covariate")
     common = nb.common_dispersion(y, offset, model)
     if np.isnan(common):
         raise ValueError(f"no gene has five or more counts in batch {level!r}, so its dispersion "
@@ -189,8 +202,8 @@ def _log_rising(x, size):
 def _shrink(y, mean, dispersion, gamma):
     """Average the estimates of all other genes, weighted by their likelihood in one batch.
 
-    A gene keeps its own estimates if all likelihoods are zero. That is common with many
-    samples, because the likelihoods are products, and it is what R does.
+    A gene keeps its own estimates if all likelihoods are zero, as in R. They are products over
+    samples, so this can happen with about a hundred samples or more in a batch.
     """
     m, size = len(y), 1 / dispersion
     values, code = np.unique(y, return_inverse=True)
@@ -257,15 +270,18 @@ def _quantile(probability, mean, size):
     """Return the smallest count with at least this cumulative probability, as qnbinom.
 
     Like R, start from a Cornish-Fisher approximation and allow for rounding with a factor of
-    1 - 8 eps. Here the count is then found by Newton steps inside a bracket.
+    1 - 8 eps. Here the count is then found by Newton steps inside a bracket. The result is
+    infinite if the count would not be an exact whole number in double precision.
     """
-    result = np.zeros(len(probability))
-    active = np.flatnonzero(probability > 0)
+    result = np.where(np.isfinite(mean), 0, np.inf)
+    active = np.flatnonzero((probability > 0) & np.isfinite(mean))
     p, mean, size = probability[active], mean[active], size[active]
-    sigma = np.sqrt(mean * (1 + mean / size))
+    with np.errstate(over="ignore"):
+        sigma = np.sqrt(mean * (1 + mean / size))
     z = special.ndtri(p)
-    x = np.rint(mean + sigma * z + (1 + 2 * mean / size) * (z * z - 1) / 6)
-    x = np.maximum(x, 0)
+    with np.errstate(over="ignore", invalid="ignore"):
+        x = np.rint(mean + sigma * z + (1 + 2 * mean / size) * (z * z - 1) / 6)
+    x = np.clip(np.where(np.isnan(x), _LARGEST, x), 0, _LARGEST)
     p = p * (1 - 8 * np.finfo(float).eps)
     low, high = np.full(len(p), -1.0), np.full(len(p), np.inf)
     for iteration in range(2000):
@@ -283,7 +299,8 @@ def _quantile(probability, mean, size):
         middle = np.floor((low + np.where(bounded, high, 0)) / 2)
         # Newton steps can be poor far from the target, so take the middle now and then.
         x = np.where(bounded & ((x <= low) | (x >= high) | (iteration % 4 == 3)), middle, x)
-        more = high - low > 1
+        x = np.minimum(x, _LARGEST)
+        more = (high - low > 1) & (low < _LARGEST)
         if not more.all():
             result[active[~more]] = high[~more]
             active, p, mean, size, sigma, x, low, high = (
@@ -295,7 +312,8 @@ def _match_quantiles(y, mean, dispersion, new_mean, new_dispersion):
     """Move counts to the same quantile of the batch-free distribution.
 
     As in R, counts of 0 and 1 are kept, and so are counts in the upper 0.01% of their
-    distribution. ``dispersion`` arrays have one value per gene.
+    distribution. ``dispersion`` arrays have one value per gene. Counts that are too large to
+    be exact are infinite.
     """
     out = y.copy()
     row, column = np.nonzero(y > 1)
@@ -308,8 +326,19 @@ def _match_quantiles(y, mean, dispersion, new_mean, new_dispersion):
     return out
 
 
-def combat_seq(counts, batch, group=None, covariates=None, *, full_mod=True, shrink=False,
-               shrink_disp=False, gene_subset_n=None, seed=0, return_fit=False):
+def _warn_genes(counts, rows, message, advice):
+    """Warn about some genes, by label if ``counts`` has labels and by position otherwise."""
+    if not len(rows):
+        return
+    labels = _labels(counts, "index")
+    shown = _show(rows.tolist() if labels is None else [labels[i] for i in rows])
+    where = "row positions " if labels is None else ""
+    warnings.warn(f"{len(rows)} gene{'s' if len(rows) > 1 else ''} {message} ({where}{shown}). "
+                  f"{advice}", UserWarning, stacklevel=3)
+
+
+def combat_seq(counts, batch, group=None, covariates=None, *, standardize=True, full_mod=True,
+               shrink=False, shrink_disp=False, gene_subset_n=None, seed=0, return_fit=False):
     """Remove known batch effects from raw counts with ComBat-seq.
 
     ``counts`` is genes x samples and holds whole numbers that were not normalised. ``batch``
@@ -319,9 +348,15 @@ def combat_seq(counts, batch, group=None, covariates=None, *, full_mod=True, shr
     DataFrame in which text and categories are expanded as R does with factors.
     ``full_mod=False`` ignores ``group``.
 
+    Numeric covariates are centred and scaled, except for columns of 0 and 1. R does not do
+    this, and can then return absurd counts for a covariate that is far from zero, such as
+    height or a calendar year. ``standardize=False`` uses the values as they are, as R does.
+
     A negative-binomial model is fitted to each gene, with a dispersion for each batch, and
     every count is moved to the same quantile of the distribution without the batch effect. The
-    result is again whole numbers. Genes with only zeros in a batch are returned unchanged.
+    result is again whole numbers. Genes with only zeros in a batch are returned unchanged, and
+    so are genes for which a corrected count would be too large to be a whole number. Warnings
+    name the latter, and genes with a corrected count far above all their counts.
 
     ``shrink=True`` replaces the batch effects of each gene by an average over the other genes,
     weighted by their likelihood, and ``shrink_disp=True`` does the same with the dispersions.
@@ -336,8 +371,8 @@ def combat_seq(counts, batch, group=None, covariates=None, *, full_mod=True, shr
     Do not treat corrected counts as raw data in later tests, least of all if ``group`` was
     given. Differences between groups can then look more certain than they are.
     """
-    for value, name in ((full_mod, "full_mod"), (shrink, "shrink"), (shrink_disp, "shrink_disp"),
-                        (return_fit, "return_fit")):
+    for value, name in ((standardize, "standardize"), (full_mod, "full_mod"), (shrink, "shrink"),
+                        (shrink_disp, "shrink_disp"), (return_fit, "return_fit")):
         if not isinstance(value, (bool, np.bool_)):
             raise ValueError(f"{name} must be True or False")
     if not shrink and (shrink_disp or gene_subset_n is not None):
@@ -365,6 +400,8 @@ def combat_seq(counts, batch, group=None, covariates=None, *, full_mod=True, shr
         groups = groups[:, :0]
     others, names = _covariate_columns(covariates, n)
     _check_confounding(batches, groups, others, names)
+    if standardize:
+        others = _standardized(others)
     wanted = np.hstack([groups, others])
     design, model = np.hstack([batches, wanted]), np.hstack([np.ones((n, 1)), wanted])
 
@@ -388,18 +425,24 @@ def combat_seq(counts, batch, group=None, covariates=None, *, full_mod=True, shr
 
     shape = (len(levels), len(rows))
     common, dispersion, gamma = np.empty(len(levels)), np.empty(shape), np.empty(shape)
-    for k, index in enumerate(samples):
-        common[k], dispersion[k] = _batch_dispersions(
-            y[:, index], offset[index], model[index], levels[k])
-    mean = np.empty(y.shape)
-    for block in nb.blocks(*y.shape):
-        part, phi = y[block], dispersion[:, block].T[:, member]
-        coefficients = nb.fit(*nb.add_prior(part, offset, _PRIOR), phi, design)[0]
-        level = coefficients[:, :len(levels)] @ (sizes / n)
-        shifted = offset + level[:, None]
-        mean[block] = nb.fit(part, shifted, phi, design)[1]
-        coefficients = nb.fit(*nb.add_prior(part, shifted, _PRIOR), phi, design)[0]
-        gamma[:, block] = coefficients[:, :len(levels)].T
+    try:
+        for k, index in enumerate(samples):
+            common[k], dispersion[k] = _batch_dispersions(
+                y[:, index], offset[index], model[index], levels[k])
+        mean = np.empty(y.shape)
+        for block in nb.blocks(*y.shape):
+            part, phi = y[block], dispersion[:, block].T[:, member]
+            coefficients = nb.fit(*nb.add_prior(part, offset, _PRIOR), phi, design)[0]
+            level = coefficients[:, :len(levels)] @ (sizes / n)
+            shifted = offset + level[:, None]
+            mean[block] = nb.fit(part, shifted, phi, design)[1]
+            coefficients = nb.fit(*nb.add_prior(part, shifted, _PRIOR), phi, design)[0]
+            gamma[:, block] = coefficients[:, :len(levels)].T
+    except FloatingPointError as error:
+        advice = ("remove genes with extreme counts" if standardize or not others.size else
+                  "use standardize=True")
+        raise ValueError(f"the model could not be fitted because a mean overflowed; {advice}"
+                         ) from error
 
     gamma_star, dispersion_star = gamma, dispersion
     if shrink:
@@ -413,18 +456,30 @@ def combat_seq(counts, batch, group=None, covariates=None, *, full_mod=True, shr
         if not shrink_disp:
             dispersion_star = dispersion
     target = dispersion_star.mean(axis=0)
-    corrected = values.astype(np.int64)
+    moved = np.empty(y.shape)
     for k, index in enumerate(samples):
         for block in nb.blocks(len(rows), len(index)):
-            means = mean[np.ix_(rows_block := np.arange(len(rows))[block], index)]
-            corrected[np.ix_(rows[block], index)] = _match_quantiles(
-                y[np.ix_(rows_block, index)], means, dispersion[k, block],
-                means * np.exp(-gamma_star[k, block])[:, None], target[block])
+            part = np.ix_(np.arange(len(rows))[block], index)
+            with np.errstate(over="ignore", invalid="ignore"):
+                target_mean = mean[part] * np.exp(-gamma_star[k, block])[:, None]
+            moved[part] = _match_quantiles(
+                y[part], mean[part], dispersion[k, block], target_mean, target[block])
+    top = moved.max(axis=1)
+    usable = top < _LARGEST
+    suspicious = rows[usable & (top > _SUSPICIOUS * y.max(axis=1))]
+    unusable = rows[~usable]
+    adjusted[unusable] = False
+    corrected = values.astype(np.int64)
+    corrected[rows[usable]] = moved[usable]
 
-    partly = int(np.sum(seen.any(axis=1) & ~adjusted))
+    partly = int(np.sum(seen.any(axis=1) & ~seen.all(axis=1)))
     if partly:
         warnings.warn(f"{partly} gene{'s' if partly > 1 else ''} with counts in some batches but "
                       "only zeros in others: returned unchanged", UserWarning, stacklevel=2)
+    _warn_genes(counts, unusable, "returned unchanged because a corrected count would be too "
+                "large to be exact", "Look for extreme counts in such genes")
+    _warn_genes(counts, suspicious, f"with a corrected count more than {_SUSPICIOUS} times the "
+                "largest count of the gene", "The model does not fit such genes; leave them out")
     if hasattr(counts, "columns") and hasattr(counts, "iloc"):
         corrected = type(counts)(corrected, index=counts.index, columns=counts.columns)
     if not return_fit:
@@ -432,7 +487,7 @@ def combat_seq(counts, batch, group=None, covariates=None, *, full_mod=True, shr
 
     def spread(estimates):
         full = np.full((len(levels), len(values)), np.nan)
-        full[:, rows] = estimates
+        full[:, rows[usable]] = estimates[:, usable]
         return full
 
     return ComBatSeqFit(corrected, levels, adjusted, common, spread(dispersion),
