@@ -141,6 +141,26 @@ counts nor the corrected counts are bundled. Only aggregate numbers are in
 [`reference/combatseq_second.R`](../reference/combatseq_second.R) writes the simulated references
 of the [second comparison](combatseq-2.md), with `tests/fixtures/combatseq_second.json`.
 
+## Public data of the 0.2.0rc1 comparisons
+
+[`reference/public_data.R`](../reference/public_data.R) checks the SHA-256 of each download and
+analyses it with sva. No data and no corrected values are bundled; only aggregate numbers and the
+rows and samples of differing cells are in
+[`public-data-results.json`](public-data-results.json).
+
+| Data | Source |
+| --- | --- |
+| griffith | as [above](#combat-seq-references) |
+| zebrafish | Bioconductor zebrafishRNASeq 1.34.0 |
+| airway | Bioconductor airway 1.34.0 |
+| pasilla | Bioconductor pasilla 1.42.0 |
+| olf, imr90 | Bioconductor HarmanData 1.42.0 |
+| bottomly | count table and sample table of [ReCount](http://bowtie-bio.sourceforge.net/recount/) |
+
+The [rerun with Bioconductor 3.24](bioc-3.24.md) used sva 3.62.1 and edgeR 5.0.1 as references.
+The C source of edgeR 5.0.1 (GPL-2.0-or-later) was compared with that of 4.10.7 to explain
+differences; no code was adapted from it.
+
 ## Existing Python work
 
 Python SVA work already exists. This project makes no claim to be the first:

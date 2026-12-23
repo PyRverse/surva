@@ -10,16 +10,18 @@ They are the project's own rules. No independent statistician has reviewed them.
 | sva | 3.60.0 | 3.62.1 |
 | edgeR (used by ComBat-seq) | 4.10.7 | 5.0.1 |
 | limma (used by `psva`) | 3.68.4 | 4.0.1 |
-| Use | All comparisons recorded so far, with R 4.6.1 | Second run of ComBat-seq (edgeR only); target for new methods |
+| Use | Pinned reference of the package, with R 4.6.1 | All recorded comparisons [repeated](bioc-3.24.md) on 2026-12-23; target for new methods |
 
-New methods target Bioconductor 3.24. ComBat-seq is an exception: its limits
-[were set](combatseq-protocol.md) against sva 3.60.0 with edgeR 4.10.7 (3.23), and edgeR 5.0.1
-was run beside it to show how much R changes. ComBat was [compared](combat.md) with sva
-3.60.0 only, because its R code is identical in 3.62.1. The R code, compiled code and exported
-functions of sva 3.62.1 and 3.60.0 are identical, so no change is expected for
-the methods Surva already has. That is a reading of the source: the recorded
-comparisons have not been rerun with 3.24. The other packages that sva uses are
-pinned when a reference is generated, as in
+New methods target Bioconductor 3.24. The methods Surva has now stay pinned to 3.23.
+
+**What the repeat with 3.24 showed:** the limits were the original ones. `sva`, `svaseq`, `num.sv`,
+`f.pvalue` and `fsva` pass and fail in the same cases as before, all 165 ComBat cases pass, and 14 of
+65 ComBat-seq cases fail (15 with 3.23). No call at a false discovery rate of 0.05 differs. The R
+code of sva is identical in both versions. edgeR 5.0.1 corrected a
+[constant](bioc-3.24.md#the-corrected-constant-in-edger-501) that Surva keeps as in 4.10.7. One slow
+ComBat fit was left out.
+
+The other packages that sva uses are pinned when a reference is generated, as in
 [`provenance.json`](../tests/fixtures/provenance.json).
 
 ## Three separate judgements
@@ -54,9 +56,9 @@ between Surva and R is set beside the largest change in R itself. The report cou
 the features where Surva differs by more than R does. This puts a difference in
 context. It does not turn a failure under 1 or 2 into a pass.
 
-The SVA comparisons recorded so far cover the first judgement and parts of the second.
-Only the comparisons of [ComBat](combat.md) and ComBat-seq ([first](combatseq.md),
-[second](combatseq-2.md)) include the third.
+The first SVA comparisons cover the first judgement and parts of the second. The comparisons of
+[ComBat](combat.md), ComBat-seq ([first](combatseq.md), [second](combatseq-2.md)) and
+[public data](public-data.md) include all three.
 
 ## Rules for every comparison
 
@@ -76,5 +78,6 @@ Only the comparisons of [ComBat](combat.md) and ComBat-seq ([first](combatseq.md
 
 Matching R is not evidence of error control. A faithful port repeats the errors of
 the original, including any false positives in small studies. That needs separate
-simulations with a known answer. The [false-positive study](false-positives.md) is the first
-for Surva and covers only data without any group difference.
+simulations with a known answer. For Surva there is one [without any group
+difference](false-positives.md) and one [with real effects](real-effects.md). The second found far
+too many false positives in some settings, in Surva and R alike.

@@ -88,6 +88,11 @@ and `b_prior` are the variables inside `ComBat`, which R does not return.
 
 R prints progress messages; Surva does not.
 
+### Newer Bioconductor versions
+
+Surva is pinned to Bioconductor 3.23. Against [3.24](bioc-3.24.md) the results are the same, except for
+a few ComBat-seq counts.
+
 ## Names
 
 R's sva does not compare the column names of `dat` with the row names of `mod`.
