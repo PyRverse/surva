@@ -8,9 +8,14 @@
   does a default integer index next to named samples or next to the same integers in
   another order. Two labelled designs must agree with each other. Results are still
   arrays, and input that was already aligned gives exactly the same numbers.
+- New function `combat`, a port of `ComBat` from sva 3.60.0: covariates, parametric and
+  non-parametric priors, mean-only, reference batch, missing values, features constant
+  within a batch and batches of one sample. `return_fit=True` also returns the estimates
+  and priors. It keeps DataFrame labels and matches `batch` and `model` by sample name.
+  See the [comparison with R](docs/combat.md) and [its limits](docs/support.md#combat).
 - New pages: [how results are judged against R](docs/acceptance.md) and
   [coming from R](docs/coming-from-r.md). The README lists what works and what is missing.
-- Scope: ComBat and ComBat-seq now belong in Surva and are planned next. They are not
+- Scope: ComBat and ComBat-seq now belong in Surva. ComBat-seq is planned next and is not
   available yet.
 
 ## 0.1.0rc2

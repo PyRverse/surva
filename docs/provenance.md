@@ -13,7 +13,11 @@ from the independently developed pySVA repositories was copied.
 - Source paths inspected: `R/sva.R`, `R/svaseq.R`, `R/ssva.R`,
   `R/irwsva.build.R`, `R/f.pvalue.R`, `R/num.sv.R`, `R/helper.R`, and
   `src/sva.c`. The IRW, BE, control-weighting and monotone local-FDR operations
-  are adapted here. Package metadata declares **Artistic-2.0**.
+  are adapted here. ComBat is adapted from `R/ComBat.R` and the functions `aprior`,
+  `bprior`, `postmean`, `postvar`, `it.sol`, `int.eprior` and `Beta.NA` in `R/helper.R`.
+  `tests/test_combat.py` ports the ideas, simulated data and published values of
+  `tests/testthat/test_combat_sim.R`, `test_combat_errors.R` and
+  `test_combat_bladderbatch.R`. Package metadata declares **Artistic-2.0**.
 - Authors credited in upstream metadata: Jeffrey T. Leek, W. Evan Johnson,
   Hilary S. Parker, Elana J. Fertig, Andrew E. Jaffe, Yuqing Zhang,
   John D. Storey, and Leonardo Collado Torres.
@@ -23,6 +27,9 @@ Primary method references:
 - Leek JT and Storey JD (2007), *Capturing Heterogeneity in Gene Expression
   Studies by Surrogate Variable Analysis*,
   <https://doi.org/10.1371/journal.pgen.0030161>.
+- Johnson WE, Li C and Rabinovic A (2007), *Adjusting batch effects in microarray
+  expression data using empirical Bayes methods*, Biostatistics 8(1):118-127,
+  <https://doi.org/10.1093/biostatistics/kxj037>. This is the ComBat method.
 - Leek JT (2014), *svaseq: removing batch effects and other unwanted noise from
   sequencing data*, <https://doi.org/10.1093/nar/gku864>.
 - Leek JT et al. (2012), *The sva package for removing batch effects and other
@@ -72,6 +79,16 @@ identifiers are archived in [`bladder-results.json`](bladder-results.json).
 project code that ports the input rules of
 [`reference/check_bladder.R`](../reference/check_bladder.R).
 
+## ComBat references
+
+[`reference/combat.R`](../reference/combat.R) simulates data, calls `ComBat` of sva 3.60.0
+and writes `tests/fixtures/combat.json`. It also repeats the simulated data of the upstream
+tests. [`reference/combat_underflow.R`](../reference/combat_underflow.R) writes
+`tests/fixtures/combat_underflow.json`, a small case in which R returns `NaN`.
+[`reference/combat_bladder.R`](../reference/combat_bladder.R) runs the same function
+on bladderbatch. As above, that data and its corrected values are not bundled; only
+aggregate numbers are in [`combat-results.json`](combat-results.json).
+
 ## Existing Python work
 
 Python SVA work already exists. This project makes no claim to be the first:
@@ -87,5 +104,5 @@ Python SVA work already exists. This project makes no claim to be the first:
   not a claim about future coverage or maintenance.
 
 Surva's distinct scope here is a native, reference-checked implementation of the
-iterative reweighted SVA path, with explicit numerical and validation boundaries.
-
+iterative reweighted SVA path and of ComBat with all its numerical options, with
+explicit numerical and validation boundaries.

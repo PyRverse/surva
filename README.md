@@ -3,7 +3,8 @@
 **Native Python surrogate variable analysis.** Surva estimates hidden nuisance
 covariates while protecting effects specified in a biological model. It implements
 the iterative reweighted SVA algorithm, supervised SVA, the `svaseq` moderated-log
-path, and Buja–Eyuboglu permutation dimension estimation.
+path, and Buja–Eyuboglu permutation dimension estimation. After 0.1.0rc2 (on GitHub,
+not yet released) it also has ComBat, which removes known batch effects.
 
 Version **0.1.0rc2** is a release candidate of a bounded research implementation
 adapted from [Bioconductor sva 3.60.0](https://bioconductor.org/packages/sva/).
@@ -19,12 +20,14 @@ Surva is an independent port. It is not made or endorsed by the authors of the R
 package. It follows sva 3.60.0 from Bioconductor 3.23.
 
 **Works:** `sva` with its default iterative method, supervised SVA, `svaseq`, the
-default estimate of the number of surrogates (`num.sv`) and the F test (`f.pvalue`).
+default estimate of the number of surrogates (`num.sv`), the F test (`f.pvalue`) and,
+after 0.1.0rc2, `ComBat`.
 
 **Missing or limited:**
 
-- There is no ComBat or ComBat-seq yet. They are planned next. Frozen SVA, two-step
-  SVA and the Leek estimate are also missing. Surva does not replace the whole R package.
+- There is no ComBat-seq yet. It is planned next. Use `combat` on log-scale data, not on
+  counts. Frozen SVA, two-step SVA and the Leek estimate are also missing. Surva does not
+  replace the whole R package.
 - On real RNA-seq counts, differences from R can exceed our 1e-7 limit. They grow when
   few residual degrees of freedom are left.
 - False positives have not been studied for Surva. Agreement with R does not show that
@@ -70,7 +73,7 @@ augmented_model = np.column_stack([model, fit.sv])
 ```
 
 `fit.sv` has shape `(samples, n_sv)`. Include these covariates in a downstream
-model appropriate to the assay. Surva does not return a “batch-corrected” matrix.
+model appropriate to the assay. `sva` does not return a “batch-corrected” matrix.
 Surrogate signs are arbitrary; compare subspaces, not signed vectors.
 
 **In version 0.1.0rc2, samples and features are read by position, also in pandas
@@ -82,6 +85,30 @@ matched by name to the columns of the data, and a `controls` Series to its rows.
 different order is corrected. Names that differ, repeat or are missing raise an error,
 and so does a default 0, 1, 2, ... index next to named samples or next to the same
 numbers in another order. Results are always arrays in the order of the data.
+
+### Known batches: ComBat
+
+If the batches are known, `combat` returns a corrected matrix. This continues the example
+above and needs a version after 0.1.0rc2.
+
+```python
+from surva import combat
+
+corrected = combat(expression, batch, condition)
+```
+
+`batch` has one label per sample, as text or numbers. The third argument holds covariates
+whose effects should be kept. Options are `par_prior=False`, `mean_only=True` and
+`ref_batch=`. A DataFrame gives a DataFrame with the same labels, and NaN marks missing
+values. The data must be normalised and on a log-like scale.
+
+**Do not test the corrected values as if they were raw data.** If the groups are spread
+unevenly over the batches, differences between groups can look far more certain than they
+are ([Nygaard et al. 2016](https://doi.org/10.1093/biostatistics/kxv027)). For tests, keep
+the original data and put the batch in the model. See
+[the limits of ComBat](https://github.com/PyRverse/surva/blob/main/docs/support.md#combat).
+
+### More options
 
 Run [the complete synthetic example](https://github.com/PyRverse/surva/blob/main/examples/quickstart.py):
 
@@ -112,11 +139,11 @@ permutation schedules are supported for cross-language validation.
 
 Models must be full rank and nested, with an intercept in the null model and
 positive residual degrees of freedom after adding surrogates. Filter constant
-features before IRW. Missing values, sparse inputs, unsupported methods and
-degenerate weighted fits are rejected. Surva cannot identify confounded
+features before IRW. Missing values (except in `combat`), sparse inputs, unsupported
+methods and degenerate weighted fits are rejected. Surva cannot identify confounded
 biological and nuisance effects from a design that does not distinguish them.
 
-The package does not yet implement ComBat or ComBat-seq, and has no frozen SVA,
+The package does not yet implement ComBat-seq, and has no frozen SVA,
 two-step SVA, Leek dimension estimation, feature filtering, or a full Bioconductor
 object/API layer. Existing Python tools already cover some related functionality; see
 [alternatives and provenance](https://github.com/PyRverse/surva/blob/main/docs/provenance.md).
