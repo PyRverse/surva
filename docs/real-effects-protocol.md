@@ -53,8 +53,8 @@ Each is an F test of the group with these columns added to both models:
 
 For the features without an effect, the share with p < 0.05, averaged over data sets, with its
 standard error. A rate is **inflated** if it is above 5% by more than two standard errors and
-above 5.5%, as in the earlier study. Also: the share of true effects with p < 0.05, and the share of false
-calls among all calls at a false discovery rate of 0.05.
+above 5.5%, as in the earlier study. Also: the share of true effects with p < 0.05, and the share
+of false calls among all calls at a false discovery rate of 0.05.
 
 **Mechanism.** If the surrogates do not contain a hidden factor completely, a part of it that is
 parallel to the group can remain. For each data set the two factors are regressed on the intercept,
@@ -83,3 +83,18 @@ More than one can hold. If none does, the report says that the cause is not foun
 
 Normal noise, two groups, one strength of confounding, features independent apart from the
 factors, and the true number of factors given to all but one analysis.
+
+## Addition: number of iterations
+
+Added on 2026-12-23, before the main run. A trial of the script on a few data sets per scenario,
+made to check that it runs, showed much lower rates with 50 iterations than with 5. This was not
+among the three explanations, so it gets its own run,
+[`reference/real_effects_iterations.py`](../reference/real_effects_iterations.py): two
+surrogates with 5, 10, 20, 50, 100 and 200 iterations on 200 data sets per scenario, with other
+seeds than the main run (`i` from 1000). The same is done on the null data of the earlier study
+(`small_confounded` and `moderate_confounded`, one surrogate, `i` from 1000), to see if more
+iterations do harm there.
+
+The trial showed two more things. With 96 samples the rates were far above 5% in both tools, and
+there Surva sometimes stops with "local-FDR density became nonpositive" where R returns a
+result. Such data sets are counted and listed.

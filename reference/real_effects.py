@@ -155,7 +155,8 @@ def compare_r(tasks, results, folder):
                 if not (isinstance(own, str) and failed):
                     problems.append({"scenario": scenario, "data_set": i, "analysis": name,
                                      "surva": own if isinstance(own, str) else "",
-                                     "R": "error" if failed else ""})
+                                     "R": "error" if failed else "",
+                                     "R_below_0.05": None if failed else float(rates(r_p)[0])})
                 continue
             difference = float(np.max(np.abs(own[0] - r_p)))
             changed = int(np.sum(calls(own[0]) != calls(r_p)))
