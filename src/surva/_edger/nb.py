@@ -35,6 +35,11 @@ def _dispersions(dispersion, shape):
     return np.broadcast_to(dispersion, shape)
 
 
+# The expansion in _deviance has a cubic term with 2/3. edgeR 4.10.7 writes 2/3 in integers, which
+# is 0. edgeR 5.0.1 corrected this. The value follows the pinned reference, edgeR 4.10.7.
+_CUBIC = 0.0
+
+
 def _deviance(y, mean, phi):
     """Return the deviance of each row.
 
@@ -55,8 +60,8 @@ def _deviance(y, mean, phi):
         if poisson.any():
             a, m, f = y[poisson], mean[poisson], phi[poisson]
             r = a - m
-            # The C source writes 2/3 in integers, so its cubic term is zero.
-            out[poisson] = 2 * (a * ratio[poisson] - r - 0.5 * r * r * f * (1 - f * a))
+            out[poisson] = 2 * (a * ratio[poisson] - r
+                                - 0.5 * r * r * f * (1 + f * (_CUBIC * r - a)))
         return np.maximum(out, 0).sum(axis=1)
 
 

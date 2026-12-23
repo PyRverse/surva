@@ -6,21 +6,28 @@ Follows docs/bioc-3.24-protocol.md. Rscript with sva 3.62.1 and edgeR 5.0.1 must
 <counts.tsv> is the file named in docs/combatseq.md. Works in a copy of the repository inside the
 new directory, so no committed fixture or report changes. The directory then holds public
 expression data: keep it temporary. Writes bioc-3.24-results.json there and exits 1 if any
-command failed. Needs pandas and pytest.
+command failed. If the directory exists already, only that summary is written again. Needs
+pandas and pytest.
 """
 
 import csv
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
+import warnings
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest import mock
 
+import combatseq_compare
 import numpy as np
 import scipy
+
+from surva._edger import nb
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSIONS = {'"3.60.0"': '"3.62.1"', '"4.10.7"': '"5.0.1"', '"2.72.0"': '"2.74.1"'}
@@ -125,7 +132,24 @@ def fixture_changes(repository):
     return changes
 
 
-def collect(work, repository):
+def with_edger5_constant(work, repository, counts):
+    """Repeat the ComBat-seq comparison with the constant that edgeR 5 corrected."""
+    simulated = combatseq_compare.simulated
+    griffith = work / "griffith"
+    with mock.patch.object(nb, "_CUBIC", 2 / 3):
+        groups = {
+            "simulated_fixture": simulated(repository / "tests/fixtures/combatseq.json")[1],
+            "simulated_large": simulated(work / "large/simulated.json")[1],
+            "griffith": combatseq_compare.griffith(counts, griffith, griffith),
+            "second_fixture": simulated(repository / "tests/fixtures/combatseq_second.json")[1],
+            "second_large": simulated(work / "second/simulated.json")[1]}
+    return {name: {"passed": sum(case["passed"] for case in cases),
+                   "different_cells": sum(case["different_cells"] for case in cases),
+                   "failed": [case for case in cases if not case["passed"]]}
+            for name, cases in groups.items()}
+
+
+def collect(work, repository, counts_table):
     """Gather the numbers of every comparison. Passed cases are only counted."""
     def load(path):
         return json.loads(Path(path).read_text())
@@ -168,31 +192,35 @@ def collect(work, repository):
             "cells": sum(int(np.prod(case["shape"])) for case in counts[name]),
             "different_cells": sum(case["different_cells"] for case in counts[name]),
             "failed": [case for case in counts[name] if not case["passed"]]} for name in groups},
+        "combatseq_with_edgeR_5_constant": with_edger5_constant(work, repository, counts_table),
     }
 
 
 if __name__ == "__main__":
     work = Path(sys.argv[1]).resolve()
     archive, counts = (Path(name).resolve() for name in sys.argv[2:])
-    work.mkdir()
-    logs = work / "logs"
-    logs.mkdir()
-    repository = work / "repository"
-    copy_repository(repository)
+    repository, logs = work / "repository", work / "logs"
+    warnings.simplefilter("ignore", UserWarning)
+    if not work.exists():
+        logs.mkdir(parents=True)
+        copy_repository(repository)
+        with ThreadPoolExecutor(2) as pool:
+            lanes = pool.map(lambda steps: run(steps, repository, logs),
+                             commands(work, archive, counts))
+            status = {name: value for lane in lanes for name, value in lane.items()}
+        (work / "status.json").write_text(json.dumps(status))
+    status = json.loads((work / "status.json").read_text())
     names = ("sva", "edgeR", "limma", "genefilter", "Biobase", "BiocParallel", "AnnotationDbi",
              "mgcv", "matrixStats", "locfit")
     code = "for (p in commandArgs(TRUE)) cat(p, as.character(packageVersion(p)), '\\n')"
     versions = subprocess.run(["Rscript", "--vanilla", "-e", code, *names], check=True, text=True,
                               capture_output=True).stdout.split()
-    with ThreadPoolExecutor(2) as pool:
-        lanes = pool.map(lambda steps: run(steps, repository, logs),
-                         commands(work, archive, counts))
-        status = {name: value for lane in lanes for name, value in lane.items()}
     report = {"protocol": "docs/bioc-3.24-protocol.md", "python": platform.python_version(),
               "numpy": np.__version__, "scipy": scipy.__version__, "R": "4.6.1",
               "packages": dict(zip(versions[::2], versions[1::2], strict=True)),
               "exit_status": status, "changes_in_R_fixtures": fixture_changes(repository),
-              **collect(work, repository)}
+              **collect(work, repository, counts)}
     text = json.dumps(report, indent=1)
+    text = re.sub(r"{\s+\"gene\"[^}]*}", lambda cell: " ".join(cell[0].split()), text)
     (work / "bioc-3.24-results.json").write_text(text + "\n")
     raise SystemExit(int(any(status.values())))
