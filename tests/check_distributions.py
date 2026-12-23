@@ -85,14 +85,16 @@ def expected_files(wheel: bool) -> dict[str, Path | None]:
         "reference/combatseq.R",
         "reference/combatseq_record.R",
         "reference/combatseq_griffith.R",
+        "reference/combatseq_second.R",
         "reference/combatseq_compare.py",
         "reference/combatseq_speed.R",
         "reference/combatseq_speed.py",
         "docs/combatseq-results.json",
+        "docs/combatseq-results-2.json",
     }
     automatic = json.loads((ROOT / "docs/automatic-results.json").read_text())
     combat = json.loads((ROOT / "docs/combat-results.json").read_text())
-    combatseq = json.loads((ROOT / "docs/combatseq-results.json").read_text())
+    combatseq = json.loads((ROOT / "docs/combatseq-results-2.json").read_text())
     digests = {
         **report["fixture_sha256"], **automatic["fixture_sha256"], **combat["fixture_sha256"],
         **combatseq["fixture_sha256"]

@@ -122,8 +122,8 @@ corrected_counts = combat_seq(counts, batch, condition)
 
 The third argument is the biological group. Its values are always categories. Other effects to
 keep go into `covariates=`. Numeric ones are centred and scaled by default, because R's use of
-them as they are can give absurd counts. Every batch needs two samples or more. Genes that have only zeros
-in a batch are returned unchanged. DataFrames keep their labels.
+them as they are can give absurd counts. Every batch needs two samples or more. Genes that have
+only zeros in a batch are returned unchanged. DataFrames keep their labels.
 
 **The warning above applies to corrected counts too.** They look like raw counts and any
 count-based test accepts them, but the test does not know that a batch effect was estimated,
@@ -131,7 +131,8 @@ with the group in the model. Differences between groups can look more certain th
 ([Li et al. 2023](https://doi.org/10.1093/biostatistics/kxab039)). For tests, keep the raw
 counts and put the batch in the model. See
 [the limits of ComBat-seq](https://github.com/PyRverse/surva/blob/main/docs/support.md#combat-seq)
-and [the comparison with R](https://github.com/PyRverse/surva/blob/main/docs/combatseq.md).
+and the comparisons with R ([first](https://github.com/PyRverse/surva/blob/main/docs/combatseq.md),
+[second](https://github.com/PyRverse/surva/blob/main/docs/combatseq-2.md)).
 
 ### More options
 

@@ -175,14 +175,22 @@ What differs from R:
 - Text categories are sorted by character code. R sorts them by the rules of the language in
   use. The first one is the baseline, which is not expected to matter beyond rounding.
 - When edgeR fits the mean of one group of very dispersed counts and does not finish in 50
-  steps, it returns a value that was never set. Surva finds the mean by bisection.
+  steps, it returns a value that was never set. Surva finds the mean by bisection. With extreme
+  outliers this [changed many counts](combatseq-2.md#extreme-outliers).
 
-**Corrected counts can differ from R in a few cells.** This happened with numeric covariates,
-very unequal sequencing depth and counts with almost no variation beyond Poisson noise,
-in 1 to 126 cells of 40,000 to 72,000. Rounding then decides the estimated dispersion. Most
-differences are one count; the largest was 59, in a corrected count of about 26,000. With numeric covariates
-R itself changes more when its samples are reordered. The
-[comparison](combatseq.md#where-r-and-surva-differ) has the numbers.
+**Corrected counts can differ from R in some cells.** Rounding can decide the estimated
+dispersion, and all counts of a batch depend on it. This happened
+
+- with numeric covariates that were not standardised, very unequal sequencing depth, and counts
+  with almost no variation beyond Poisson noise: in 1 to 126 cells of 40,000 to 72,000. Most
+  differences were one count; the largest was 59, in a corrected count of about 26,000;
+- **with high counts, about 100,000 and more, in ordinary designs.** The share of cells can be
+  much larger, at worst 921 of 4,410. The differences are small for such counts: at most 270, and
+  below 0.05% of the count.
+
+R itself often changes in these cases when its samples are reordered, but not always as much. The
+[first](combatseq.md#where-r-and-surva-differ) and [second](combatseq-2.md) comparisons have the
+numbers.
 
 ## Rule for bugs in the R package
 

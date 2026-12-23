@@ -5,6 +5,10 @@ compared with `ComBat_seq` from sva 3.60.0, which uses edgeR 4.10.7.
 [`combatseq-results.json`](combatseq-results.json) has every case and every differing cell,
 with versions and digests.
 
+A [second comparison](combatseq-2.md) covers standardised covariates, which became the default
+later, and high counts. The numbers below are those of the first run. They were the same in a
+repeat with the later code and `standardize=False`.
+
 The protocol and the first R outputs were committed before the Python code was run on them.
 After that, one field was added to the R outputs: how much R's dispersions change when samples
 are reordered. All other values in the committed fixture stayed the same.
@@ -108,10 +112,10 @@ Rscript --vanilla reference/combatseq.R "$work/large"
 Rscript --vanilla reference/combatseq.R "$work/large5" "$edger5"
 Rscript --vanilla reference/combatseq_griffith.R "$work/counts.tsv" "$work/griffith"
 Rscript --vanilla reference/combatseq_griffith.R "$work/counts.tsv" "$work/griffith5" "$edger5"
-python reference/combatseq_compare.py "$work/large" "$work/large5" "$work/counts.tsv" "$work/griffith" "$work/griffith5" "$work/report"
 ```
 
-The last command exits 1 because of the failed cases above. The first R command rewrites the
+The [second comparison](combatseq-2.md#reproduce) has the command that compares all outputs. It
+exits 1 because of the failed cases above. The first R command rewrites the
 test fixture `tests/fixtures/combatseq.json`; use a disposable checkout.
 
 ## Limits of this evidence

@@ -55,7 +55,8 @@ the features where Surva differs by more than R does. This puts a difference in
 context. It does not turn a failure under 1 or 2 into a pass.
 
 The SVA comparisons recorded so far cover the first judgement and parts of the second.
-Only the comparisons of [ComBat](combat.md) and [ComBat-seq](combatseq.md) include the third.
+Only the comparisons of [ComBat](combat.md) and ComBat-seq ([first](combatseq.md),
+[second](combatseq-2.md)) include the third.
 
 ## Rules for every comparison
 
