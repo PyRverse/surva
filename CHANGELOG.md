@@ -13,6 +13,17 @@
   within a batch and batches of one sample. `return_fit=True` also returns the estimates
   and priors. It keeps DataFrame labels and matches `batch` and `model` by sample name.
   See the [comparison with R](docs/combat.md) and [its limits](docs/support.md#combat).
+- New function `fsva`, a port of `fsva` from sva 3.60.0, removes hidden effects from new
+  samples (`method="fast"` or `"exact"`). See the [description and comparison](docs/fsva.md).
+- Two constants in the smoothing of the local false discovery rate now have R's values. All
+  results of the iterative method change slightly. Most differences from R became smaller;
+  the known failure at seed 75111 remains. See [the results](docs/speed.md).
+- `sva` is about 6 times faster and `estimate_n_sv` about 2.7 times at 20,000 features by 100
+  samples, with less memory. Results agree with the slower code within 1e-10 for the space of
+  the surrogates, and a seed gives the same number of surrogates.
+- Text and categories in `model` or `null_model` raise an error in every function. Before,
+  labels such as "1", "2" and "3" were read as numbers without a message.
+- New: a [tutorial](docs/tutorial.md) and a [false-positive study](docs/false-positives.md).
 - New pages: [how results are judged against R](docs/acceptance.md) and
   [coming from R](docs/coming-from-r.md). The README lists what works and what is missing.
 - Scope: ComBat and ComBat-seq now belong in Surva. ComBat-seq is planned next and is not

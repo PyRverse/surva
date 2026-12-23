@@ -12,7 +12,7 @@ from the independently developed pySVA repositories was copied.
   [`87a4798db8134fd0952a516489dd555545a92d36`](https://github.com/bioc/sva/tree/87a4798db8134fd0952a516489dd555545a92d36).
 - Source paths inspected: `R/sva.R`, `R/svaseq.R`, `R/ssva.R`,
   `R/irwsva.build.R`, `R/f.pvalue.R`, `R/num.sv.R`, `R/helper.R`, and
-  `src/sva.c`. The IRW, BE, control-weighting and monotone local-FDR operations
+  `src/sva.c`, and `R/fsva.R` for `src/surva/_fsva.py`. The IRW, BE, control-weighting and monotone local-FDR operations
   are adapted here. ComBat is adapted from `R/ComBat.R` and the functions `aprior`,
   `bprior`, `postmean`, `postvar`, `it.sol`, `int.eprior` and `Beta.NA` in `R/helper.R`.
   `tests/test_combat.py` ports the ideas, simulated data and published values of
@@ -41,7 +41,9 @@ Primary method references:
 R **4.6.1**, SVN revision **90187**, supplied the reference `density` and
 `smooth.spline` behavior. Their R source was inspected from the installed runtime
 and the [R source mirror](https://github.com/wch/r-source/tree/trunk/src/library/stats).
-Relevant paths are `src/library/stats/R/density.R` and `R/smspline.R`.
+Relevant paths are `src/library/stats/R/density.R` and `R/smspline.R`, and `src/sbart.c` and
+`src/sgram.f` for the two constants of the smoothing step. `sbart.c`
+credits the GAMFIT sources and Finbarr O'Sullivan. No code was copied from them.
 They declare **GPL-2.0-or-later**, copyright R Core Team (density header
 1995–2025; spline header 1994–2025 at inspection).
 
@@ -88,6 +90,15 @@ tests. [`reference/combat_underflow.R`](../reference/combat_underflow.R) writes
 [`reference/combat_bladder.R`](../reference/combat_bladder.R) runs the same function
 on bladderbatch. As above, that data and its corrected values are not bundled; only
 aggregate numbers are in [`combat-results.json`](combat-results.json).
+
+## Frozen SVA, smoothing and simulation studies
+
+[`reference/fsva.R`](../reference/fsva.R) and
+[`reference/smoothing.R`](../reference/smoothing.R) simulate data, call sva 3.60.0 and write
+`tests/fixtures/fsva.json` and `tests/fixtures/smoothing.json`.
+[`reference/fsva_bladder.R`](../reference/fsva_bladder.R) uses bladderbatch as described above.
+[`reference/false_positives.py`](../reference/false_positives.py) simulates its own data. The
+tutorial follows the order of the sva vignette; its text, code and data are original.
 
 ## Existing Python work
 

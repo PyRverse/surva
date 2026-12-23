@@ -82,6 +82,21 @@ def expected_files(wheel: bool) -> dict[str, Path | None]:
         "reference/combat_underflow.R",
         "tests/fixtures/combat_underflow.json",
         "docs/combat-results.json",
+        "reference/smoothing.R",
+        "reference/smoothing.py",
+        "reference/speed.py",
+        "docs/rerun-2026-12-23.json",
+        "docs/stress-2026-12-23.csv",
+        "docs/ties-2026-12-23.csv",
+        "tests/fixtures/smoothing.json",
+        "reference/fsva.R",
+        "reference/fsva_bladder.R",
+        "reference/fsva_bladder.py",
+        "tests/fixtures/fsva.json",
+        "docs/fsva-results.json",
+        "reference/false_positives.R",
+        "reference/false_positives.py",
+        "docs/false-positives-results.json",
     }
     automatic = json.loads((ROOT / "docs/automatic-results.json").read_text())
     combat = json.loads((ROOT / "docs/combat-results.json").read_text())
