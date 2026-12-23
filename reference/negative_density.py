@@ -1,10 +1,12 @@
 """Fits in which the smoothed density of the p-values is negative, against sva 3.60.0.
 
 Usage: python reference/negative_density.py <new-file.json> [archived data sets] [new data sets]
+       python reference/negative_density.py fixture
 
 Follows docs/corrections-protocol.md, with all archived data sets and 200 new ones per scenario
 unless told otherwise. Rscript with sva 3.60.0 must be on PATH. Takes hours. Exits 1 if Surva and
-R disagree on a data set. The rates of false positives do not affect the exit.
+R disagree on a data set. The rates of false positives do not affect the exit. "fixture" writes
+tests/fixtures/negative_density.json with the results of R for two data sets.
 """
 
 import json
@@ -197,6 +199,26 @@ def summarize(tasks, results, r_rates, new):
     return summary
 
 
+def write_fixture():
+    """Store what R returns for two data sets that used to stop, and for constructed p-values."""
+    tasks = [("unrelated", 11), ("weakly_related", 5)]
+    with TemporaryDirectory() as folder:
+        folder = Path(folder)
+        write_data(tasks, folder)
+        run_r(folder, ["tasks0.txt", "tasks1.txt"])
+        tables = [np.fromfile(folder / f"{number}.out").reshape(len(FITS), 3, -1)
+                  for number in range(len(tasks))]
+    content = {
+        "R": "4.6.1", "sva": "3.60.0",
+        "fits": [{"scenario": scenario, "data_set": i,
+                  **dict(zip(LIMITS, table[0].tolist(), strict=True))}
+                 for (scenario, i), table in zip(tasks, tables, strict=True)],
+        "constructed": [{"pvalues": p.tolist(), "smallest": low} for p, (_, low, _) in zip(
+            constructed(), compare_local_fdr(constructed()), strict=True)]}
+    path = Path(__file__).resolve().parents[1] / "tests/fixtures/negative_density.json"
+    path.write_text(json.dumps(content) + "\n")
+
+
 def main(output, archived=None, new=200):
     numbers = {scenario: [*range(count if archived is None else min(archived, count)),
                           *range(FIRST_NEW, FIRST_NEW + new)]
@@ -232,4 +254,6 @@ def main(output, archived=None, new=200):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["fixture"]:
+        raise SystemExit(write_fixture())
     raise SystemExit(main(sys.argv[1], *map(int, sys.argv[2:])))

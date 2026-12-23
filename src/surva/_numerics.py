@@ -117,10 +117,11 @@ def local_fdr(pvalues):
     order = np.argsort(p, kind="stable")
     positive = np.logical_or.accumulate(fitted[order] > 0)
     first = order[~positive]  # No smaller p-value has a usable density.
-    fitted[first] = np.interp(x[first], grid, density)
-    if not np.isfinite(fitted).all() or np.any(fitted[first] <= 0):
+    direct = np.interp(x[first], grid, density)
+    if not np.isfinite(fitted).all() or np.any(direct <= 0):
         raise ValueError("the density of the p-values could not be estimated, so there is no "
                          "local FDR; look for extreme or repeated values in the data")
+    fitted[first] = direct
     lfdr = np.zeros(len(p))
     np.divide(pi0 * stats.norm.pdf(x), fitted, out=lfdr, where=fitted > 0)
     lfdr = np.minimum(lfdr, 1)
