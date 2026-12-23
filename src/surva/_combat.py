@@ -76,24 +76,23 @@ def _is_categorical(value):
         isinstance(item, (str, bytes)) for item in array.flat)
 
 
-def _batches(batch, n):
-    """Return the sorted batch labels and the sample positions of each batch."""
-    if isinstance(batch, (str, bytes)) or getattr(batch, "ndim", 1) != 1:
-        raise ValueError("batch must be one-dimensional, with one label per sample")
+def _categories(values, n, name):
+    """Return the sorted labels of ``values`` and the sample positions of each."""
+    if isinstance(values, (str, bytes)) or getattr(values, "ndim", 1) != 1:
+        raise ValueError(f"{name} must be one-dimensional, with one label per sample")
     try:
-        labels = batch.tolist() if hasattr(batch, "tolist") else list(batch)
+        labels = values.tolist() if hasattr(values, "tolist") else list(values)
         distinct = set(labels)
     except TypeError as exc:
-        raise ValueError("batch must be one-dimensional, with one label per sample") from exc
+        raise ValueError(f"{name} must be one-dimensional, with one label per sample") from exc
     if len(labels) != n:
-        raise ValueError(f"batch must have one label per sample ({n}), not {len(labels)}")
+        raise ValueError(f"{name} must have one label per sample ({n}), not {len(labels)}")
     missing = [i for i, label in enumerate(labels) if _is_missing(label)]
     if missing:
-        raise ValueError(f"batch has missing labels at positions {_show(missing)}")
+        raise ValueError(f"{name} has missing labels at positions {_show(missing)}")
     if len({isinstance(label, str) for label in distinct}) > 1:
-        raise ValueError("batch mixes text and other labels, so 1 and '1' would be two batches")
-    if len(distinct) < 2:
-        raise ValueError("combat needs at least two batches")
+        raise ValueError(
+            f"{name} mixes text and other labels, so 1 and '1' would be two labels")
     try:
         levels = sorted(distinct)
     except TypeError:
@@ -295,7 +294,9 @@ def combat(data, batch, model=None, *, par_prior=True, mean_only=False, ref_batc
     values = _numbers(data, "data")
     if values.ndim != 2 or min(values.shape) < 1:
         raise ValueError("data must be a nonempty two-dimensional matrix")
-    levels, samples = _batches(batch, values.shape[1])
+    levels, samples = _categories(batch, values.shape[1], "batch")
+    if len(levels) < 2:
+        raise ValueError("combat needs at least two batches")
     sizes = np.array([len(index) for index in samples])
     ref = None
     if ref_batch is not None:

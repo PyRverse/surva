@@ -15,6 +15,8 @@ from the independently developed pySVA repositories was copied.
   `src/sva.c`. The IRW, BE, control-weighting and monotone local-FDR operations
   are adapted here. ComBat is adapted from `R/ComBat.R` and the functions `aprior`,
   `bprior`, `postmean`, `postvar`, `it.sol`, `int.eprior` and `Beta.NA` in `R/helper.R`.
+  ComBat-seq is adapted from `R/ComBat_seq.R` and the functions `monte_carlo_int_NB` and
+  `match_quantiles` in `R/helper_seq.R`.
   `tests/test_combat.py` ports the ideas, simulated data and published values of
   `tests/testthat/test_combat_sim.R`, `test_combat_errors.R` and
   `test_combat_bladderbatch.R`. Package metadata declares **Artistic-2.0**.
@@ -30,6 +32,9 @@ Primary method references:
 - Johnson WE, Li C and Rabinovic A (2007), *Adjusting batch effects in microarray
   expression data using empirical Bayes methods*, Biostatistics 8(1):118-127,
   <https://doi.org/10.1093/biostatistics/kxj037>. This is the ComBat method.
+- Zhang Y, Parmigiani G and Johnson WE (2020), *ComBat-seq: batch effect adjustment for
+  RNA-seq count data*, NAR Genomics and Bioinformatics 2(3):lqaa078,
+  <https://doi.org/10.1093/nargab/lqaa078>.
 - Leek JT (2014), *svaseq: removing batch effects and other unwanted noise from
   sequencing data*, <https://doi.org/10.1093/nar/gku864>.
 - Leek JT et al. (2012), *The sva package for removing batch effects and other
@@ -50,6 +55,26 @@ probit transform, reduced knot construction and GCV smoothing approach. Its
 linear algebra, quadrature and optimizer are SciPy calls, not copied R Fortran
 binaries. The numerical adaptation is distributed under GPL-3.0-or-later;
 upstream notices and both upstream license texts are included.
+
+## edgeR reference for ComBat-seq
+
+`ComBat_seq` calls edgeR for dispersions and model fits. Surva's version is in
+`src/surva/_edger`. It was copied from the `_edger` folder of
+[PyRverse/csawpy](https://github.com/PyRverse/csawpy) at revision
+`6a6c4eaececec80ae462db141624e28bf20069b8`, whose files are derived only from edgeR, limma,
+locfit and R and are offered under GPL-3.0-or-later by the same maintainer. Unused parts were
+removed. No other csawpy file was used.
+
+- Package: **edgeR 4.10.7**, Bioconductor 3.23, revision
+  `27ba7b39d819e68df2ecdea9f32a4b6039b2a0b5`, **GPL-2.0-or-later**.
+- Source paths: `src/glm.c`, `src/compute_nbdev.c`, `src/compute_apl.c`,
+  `src/add_prior_count.c`, `src/interpolator.c`, `src/fmm_spline.c`, `R/dispCoxReid.R`,
+  `R/dispCoxReidInterpolateTagwise.R`, `R/adjustedProfileLik.R`, `R/estimateGLMCommonDisp.R`,
+  `R/estimateGLMTagwiseDisp.R`, `R/glmfit.R` and the `mglm*.R` files.
+- `brent_minimum` follows `Brent_fmin` behind R's `optimize`, and `CubicSpline` follows
+  `fmm_spline`. `_quantile` in `_combat_seq.py` follows the rules of `qnbinom`. All three are
+  part of R (GPL-2.0-or-later).
+- Methods: McCarthy DJ, Chen Y and Smyth GK (2012), <https://doi.org/10.1093/nar/gks042>.
 
 ## Synthetic reference generation
 
@@ -89,6 +114,22 @@ tests. [`reference/combat_underflow.R`](../reference/combat_underflow.R) writes
 on bladderbatch. As above, that data and its corrected values are not bundled; only
 aggregate numbers are in [`combat-results.json`](combat-results.json).
 
+## ComBat-seq references
+
+[`reference/combatseq.R`](../reference/combatseq.R) simulates counts, calls `ComBat_seq` of sva
+3.60.0 and writes `tests/fixtures/combatseq.json`, or larger runs to a temporary directory.
+[`reference/combatseq_record.R`](../reference/combatseq_record.R) wraps two edgeR functions to
+record the estimates that `ComBat_seq` does not return.
+[`reference/combatseq_griffith.R`](../reference/combatseq_griffith.R) runs it on public counts:
+the [Griffith Lab RNA-seq course](https://rnabio.org/) subset of GEO series
+[GSE48035](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE48035). The course
+site is CC BY-SA 4.0, but the count file has no license statement of its own, so neither the
+counts nor the corrected counts are bundled. Only aggregate numbers are in
+[`combatseq-results.json`](combatseq-results.json) and
+[`combatseq-results-2.json`](combatseq-results-2.json).
+[`reference/combatseq_second.R`](../reference/combatseq_second.R) writes the simulated references
+of the [second comparison](combatseq-2.md), with `tests/fixtures/combatseq_second.json`.
+
 ## Existing Python work
 
 Python SVA work already exists. This project makes no claim to be the first:
@@ -104,5 +145,5 @@ Python SVA work already exists. This project makes no claim to be the first:
   not a claim about future coverage or maintenance.
 
 Surva's distinct scope here is a native, reference-checked implementation of the
-iterative reweighted SVA path and of ComBat with all its numerical options, with
-explicit numerical and validation boundaries.
+iterative reweighted SVA path, of ComBat with all its numerical options and of ComBat-seq,
+with explicit numerical and validation boundaries.

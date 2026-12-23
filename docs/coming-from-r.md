@@ -21,7 +21,7 @@ port and covers only part of the package.
 | `empirical.controls` | `sva(..., n_sv=k).pprob_gam` | different | No function of its own. Use `svaseq` for `type="counts"`. R ignores the `mod0` and `B` you pass; Surva uses them |
 | `fstats` | none | missing | `f_pvalues` returns p-values only |
 | `ComBat` | `combat` | supported | After 0.1.0rc2. All numerical options; no prior plots and no parallel backend |
-| `ComBat_seq` | none | missing | Planned next |
+| `ComBat_seq` | `combat_seq` | supported | After 0.1.0rc2. All options; the random genes of `gene.subset.n` differ from R. Numeric covariates are standardised by default. A few counts can [differ](support.md#combat-seq) in some designs |
 | `fsva` | none | missing | |
 | `psva` | none | missing | |
 | `qsva` | none | missing | |
@@ -63,6 +63,24 @@ With `return_fit=True` the result is a `ComBatFit`. `corrected` is the matrix. I
 names, `gamma_hat`, `delta_hat`, `gamma_star`, `delta_star`, `gamma_bar`, `t2`, `a_prior`
 and `b_prior` are the variables inside `ComBat`, which R does not return.
 
+### ComBat-seq
+
+`ComBat_seq(counts, batch, group)` becomes `combat_seq(counts, batch, group)`.
+
+| R | Python | Difference |
+| --- | --- | --- |
+| `counts` | `counts` | Whole numbers only. A DataFrame works; R returns a malformed result for a data frame |
+| `batch` | `batch` | Unused categories are ignored |
+| `group` | `group` | Categories, as in R, also if they are numbers |
+| `covar_mod` | `covariates` | A numeric matrix, or a DataFrame whose text and categorical columns are expanded as R does. Columns of ones are dropped, as in R |
+| none | `standardize` | Default `True`: numeric covariates other than 0/1 columns are centred and scaled. `False` uses them as R does; see [why](support.md#combat-seq) |
+| `full_mod` | `full_mod` | Default `True`, as in R |
+| `shrink`, `shrink.disp` | `shrink`, `shrink_disp` | Default `False`, as in R |
+| `gene.subset.n` | `gene_subset_n` | Random genes are drawn with `seed`. The same seed gives other genes than in R |
+| none | `return_fit` | Also returns the batch effects and dispersions |
+
+R prints progress messages; Surva does not.
+
 ## Names
 
 R's sva does not compare the column names of `dat` with the row names of `mod`.
@@ -80,8 +98,9 @@ Surva does when both are pandas DataFrames. **This is new after version 0.1.0rc2
 - Two labelled designs must agree with each other even if `data` is a plain array.
 - A labelled table next to a plain array is read by position. So are plain arrays.
 - For `combat`, a `batch` Series and a `model` DataFrame or Series are matched to the
-  columns of `data` by the same rules.
-- `combat` returns a DataFrame with the labels of `data` if `data` is one. Other results
+  columns of `data` by the same rules. For `combat_seq`, so are `batch`, `group` and
+  `covariates`.
+- `combat` and `combat_seq` return a DataFrame with the labels of the data if it is one. Other results
   are plain arrays in the order of `data`. To label them, use
   `pd.DataFrame(fit.sv, index=data.columns)` or
   `pd.Series(fit.pprob_gam, index=data.index)`.

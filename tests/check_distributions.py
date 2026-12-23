@@ -25,11 +25,11 @@ LOCAL_PATH = re.compile(
 
 def expected_files(wheel: bool) -> dict[str, Path | None]:
     """Map archive names to source files. Only build metadata is generated."""
-    modules = list((ROOT / "src/surva").glob("*.py"))
+    modules = list((ROOT / "src/surva").rglob("*.py"))
     if wheel:
         info = f"{BASE}.dist-info"
         return {
-            **{f"surva/{p.name}": p for p in modules},
+            **{p.relative_to(ROOT / "src").as_posix(): p for p in modules},
             **{f"{info}/licenses/{name}": ROOT / name for name in LICENSES},
             **{f"{info}/{name}": None for name in ("METADATA", "WHEEL", "RECORD")},
         }
@@ -82,11 +82,22 @@ def expected_files(wheel: bool) -> dict[str, Path | None]:
         "reference/combat_underflow.R",
         "tests/fixtures/combat_underflow.json",
         "docs/combat-results.json",
+        "reference/combatseq.R",
+        "reference/combatseq_record.R",
+        "reference/combatseq_griffith.R",
+        "reference/combatseq_second.R",
+        "reference/combatseq_compare.py",
+        "reference/combatseq_speed.R",
+        "reference/combatseq_speed.py",
+        "docs/combatseq-results.json",
+        "docs/combatseq-results-2.json",
     }
     automatic = json.loads((ROOT / "docs/automatic-results.json").read_text())
     combat = json.loads((ROOT / "docs/combat-results.json").read_text())
+    combatseq = json.loads((ROOT / "docs/combatseq-results-2.json").read_text())
     digests = {
-        **report["fixture_sha256"], **automatic["fixture_sha256"], **combat["fixture_sha256"]
+        **report["fixture_sha256"], **automatic["fixture_sha256"], **combat["fixture_sha256"],
+        **combatseq["fixture_sha256"]
     }
     for name, digest in digests.items():
         fixture = f"tests/fixtures/{name}"
