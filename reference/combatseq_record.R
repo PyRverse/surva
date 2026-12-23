@@ -38,14 +38,17 @@ run_combatseq <- function(counts, batch, group, covariates, full_mod = TRUE, shr
 adjusted_genes <- function(counts, batch)
     sum(Reduce(`&`, lapply(unique(batch), function(b) rowSums(counts[, batch == b]) > 0)))
 
-# Count the cells in which R differs from itself when the samples are in another order.
-reordered_cells <- function(orders, corrected, counts, batch, group, covariates, ...) {
+# Find how much R differs from itself when the samples are in another order: the number of
+# corrected cells that change and the largest relative change in a common dispersion.
+reordered_changes <- function(orders, result, counts, batch, group, covariates, ...) {
     changed <- matrix(FALSE, nrow(counts), ncol(counts))
+    dispersion <- 0
     for (i in seq_len(orders)) {
         order <- sample.int(ncol(counts))
         moved <- run_combatseq(counts[, order], batch[order], group[order],
                                covariates[order, , drop = FALSE], ...)
-        changed <- changed | moved$corrected[, order(order)] != corrected
+        changed <- changed | moved$corrected[, order(order)] != result$corrected
+        dispersion <- max(dispersion, abs(moved$common_dispersion / result$common_dispersion - 1))
     }
-    sum(changed)
+    list(orders = orders, cells = sum(changed), common_dispersion = dispersion)
 }

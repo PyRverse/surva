@@ -94,14 +94,15 @@ for (run in runs) {
     changed <- NULL
     if (length(arguments) < 2L) {
         set.seed(310841)
-        changed <- reordered_cells(if (shrink) 5L else 20L, result$corrected, counts,
+        changed <- reordered_changes(if (shrink) 5L else 20L, result, counts,
             input$batch, input$group, covariate, full_mod, shrink, isTRUE(run$shrink_disp), subset)
     }
     case <- c(list(data = run$data, full_mod = full_mod, shrink = shrink,
                    shrink_disp = isTRUE(run$shrink_disp), gene_subset_n = subset),
-              result, list(cells_changed_by_reordering = changed))
-    cat(sprintf("%-30s shrink %d %d, %.1f s, reordering changes %s cells\n", run$data, shrink,
-                case$shrink_disp, result$seconds, format(changed)))
+              result, list(R_reordered = changed))
+    cat(sprintf("%-30s shrink %d %d, %.1f s, reordering changes %s cells, dispersion %s\n",
+                run$data, shrink, case$shrink_disp, result$seconds, format(changed$cells),
+                format(changed$common_dispersion, digits = 2)))
     if (fixture) case$seconds <- NULL
     results[[length(results) + 1L]] <- case
 }
