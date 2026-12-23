@@ -13,6 +13,29 @@ does not establish equivalence for all datasets or replace scientific validation
 See the [support matrix](https://github.com/PyRverse/surva/blob/main/docs/support.md), [validation evidence](https://github.com/PyRverse/surva/blob/main/docs/validation.md),
 [release evidence](https://github.com/PyRverse/surva/blob/main/docs/release-0.1.0rc2.md) and [changelog](https://github.com/PyRverse/surva/blob/main/CHANGELOG.md).
 
+## What works and what is missing
+
+Surva is an independent port. It is not made or endorsed by the authors of the R
+package. It follows sva 3.60.0 from Bioconductor 3.23.
+
+**Works:** `sva` with its default iterative method, supervised SVA, `svaseq`, the
+default estimate of the number of surrogates (`num.sv`) and the F test (`f.pvalue`).
+
+**Missing or limited:**
+
+- There is no ComBat or ComBat-seq yet. They are planned next. Frozen SVA, two-step
+  SVA and the Leek estimate are also missing. Surva does not replace the whole R package.
+- On real RNA-seq counts, differences from R can exceed our 1e-7 limit. They grow when
+  few residual degrees of freedom are left.
+- False positives have not been studied for Surva. Agreement with R does not show that
+  they are controlled, least of all in small studies. In a small pilot, three other
+  PyRverse ports largely repeated the false positives of their R packages; sva was not included.
+- Comparisons with R were made on Linux only, and no independent statistician has
+  reviewed the package.
+
+See [coming from R](https://github.com/PyRverse/surva/blob/main/docs/coming-from-r.md) for every R function and its Python counterpart, and
+[how results are judged against R](https://github.com/PyRverse/surva/blob/main/docs/acceptance.md).
+
 ## Install
 
 Python 3.11 or newer is required.
@@ -47,8 +70,13 @@ augmented_model = np.column_stack([model, fit.sv])
 
 `fit.sv` has shape `(samples, n_sv)`. Include these covariates in a downstream
 model appropriate to the assay. Surva does not return a “batch-corrected” matrix.
-Surrogate signs are arbitrary; compare subspaces, not signed vectors. Sample and
-feature identifiers are positional: align them before passing arrays.
+Surrogate signs are arbitrary; compare subspaces, not signed vectors.
+
+Plain arrays are read by position. If the data and the design are both pandas
+DataFrames, the rows of the design are matched by name to the columns of the data, and
+a `controls` Series to its rows. A different order is corrected. Names that differ,
+repeat or are missing raise an error, and so does a default 0, 1, 2, ... index next to
+named samples. Results are always arrays in the order of the data.
 
 Run [the complete synthetic example](https://github.com/PyRverse/surva/blob/main/examples/quickstart.py):
 
@@ -83,9 +111,9 @@ features before IRW. Missing values, sparse inputs, unsupported methods and
 degenerate weighted fits are rejected. Surva cannot identify confounded
 biological and nuisance effects from a design that does not distinguish them.
 
-The package does not implement ComBat, ComBat-seq, frozen SVA, two-step SVA,
-Leek dimension estimation, feature filtering, or a full Bioconductor object/API
-layer. Existing Python tools already cover some related functionality; see
+The package does not yet implement ComBat or ComBat-seq, and has no frozen SVA,
+two-step SVA, Leek dimension estimation, feature filtering, or a full Bioconductor
+object/API layer. Existing Python tools already cover some related functionality; see
 [alternatives and provenance](https://github.com/PyRverse/surva/blob/main/docs/provenance.md).
 
 ## Development and attribution

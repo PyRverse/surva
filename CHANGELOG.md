@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- Samples and features are matched by name when `data` and a design (or a `controls`
+  Series) are pandas objects. Before, tables in a different order gave a wrong result
+  without a message. Names that differ, repeat or are missing now raise an error, and so
+  does a default integer index next to named samples. Two labelled designs must agree
+  with each other. Results are still arrays, and input that was already aligned gives
+  exactly the same numbers.
+- New pages: [how results are judged against R](docs/acceptance.md) and
+  [coming from R](docs/coming-from-r.md). The README lists what works and what is missing.
+- Scope: ComBat and ComBat-seq now belong in Surva and are planned next. They are not
+  available yet.
+
 ## 0.1.0rc2
 
 - The nested F test uses the squared difference of the residuals instead of
