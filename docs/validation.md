@@ -105,3 +105,8 @@ The [bladderbatch comparison](bladder.md) follows the merged
 [protocol](bladder-protocol.md) and writes its own
 [metrics](bladder-results.json). It needs the public archive and R, so it is
 not part of the normal test suite.
+
+## ComBat
+
+The [ComBat comparison](combat.md) follows its own [protocol](combat-protocol.md) and
+writes its own [metrics](combat-results.json).

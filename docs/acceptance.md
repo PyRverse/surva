@@ -52,8 +52,8 @@ between Surva and R is set beside the largest change in R itself. The report cou
 the features where Surva differs by more than R does. This puts a difference in
 context. It does not turn a failure under 1 or 2 into a pass.
 
-The comparisons recorded so far cover the first judgement and parts of the second.
-None of them includes the third.
+The SVA comparisons recorded so far cover the first judgement and parts of the second.
+Only the [ComBat comparison](combat.md) includes the third.
 
 ## Rules for every comparison
 
