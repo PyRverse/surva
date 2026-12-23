@@ -150,9 +150,21 @@ count_fit = svaseq(counts, model, null_model, n_sv=1)
 count_model = model.join(pd.DataFrame(count_fit.sv, index=samples, columns=["sv1"]))
 ```
 
-Give `count_model` to a tool made for counts, such as PyDESeq2, with the original counts. R's
-`ComBat_seq` corrects the counts themselves. A Python version is coming and is not part of
-Surva yet.
+Give `count_model` to a tool made for counts, such as PyDESeq2, with the original counts.
+
+If the batches of raw counts are known, `combat_seq` returns corrected whole numbers:
+
+```python
+from surva import combat_seq
+
+raw = pd.DataFrame(rng.poisson(50, (200, 8)))
+raw.loc[:, 4:] *= 2  # The second batch has twice the counts in every gene.
+raw.loc[:99, 4:] *= 2  # Half of the genes have a further batch effect.
+corrected_counts = combat_seq(raw, batch=[1, 1, 1, 1, 2, 2, 2, 2], group=list("abababab"))
+```
+
+Use the result for figures or clustering. For tests, use the raw counts and put the batch in
+the model. See [the limits of ComBat-seq](support.md#combat-seq).
 
 ## 7. New samples
 

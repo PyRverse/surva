@@ -1,0 +1,2323 @@
+{
+ "protocols": [
+  "docs/combatseq-protocol.md",
+  "docs/combatseq-protocol-2.md"
+ ],
+ "common_dispersion_limit": 1e-06,
+ "python": "3.11.18",
+ "numpy": "2.4.6",
+ "scipy": "1.17.1",
+ "surva": "0.1.0rc2",
+ "reference": {
+  "R": "4.6.1",
+  "packages": {
+   "sva": "3.60.0",
+   "edgeR": "4.10.7",
+   "limma": "3.68.4",
+   "jsonlite": "2.0.0"
+  }
+ },
+ "input_sha256": "1ae6f42ec78244fdd1e176a4cce212a65f108ac0039635a0fc51752c937aabf4",
+ "script_sha256": {
+  "reference/combatseq.R": "c65afed59e40ded4daa9c2ac110eeef0f7fd33187bc77127951376e871610a72",
+  "reference/combatseq_record.R": "1572bddb5ca5f091422c0738323febc36c401c8d54a9c8358870e5417c2405d0",
+  "reference/combatseq_griffith.R": "592f1d65a84b966d8ec7834eda8838942c7f4613e91527b501c414c2c5952103",
+  "reference/combatseq_second.R": "794f335a9d02eaee8723a84d3240e9f39d0be198ea1ae80c5b472d86c190d6f7",
+  "reference/combatseq_compare.py": "7c54dfdb69fbd9697cf7a4020c3d739b20f072b3c85942893a33123e9e668ebf",
+  "src/surva/_combat_seq.py": "051fd9cc2fc8defd61b0ea0a03085bdcb8e0f4f3d78717f9a9ba20b8172f04c3",
+  "src/surva/_edger/__init__.py": "874e01ba540f068ea6132bced52c3caaeb0e150b560809bc45c17d96e3b88bb2",
+  "src/surva/_edger/nb.py": "e52afb3b55a838735d218702ee0081ca051c5071300db6e5922b61f38674aa2f",
+  "src/surva/_edger/numerics.py": "d748212863d9aa29459f0eaa4e808ab64cd336145bf12008179bd7c2ea2122c7"
+ },
+ "fixture_sha256": {
+  "combatseq.json": "ed2aa96f503fb87615aba6dbf65126d80eefe88583b9e2e7862f13f16a36ef02",
+  "combatseq_second.json": "18b8f6c1d7231eb3683630c8d9ae68229281dc5ef2c8cd26e268e49b008fbf52"
+ },
+ "simulated_fixture": [
+  {
+   "data": "two_batches",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    8
+   ],
+   "adjusted_genes": 113,
+   "cells_changed_by_correction": 701,
+   "different_cells": 0,
+   "common_dispersion": 1.768714064098731e-10,
+   "dispersion": 1.768714064098731e-10,
+   "gamma": 4.034217404580431e-12,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 1.571806018674e-09
+   },
+   "seconds_python": 0.06,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "two_batches_group",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    8
+   ],
+   "adjusted_genes": 114,
+   "cells_changed_by_correction": 729,
+   "different_cells": 0,
+   "common_dispersion": 9.712342041723332e-11,
+   "dispersion": 9.712342041723332e-11,
+   "gamma": 5.880185227624679e-12,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 1.25598864642e-10
+   },
+   "seconds_python": 0.11,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "three_unbalanced_text",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    14
+   ],
+   "adjusted_genes": 113,
+   "cells_changed_by_correction": 1238,
+   "different_cells": 0,
+   "common_dispersion": 6.618673387137619e-10,
+   "dispersion": 8.533226347751111e-10,
+   "gamma": 3.351241506521774e-11,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 8.65848948095e-10
+   },
+   "seconds_python": 0.15,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "four_batches_of_two",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    8
+   ],
+   "adjusted_genes": 105,
+   "cells_changed_by_correction": 710,
+   "different_cells": 0,
+   "common_dispersion": 1.6207846176286012e-09,
+   "dispersion": 1.6207846176286012e-09,
+   "gamma": 4.4250497710507375e-10,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 0
+   },
+   "seconds_python": 0.09,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "four_batches_of_two_no_group",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    8
+   ],
+   "adjusted_genes": 108,
+   "cells_changed_by_correction": 721,
+   "different_cells": 0,
+   "common_dispersion": 3.7101477445844466e-10,
+   "dispersion": 3.7101477445844466e-10,
+   "gamma": 2.326405734720538e-11,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 0
+   },
+   "seconds_python": 0.11,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "four_batches",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    26
+   ],
+   "adjusted_genes": 114,
+   "cells_changed_by_correction": 2345,
+   "different_cells": 0,
+   "common_dispersion": 5.83316395186273e-10,
+   "dispersion": 5.83316395186273e-10,
+   "gamma": 1.1885936679334463e-11,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 4.42999747996e-10
+   },
+   "seconds_python": 0.22,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "numeric_covariates",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    18
+   ],
+   "adjusted_genes": 115,
+   "cells_changed_by_correction": 1736,
+   "different_cells": 0,
+   "common_dispersion": 3.826302924614389e-05,
+   "dispersion": 0.0013529545707972046,
+   "gamma": 2.384928806786757e-05,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 9.360003538506e-05
+   },
+   "seconds_python": 1.33,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": false
+   },
+   "passed": false
+  },
+  {
+   "data": "text_covariates_only",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    18
+   ],
+   "adjusted_genes": 115,
+   "cells_changed_by_correction": 1611,
+   "different_cells": 0,
+   "common_dispersion": 4.525516497955184e-05,
+   "dispersion": 4.525516518150141e-05,
+   "gamma": 3.3116445937730887e-06,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 0.0001267437629172
+   },
+   "seconds_python": 1.0,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": false
+   },
+   "passed": false
+  },
+  {
+   "data": "three_groups",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    18
+   ],
+   "adjusted_genes": 117,
+   "cells_changed_by_correction": 1623,
+   "different_cells": 0,
+   "common_dispersion": 8.295872877539523e-10,
+   "dispersion": 8.296729969714534e-10,
+   "gamma": 1.805861016279664e-11,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 8.159506403871e-10
+   },
+   "seconds_python": 0.21,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "batch_with_one_group",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    16
+   ],
+   "adjusted_genes": 114,
+   "cells_changed_by_correction": 1408,
+   "different_cells": 0,
+   "common_dispersion": 4.0934500233902327e-10,
+   "dispersion": 4.0934500233902327e-10,
+   "gamma": 2.271982602053413e-11,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 2.399629384087e-10
+   },
+   "seconds_python": 0.17,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "three_against_twelve",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    15
+   ],
+   "adjusted_genes": 116,
+   "cells_changed_by_correction": 1390,
+   "different_cells": 0,
+   "common_dispersion": 7.631502096927534e-10,
+   "dispersion": 7.631502096927534e-10,
+   "gamma": 1.187925313672622e-10,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 1.659872017612e-09
+   },
+   "seconds_python": 0.13,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "many_zeros",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    16
+   ],
+   "adjusted_genes": 82,
+   "cells_changed_by_correction": 415,
+   "different_cells": 0,
+   "common_dispersion": 5.748179709996748e-12,
+   "dispersion": 7.101430554712351e-12,
+   "gamma": 3.772537837676282e-13,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 4.248268403728e-12
+   },
+   "seconds_python": 0.11,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "nearly_poisson",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    10
+   ],
+   "adjusted_genes": 116,
+   "cells_changed_by_correction": 1010,
+   "different_cells": 0,
+   "common_dispersion": 0.04059331432474633,
+   "dispersion": 4261.270215474161,
+   "gamma": 5.789804824463118e-07,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 0.9977722969866
+   },
+   "seconds_python": 0.27,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": false
+   },
+   "passed": false
+  },
+  {
+   "data": "very_dispersed",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    12
+   ],
+   "adjusted_genes": 116,
+   "cells_changed_by_correction": 776,
+   "different_cells": 0,
+   "common_dispersion": 1.667359805779256e-09,
+   "dispersion": 1.667359805779256e-09,
+   "gamma": 1.2943668359355343e-09,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 1.820736006408e-09
+   },
+   "seconds_python": 0.24,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "unequal_depth",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    12
+   ],
+   "adjusted_genes": 118,
+   "cells_changed_by_correction": 1293,
+   "different_cells": 0,
+   "common_dispersion": 2.8530207085708525e-09,
+   "dispersion": 2.8530775519897134e-09,
+   "gamma": 1.5517365170580888e-11,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 3.755789013127e-09
+   },
+   "seconds_python": 0.12,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "saturated",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    4
+   ],
+   "adjusted_genes": 102,
+   "cells_changed_by_correction": 327,
+   "different_cells": 0,
+   "common_dispersion": 1.2750283051587985e-09,
+   "dispersion": 1.2750283051587985e-09,
+   "gamma": 4.969358258222201e-13,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 0
+   },
+   "seconds_python": 0.03,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "two_batches_group",
+   "full_mod": false,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    8
+   ],
+   "adjusted_genes": 114,
+   "cells_changed_by_correction": 732,
+   "different_cells": 0,
+   "common_dispersion": 9.663736477705243e-11,
+   "dispersion": 9.663736477705243e-11,
+   "gamma": 3.4205971388701073e-12,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 1.692166406997e-10
+   },
+   "seconds_python": 0.06,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "two_batches_group",
+   "full_mod": true,
+   "shrink": true,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    8
+   ],
+   "adjusted_genes": 114,
+   "cells_changed_by_correction": 714,
+   "different_cells": 0,
+   "common_dispersion": 9.712342041723332e-11,
+   "dispersion": 9.712342041723332e-11,
+   "gamma": 5.880185227624679e-12,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 1.25598864642e-10
+   },
+   "seconds_python": 0.11,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "two_batches_group",
+   "full_mod": true,
+   "shrink": true,
+   "shrink_disp": true,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    8
+   ],
+   "adjusted_genes": 114,
+   "cells_changed_by_correction": 692,
+   "different_cells": 0,
+   "common_dispersion": 9.712342041723332e-11,
+   "dispersion": 9.712342041723332e-11,
+   "gamma": 5.880185227624679e-12,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 1.25598864642e-10
+   },
+   "seconds_python": 0.11,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "four_batches_of_two",
+   "full_mod": true,
+   "shrink": true,
+   "shrink_disp": true,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    8
+   ],
+   "adjusted_genes": 105,
+   "cells_changed_by_correction": 659,
+   "different_cells": 0,
+   "common_dispersion": 1.6207846176286012e-09,
+   "dispersion": 1.6207846176286012e-09,
+   "gamma": 4.4250497710507375e-10,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 0
+   },
+   "seconds_python": 0.09,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "numeric_covariates",
+   "full_mod": true,
+   "shrink": true,
+   "shrink_disp": true,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    18
+   ],
+   "adjusted_genes": 115,
+   "cells_changed_by_correction": 1684,
+   "different_cells": 0,
+   "common_dispersion": 3.826302924614389e-05,
+   "dispersion": 0.0013529545707972046,
+   "gamma": 2.384928806786757e-05,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 5.749619250994e-05
+   },
+   "seconds_python": 1.28,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": false
+   },
+   "passed": false
+  },
+  {
+   "data": "many_zeros",
+   "full_mod": true,
+   "shrink": true,
+   "shrink_disp": true,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    16
+   ],
+   "adjusted_genes": 82,
+   "cells_changed_by_correction": 369,
+   "different_cells": 0,
+   "common_dispersion": 5.748179709996748e-12,
+   "dispersion": 7.101430554712351e-12,
+   "gamma": 3.772537837676282e-13,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 4.248268403728e-12
+   },
+   "seconds_python": 0.13,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "two_batches",
+   "full_mod": true,
+   "shrink": true,
+   "shrink_disp": true,
+   "gene_subset_n": 112,
+   "standardize": false,
+   "shape": [
+    120,
+    8
+   ],
+   "adjusted_genes": 113,
+   "cells_changed_by_correction": 666,
+   "different_cells": 0,
+   "common_dispersion": 1.768714064098731e-10,
+   "dispersion": 1.768714064098731e-10,
+   "gamma": 4.034217404580431e-12,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 1.571806018674e-09
+   },
+   "seconds_python": 0.09,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  }
+ ],
+ "simulated_large": [
+  {
+   "data": "two_batches",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    8
+   ],
+   "adjusted_genes": 3859,
+   "cells_changed_by_correction": 24412,
+   "different_cells": 0,
+   "common_dispersion": 1.1646639208606757e-10,
+   "dispersion": 2.1669532834778238e-10,
+   "gamma": 6.408540365043791e-12,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 1.4006928950038855e-10
+   },
+   "seconds_python": 0.61,
+   "seconds_R": 1.0169999999999995,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "two_batches_group",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    8
+   ],
+   "adjusted_genes": 3869,
+   "cells_changed_by_correction": 24581,
+   "different_cells": 0,
+   "common_dispersion": 2.627532635912644e-10,
+   "dispersion": 9.62133039905666e-10,
+   "gamma": 3.006273008310245e-11,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 1.6784040823836222e-10
+   },
+   "seconds_python": 1.04,
+   "seconds_R": 1.536999999999999,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "three_unbalanced_text",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    14
+   ],
+   "adjusted_genes": 3861,
+   "cells_changed_by_correction": 42955,
+   "different_cells": 0,
+   "common_dispersion": 7.681026925610013e-10,
+   "dispersion": 6.972038391062085e-09,
+   "gamma": 1.5751588922086057e-10,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 2.172348967377502e-10
+   },
+   "seconds_python": 1.29,
+   "seconds_R": 1.4849999999999994,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "four_batches_of_two",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    8
+   ],
+   "adjusted_genes": 3623,
+   "cells_changed_by_correction": 24532,
+   "different_cells": 0,
+   "common_dispersion": 2.1686452633673525e-10,
+   "dispersion": 2.1686452633673525e-10,
+   "gamma": 1.1670253652340534e-10,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 0
+   },
+   "seconds_python": 0.65,
+   "seconds_R": 0.8709999999999951,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "four_batches_of_two_no_group",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    8
+   ],
+   "adjusted_genes": 3591,
+   "cells_changed_by_correction": 24726,
+   "different_cells": 0,
+   "common_dispersion": 1.7961854226200558e-10,
+   "dispersion": 1.0308456310781366e-09,
+   "gamma": 1.27929611348776e-11,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 0
+   },
+   "seconds_python": 0.67,
+   "seconds_R": 0.8900000000000148,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "four_batches",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    26
+   ],
+   "adjusted_genes": 3889,
+   "cells_changed_by_correction": 81607,
+   "different_cells": 0,
+   "common_dispersion": 1.237929758701739e-10,
+   "dispersion": 1.4776799783788874e-09,
+   "gamma": 1.0478951040227003e-11,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 9.450851212733369e-11
+   },
+   "seconds_python": 1.93,
+   "seconds_R": 3.141999999999996,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "numeric_covariates",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    18
+   ],
+   "adjusted_genes": 3911,
+   "cells_changed_by_correction": 56780,
+   "different_cells": 76,
+   "common_dispersion": 0.001196841651417646,
+   "dispersion": 0.00281837833795473,
+   "gamma": 0.0018642628174090348,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 280,
+    "common_dispersion": 0.005707232238589155
+   },
+   "seconds_python": 10.89,
+   "seconds_R": 5.283999999999992,
+   "different_cells_with_R_dispersions": 0,
+   "cells": [
+    { "gene": 70, "sample": 11, "count": 1336, "R": 560, "surva": 559, "surva_with_R_dispersions": 560 },
+    { "gene": 127, "sample": 8, "count": 2799, "R": 3870, "surva": 3871, "surva_with_R_dispersions": 3870 },
+    { "gene": 246, "sample": 2, "count": 253, "R": 294, "surva": 293, "surva_with_R_dispersions": 294 },
+    { "gene": 248, "sample": 14, "count": 56049, "R": 38424, "surva": 38423, "surva_with_R_dispersions": 38424 },
+    { "gene": 378, "sample": 2, "count": 148, "R": 286, "surva": 285, "surva_with_R_dispersions": 286 },
+    { "gene": 496, "sample": 9, "count": 13320, "R": 20054, "surva": 20053, "surva_with_R_dispersions": 20054 },
+    { "gene": 534, "sample": 9, "count": 1263, "R": 3191, "surva": 3190, "surva_with_R_dispersions": 3191 },
+    { "gene": 737, "sample": 9, "count": 19899, "R": 26185, "surva": 26184, "surva_with_R_dispersions": 26185 },
+    { "gene": 796, "sample": 12, "count": 561, "R": 592, "surva": 593, "surva_with_R_dispersions": 592 },
+    { "gene": 814, "sample": 4, "count": 46486, "R": 18198, "surva": 18199, "surva_with_R_dispersions": 18198 },
+    { "gene": 814, "sample": 5, "count": 10811, "R": 7593, "surva": 7592, "surva_with_R_dispersions": 7593 },
+    { "gene": 814, "sample": 7, "count": 11767, "R": 9408, "surva": 9409, "surva_with_R_dispersions": 9408 },
+    { "gene": 814, "sample": 8, "count": 33270, "R": 38122, "surva": 38123, "surva_with_R_dispersions": 38122 },
+    { "gene": 814, "sample": 9, "count": 30915, "R": 33500, "surva": 33496, "surva_with_R_dispersions": 33500 },
+    { "gene": 814, "sample": 10, "count": 11214, "R": 10919, "surva": 10918, "surva_with_R_dispersions": 10919 },
+    { "gene": 814, "sample": 11, "count": 22836, "R": 27649, "surva": 27648, "surva_with_R_dispersions": 27649 },
+    { "gene": 814, "sample": 14, "count": 7988, "R": 16536, "surva": 16535, "surva_with_R_dispersions": 16536 },
+    { "gene": 889, "sample": 0, "count": 2549, "R": 20815, "surva": 20816, "surva_with_R_dispersions": 20815 },
+    { "gene": 1023, "sample": 9, "count": 176757, "R": 103525, "surva": 103526, "surva_with_R_dispersions": 103525 },
+    { "gene": 1023, "sample": 16, "count": 4131, "R": 10102, "surva": 10101, "surva_with_R_dispersions": 10102 },
+    { "gene": 1101, "sample": 3, "count": 17018, "R": 30170, "surva": 30171, "surva_with_R_dispersions": 30170 },
+    { "gene": 1111, "sample": 7, "count": 7799, "R": 12351, "surva": 12347, "surva_with_R_dispersions": 12351 },
+    { "gene": 1111, "sample": 9, "count": 14523, "R": 7533, "surva": 7535, "surva_with_R_dispersions": 7533 },
+    { "gene": 1111, "sample": 11, "count": 5560, "R": 6708, "surva": 6709, "surva_with_R_dispersions": 6708 },
+    { "gene": 1123, "sample": 9, "count": 10791, "R": 14881, "surva": 14882, "surva_with_R_dispersions": 14881 },
+    { "gene": 1167, "sample": 1, "count": 203, "R": 698, "surva": 697, "surva_with_R_dispersions": 698 },
+    { "gene": 1200, "sample": 2, "count": 1432, "R": 1334, "surva": 1333, "surva_with_R_dispersions": 1334 },
+    { "gene": 1200, "sample": 16, "count": 507, "R": 345, "surva": 344, "surva_with_R_dispersions": 345 },
+    { "gene": 1211, "sample": 7, "count": 339, "R": 631, "surva": 632, "surva_with_R_dispersions": 631 },
+    { "gene": 1211, "sample": 9, "count": 680, "R": 1663, "surva": 1662, "surva_with_R_dispersions": 1663 },
+    { "gene": 1211, "sample": 11, "count": 950, "R": 5828, "surva": 5829, "surva_with_R_dispersions": 5828 },
+    { "gene": 1286, "sample": 14, "count": 3441, "R": 2641, "surva": 2642, "surva_with_R_dispersions": 2641 },
+    { "gene": 1313, "sample": 7, "count": 572, "R": 349, "surva": 350, "surva_with_R_dispersions": 349 },
+    { "gene": 1318, "sample": 0, "count": 445, "R": 524, "surva": 523, "surva_with_R_dispersions": 524 },
+    { "gene": 1356, "sample": 10, "count": 1291, "R": 3552, "surva": 3551, "surva_with_R_dispersions": 3552 },
+    { "gene": 1426, "sample": 11, "count": 9946, "R": 9675, "surva": 9676, "surva_with_R_dispersions": 9675 },
+    { "gene": 1443, "sample": 9, "count": 26607, "R": 38857, "surva": 38858, "surva_with_R_dispersions": 38857 },
+    { "gene": 1467, "sample": 8, "count": 15899, "R": 18734, "surva": 18735, "surva_with_R_dispersions": 18734 },
+    { "gene": 1467, "sample": 15, "count": 9032, "R": 4530, "surva": 4529, "surva_with_R_dispersions": 4530 },
+    { "gene": 1469, "sample": 16, "count": 625, "R": 831, "surva": 830, "surva_with_R_dispersions": 831 },
+    { "gene": 1560, "sample": 10, "count": 654, "R": 291, "surva": 292, "surva_with_R_dispersions": 291 },
+    { "gene": 1775, "sample": 9, "count": 184141, "R": 78276, "surva": 78277, "surva_with_R_dispersions": 78276 },
+    { "gene": 1775, "sample": 16, "count": 7625, "R": 13516, "surva": 13515, "surva_with_R_dispersions": 13516 },
+    { "gene": 2038, "sample": 7, "count": 895, "R": 1469, "surva": 1470, "surva_with_R_dispersions": 1469 },
+    { "gene": 2073, "sample": 8, "count": 839, "R": 1266, "surva": 1267, "surva_with_R_dispersions": 1266 },
+    { "gene": 2191, "sample": 5, "count": 38, "R": 126, "surva": 125, "surva_with_R_dispersions": 126 },
+    { "gene": 2285, "sample": 16, "count": 1832, "R": 1522, "surva": 1521, "surva_with_R_dispersions": 1522 },
+    { "gene": 2334, "sample": 11, "count": 276, "R": 367, "surva": 366, "surva_with_R_dispersions": 367 },
+    { "gene": 2380, "sample": 14, "count": 2754, "R": 4830, "surva": 4831, "surva_with_R_dispersions": 4830 },
+    { "gene": 2384, "sample": 3, "count": 6387, "R": 3563, "surva": 3564, "surva_with_R_dispersions": 3563 },
+    { "gene": 2501, "sample": 9, "count": 1512, "R": 509, "surva": 508, "surva_with_R_dispersions": 509 },
+    { "gene": 2511, "sample": 7, "count": 466, "R": 385, "surva": 386, "surva_with_R_dispersions": 385 },
+    { "gene": 2647, "sample": 3, "count": 2601, "R": 2669, "surva": 2670, "surva_with_R_dispersions": 2669 },
+    { "gene": 2647, "sample": 9, "count": 1837, "R": 2579, "surva": 2580, "surva_with_R_dispersions": 2579 },
+    { "gene": 2650, "sample": 11, "count": 2978, "R": 2988, "surva": 2989, "surva_with_R_dispersions": 2988 },
+    { "gene": 2749, "sample": 9, "count": 1232, "R": 1151, "surva": 1152, "surva_with_R_dispersions": 1151 },
+    { "gene": 2763, "sample": 0, "count": 4234, "R": 15899, "surva": 15898, "surva_with_R_dispersions": 15899 },
+    { "gene": 2763, "sample": 8, "count": 1693, "R": 1467, "surva": 1466, "surva_with_R_dispersions": 1467 },
+    { "gene": 2791, "sample": 9, "count": 130, "R": 27, "surva": 28, "surva_with_R_dispersions": 27 },
+    { "gene": 2819, "sample": 9, "count": 7503, "R": 7520, "surva": 7521, "surva_with_R_dispersions": 7520 },
+    { "gene": 2932, "sample": 2, "count": 1006, "R": 751, "surva": 752, "surva_with_R_dispersions": 751 },
+    { "gene": 2952, "sample": 14, "count": 792, "R": 1238, "surva": 1239, "surva_with_R_dispersions": 1238 },
+    { "gene": 2969, "sample": 7, "count": 6285, "R": 4430, "surva": 4431, "surva_with_R_dispersions": 4430 },
+    { "gene": 3046, "sample": 2, "count": 219, "R": 68, "surva": 67, "surva_with_R_dispersions": 68 },
+    { "gene": 3105, "sample": 7, "count": 962, "R": 2017, "surva": 2018, "surva_with_R_dispersions": 2017 },
+    { "gene": 3118, "sample": 10, "count": 331, "R": 172, "surva": 171, "surva_with_R_dispersions": 172 },
+    { "gene": 3160, "sample": 9, "count": 20422, "R": 15502, "surva": 15501, "surva_with_R_dispersions": 15502 },
+    { "gene": 3188, "sample": 10, "count": 11219, "R": 11534, "surva": 11535, "surva_with_R_dispersions": 11534 },
+    { "gene": 3452, "sample": 3, "count": 725, "R": 755, "surva": 754, "surva_with_R_dispersions": 755 },
+    { "gene": 3463, "sample": 10, "count": 434, "R": 355, "surva": 354, "surva_with_R_dispersions": 355 },
+    { "gene": 3502, "sample": 3, "count": 1368, "R": 895, "surva": 896, "surva_with_R_dispersions": 895 },
+    { "gene": 3692, "sample": 7, "count": 10, "R": 17, "surva": 18, "surva_with_R_dispersions": 17 },
+    { "gene": 3702, "sample": 2, "count": 240, "R": 69, "surva": 70, "surva_with_R_dispersions": 69 },
+    { "gene": 3702, "sample": 7, "count": 142, "R": 185, "surva": 184, "surva_with_R_dispersions": 185 },
+    { "gene": 3829, "sample": 9, "count": 677, "R": 302, "surva": 303, "surva_with_R_dispersions": 302 },
+    { "gene": 3910, "sample": 17, "count": 89, "R": 98, "surva": 97, "surva_with_R_dispersions": 98 }
+   ],
+   "gates": {
+    "integers": false,
+    "unchanged_genes": true,
+    "common_dispersion": false
+   },
+   "passed": false,
+   "R_cells_changed_by_edgeR_5": 2
+  },
+  {
+   "data": "text_covariates_only",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    18
+   ],
+   "adjusted_genes": 3889,
+   "cells_changed_by_correction": 56121,
+   "different_cells": 1,
+   "common_dispersion": 1.7159556884083216e-05,
+   "dispersion": 2.7736377161691195e-05,
+   "gamma": 1.1205226986277239e-05,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 2,
+    "common_dispersion": 5.1420023099879586e-05
+   },
+   "seconds_python": 6.34,
+   "seconds_R": 5.312999999999988,
+   "different_cells_with_R_dispersions": 0,
+   "cells": [
+    { "gene": 2523, "sample": 13, "count": 700, "R": 748, "surva": 749, "surva_with_R_dispersions": 748 }
+   ],
+   "gates": {
+    "integers": false,
+    "unchanged_genes": true,
+    "common_dispersion": false
+   },
+   "passed": false,
+   "R_cells_changed_by_edgeR_5": 2
+  },
+  {
+   "data": "three_groups",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    18
+   ],
+   "adjusted_genes": 3952,
+   "cells_changed_by_correction": 53800,
+   "different_cells": 0,
+   "common_dispersion": 7.788125699903503e-11,
+   "dispersion": 4.502717088072927e-10,
+   "gamma": 6.834977028802314e-12,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 2.1054757937122304e-10
+   },
+   "seconds_python": 1.66,
+   "seconds_R": 2.0649999999999977,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "batch_with_one_group",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    16
+   ],
+   "adjusted_genes": 3865,
+   "cells_changed_by_correction": 50761,
+   "different_cells": 0,
+   "common_dispersion": 1.0072676026595673e-10,
+   "dispersion": 2.1988832976660433e-10,
+   "gamma": 2.0157209235094342e-11,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 1.7222556714102666e-10
+   },
+   "seconds_python": 1.26,
+   "seconds_R": 2.7320000000000846,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "three_against_twelve",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    15
+   ],
+   "adjusted_genes": 3888,
+   "cells_changed_by_correction": 46477,
+   "different_cells": 0,
+   "common_dispersion": 2.529498832615218e-10,
+   "dispersion": 4.2450365445034777e-10,
+   "gamma": 6.58124665875448e-11,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 2.135557286564449e-10
+   },
+   "seconds_python": 1.09,
+   "seconds_R": 2.618000000000052,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "many_zeros",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    16
+   ],
+   "adjusted_genes": 3063,
+   "cells_changed_by_correction": 16939,
+   "different_cells": 0,
+   "common_dispersion": 3.2642777370028853e-12,
+   "dispersion": 1.1782878006627584e-09,
+   "gamma": 1.353062106801417e-11,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 3.75921516138078e-12
+   },
+   "seconds_python": 0.75,
+   "seconds_R": 1.5370000000000346,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "nearly_poisson",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    10
+   ],
+   "adjusted_genes": 3875,
+   "cells_changed_by_correction": 31438,
+   "different_cells": 126,
+   "common_dispersion": 0.9990007745221229,
+   "dispersion": 0.9999997560484674,
+   "gamma": 0.0008606551609076085,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 0.0005286211332019564
+   },
+   "seconds_python": 1.42,
+   "seconds_R": 2.7749999999999773,
+   "different_cells_with_R_dispersions": 0,
+   "cells": [
+    { "gene": 5, "sample": 4, "count": 129, "R": 148, "surva": 149, "surva_with_R_dispersions": 148 },
+    { "gene": 41, "sample": 6, "count": 3435, "R": 2596, "surva": 2597, "surva_with_R_dispersions": 2596 },
+    { "gene": 45, "sample": 6, "count": 1692, "R": 1245, "surva": 1244, "surva_with_R_dispersions": 1245 },
+    { "gene": 45, "sample": 8, "count": 1145, "R": 863, "surva": 864, "surva_with_R_dispersions": 863 },
+    { "gene": 139, "sample": 1, "count": 2109, "R": 3009, "surva": 3008, "surva_with_R_dispersions": 3009 },
+    { "gene": 139, "sample": 6, "count": 6652, "R": 4649, "surva": 4648, "surva_with_R_dispersions": 4649 },
+    { "gene": 139, "sample": 7, "count": 2500, "R": 1742, "surva": 1741, "surva_with_R_dispersions": 1742 },
+    { "gene": 139, "sample": 8, "count": 4392, "R": 3086, "surva": 3087, "surva_with_R_dispersions": 3086 },
+    { "gene": 218, "sample": 7, "count": 800, "R": 805, "surva": 804, "surva_with_R_dispersions": 805 },
+    { "gene": 223, "sample": 0, "count": 7915, "R": 8537, "surva": 8538, "surva_with_R_dispersions": 8537 },
+    { "gene": 223, "sample": 1, "count": 11937, "R": 12865, "surva": 12863, "surva_with_R_dispersions": 12865 },
+    { "gene": 223, "sample": 2, "count": 17298, "R": 18636, "surva": 18630, "surva_with_R_dispersions": 18636 },
+    { "gene": 223, "sample": 3, "count": 11489, "R": 12388, "surva": 12387, "surva_with_R_dispersions": 12388 },
+    { "gene": 223, "sample": 4, "count": 13987, "R": 15089, "surva": 15092, "surva_with_R_dispersions": 15089 },
+    { "gene": 223, "sample": 5, "count": 7728, "R": 7166, "surva": 7165, "surva_with_R_dispersions": 7166 },
+    { "gene": 223, "sample": 6, "count": 25204, "R": 23367, "surva": 23361, "surva_with_R_dispersions": 23367 },
+    { "gene": 223, "sample": 7, "count": 8357, "R": 7755, "surva": 7757, "surva_with_R_dispersions": 7755 },
+    { "gene": 223, "sample": 8, "count": 16380, "R": 15204, "surva": 15211, "surva_with_R_dispersions": 15204 },
+    { "gene": 284, "sample": 0, "count": 2158, "R": 3331, "surva": 3334, "surva_with_R_dispersions": 3331 },
+    { "gene": 284, "sample": 1, "count": 3037, "R": 4744, "surva": 4748, "surva_with_R_dispersions": 4744 },
+    { "gene": 284, "sample": 2, "count": 3834, "R": 5957, "surva": 5963, "surva_with_R_dispersions": 5957 },
+    { "gene": 284, "sample": 3, "count": 2596, "R": 4027, "surva": 4030, "surva_with_R_dispersions": 4027 },
+    { "gene": 284, "sample": 4, "count": 3152, "R": 4900, "surva": 4904, "surva_with_R_dispersions": 4900 },
+    { "gene": 284, "sample": 5, "count": 213, "R": 2759, "surva": 2762, "surva_with_R_dispersions": 2759 },
+    { "gene": 284, "sample": 6, "count": 571, "R": 7587, "surva": 7594, "surva_with_R_dispersions": 7587 },
+    { "gene": 284, "sample": 7, "count": 217, "R": 2906, "surva": 2909, "surva_with_R_dispersions": 2906 },
+    { "gene": 284, "sample": 8, "count": 359, "R": 4836, "surva": 4841, "surva_with_R_dispersions": 4836 },
+    { "gene": 284, "sample": 9, "count": 155, "R": 2061, "surva": 2063, "surva_with_R_dispersions": 2061 },
+    { "gene": 337, "sample": 1, "count": 352, "R": 842, "surva": 841, "surva_with_R_dispersions": 842 },
+    { "gene": 337, "sample": 8, "count": 6348, "R": 2670, "surva": 2671, "surva_with_R_dispersions": 2670 },
+    { "gene": 407, "sample": 6, "count": 459, "R": 513, "surva": 514, "surva_with_R_dispersions": 513 },
+    { "gene": 582, "sample": 1, "count": 1902, "R": 1854, "surva": 1853, "surva_with_R_dispersions": 1854 },
+    { "gene": 582, "sample": 7, "count": 1025, "R": 1054, "surva": 1053, "surva_with_R_dispersions": 1054 },
+    { "gene": 601, "sample": 2, "count": 5619, "R": 12520, "surva": 12518, "surva_with_R_dispersions": 12520 },
+    { "gene": 601, "sample": 4, "count": 4709, "R": 10438, "surva": 10435, "surva_with_R_dispersions": 10438 },
+    { "gene": 601, "sample": 5, "count": 6492, "R": 2865, "surva": 2863, "surva_with_R_dispersions": 2865 },
+    { "gene": 601, "sample": 6, "count": 35225, "R": 15696, "surva": 15689, "surva_with_R_dispersions": 15696 },
+    { "gene": 601, "sample": 7, "count": 7183, "R": 3247, "surva": 3249, "surva_with_R_dispersions": 3247 },
+    { "gene": 601, "sample": 8, "count": 22749, "R": 10213, "surva": 10223, "surva_with_R_dispersions": 10213 },
+    { "gene": 601, "sample": 9, "count": 5085, "R": 2298, "surva": 2299, "surva_with_R_dispersions": 2298 },
+    { "gene": 838, "sample": 4, "count": 355, "R": 630, "surva": 629, "surva_with_R_dispersions": 630 },
+    { "gene": 888, "sample": 3, "count": 263, "R": 454, "surva": 453, "surva_with_R_dispersions": 454 },
+    { "gene": 888, "sample": 8, "count": 1030, "R": 614, "surva": 615, "surva_with_R_dispersions": 614 },
+    { "gene": 1024, "sample": 5, "count": 1126, "R": 1295, "surva": 1296, "surva_with_R_dispersions": 1295 },
+    { "gene": 1024, "sample": 8, "count": 1920, "R": 2206, "surva": 2205, "surva_with_R_dispersions": 2206 },
+    { "gene": 1186, "sample": 8, "count": 302, "R": 342, "surva": 343, "surva_with_R_dispersions": 342 },
+    { "gene": 1429, "sample": 6, "count": 1308, "R": 1202, "surva": 1201, "surva_with_R_dispersions": 1202 },
+    { "gene": 1451, "sample": 8, "count": 492, "R": 596, "surva": 597, "surva_with_R_dispersions": 596 },
+    { "gene": 1511, "sample": 0, "count": 967, "R": 577, "surva": 576, "surva_with_R_dispersions": 577 },
+    { "gene": 1511, "sample": 1, "count": 1354, "R": 803, "surva": 804, "surva_with_R_dispersions": 803 },
+    { "gene": 1572, "sample": 3, "count": 33, "R": 41, "surva": 42, "surva_with_R_dispersions": 41 },
+    { "gene": 1582, "sample": 1, "count": 9404, "R": 8114, "surva": 8116, "surva_with_R_dispersions": 8114 },
+    { "gene": 1582, "sample": 2, "count": 38504, "R": 33058, "surva": 33064, "surva_with_R_dispersions": 33058 },
+    { "gene": 1582, "sample": 3, "count": 25456, "R": 21941, "surva": 21947, "surva_with_R_dispersions": 21941 },
+    { "gene": 1582, "sample": 4, "count": 31166, "R": 26880, "surva": 26887, "surva_with_R_dispersions": 26880 },
+    { "gene": 1582, "sample": 5, "count": 3999, "R": 4654, "surva": 4653, "surva_with_R_dispersions": 4654 },
+    { "gene": 1582, "sample": 6, "count": 36258, "R": 42613, "surva": 42668, "surva_with_R_dispersions": 42613 },
+    { "gene": 1582, "sample": 8, "count": 22906, "R": 26389, "surva": 26330, "surva_with_R_dispersions": 26389 },
+    { "gene": 1582, "sample": 9, "count": 2928, "R": 3386, "surva": 3384, "surva_with_R_dispersions": 3386 },
+    { "gene": 1647, "sample": 4, "count": 779, "R": 807, "surva": 806, "surva_with_R_dispersions": 807 },
+    { "gene": 1695, "sample": 7, "count": 457, "R": 378, "surva": 377, "surva_with_R_dispersions": 378 },
+    { "gene": 1810, "sample": 1, "count": 41, "R": 54, "surva": 53, "surva_with_R_dispersions": 54 },
+    { "gene": 1813, "sample": 8, "count": 3199, "R": 1161, "surva": 1160, "surva_with_R_dispersions": 1161 },
+    { "gene": 1830, "sample": 1, "count": 4844, "R": 4788, "surva": 4787, "surva_with_R_dispersions": 4788 },
+    { "gene": 1830, "sample": 5, "count": 2715, "R": 2747, "surva": 2748, "surva_with_R_dispersions": 2747 },
+    { "gene": 1830, "sample": 6, "count": 6048, "R": 6123, "surva": 6121, "surva_with_R_dispersions": 6123 },
+    { "gene": 1830, "sample": 8, "count": 4071, "R": 4118, "surva": 4120, "surva_with_R_dispersions": 4118 },
+    { "gene": 1830, "sample": 9, "count": 2043, "R": 2067, "surva": 2068, "surva_with_R_dispersions": 2067 },
+    { "gene": 1889, "sample": 4, "count": 421, "R": 223, "surva": 224, "surva_with_R_dispersions": 223 },
+    { "gene": 2020, "sample": 6, "count": 2245, "R": 1512, "surva": 1513, "surva_with_R_dispersions": 1512 },
+    { "gene": 2020, "sample": 9, "count": 501, "R": 330, "surva": 329, "surva_with_R_dispersions": 330 },
+    { "gene": 2043, "sample": 4, "count": 1441, "R": 675, "surva": 674, "surva_with_R_dispersions": 675 },
+    { "gene": 2065, "sample": 6, "count": 1206, "R": 953, "surva": 952, "surva_with_R_dispersions": 953 },
+    { "gene": 2065, "sample": 7, "count": 496, "R": 396, "surva": 397, "surva_with_R_dispersions": 396 },
+    { "gene": 2109, "sample": 4, "count": 54, "R": 53, "surva": 52, "surva_with_R_dispersions": 53 },
+    { "gene": 2158, "sample": 3, "count": 1347, "R": 2384, "surva": 2383, "surva_with_R_dispersions": 2384 },
+    { "gene": 2158, "sample": 5, "count": 2871, "R": 1616, "surva": 1617, "surva_with_R_dispersions": 1616 },
+    { "gene": 2158, "sample": 6, "count": 7919, "R": 4448, "surva": 4449, "surva_with_R_dispersions": 4448 },
+    { "gene": 2158, "sample": 8, "count": 4900, "R": 2722, "surva": 2720, "surva_with_R_dispersions": 2722 },
+    { "gene": 2175, "sample": 2, "count": 407, "R": 574, "surva": 573, "surva_with_R_dispersions": 574 },
+    { "gene": 2238, "sample": 4, "count": 25, "R": 38, "surva": 39, "surva_with_R_dispersions": 38 },
+    { "gene": 2256, "sample": 8, "count": 1184, "R": 660, "surva": 661, "surva_with_R_dispersions": 660 },
+    { "gene": 2267, "sample": 4, "count": 1968, "R": 2378, "surva": 2377, "surva_with_R_dispersions": 2378 },
+    { "gene": 2363, "sample": 9, "count": 734, "R": 440, "surva": 439, "surva_with_R_dispersions": 440 },
+    { "gene": 2373, "sample": 7, "count": 524, "R": 586, "surva": 585, "surva_with_R_dispersions": 586 },
+    { "gene": 2425, "sample": 2, "count": 7183, "R": 6220, "surva": 6219, "surva_with_R_dispersions": 6220 },
+    { "gene": 2425, "sample": 4, "count": 5726, "R": 4971, "surva": 4972, "surva_with_R_dispersions": 4971 },
+    { "gene": 2425, "sample": 6, "count": 6722, "R": 7746, "surva": 7745, "surva_with_R_dispersions": 7746 },
+    { "gene": 2425, "sample": 8, "count": 4417, "R": 5102, "surva": 5103, "surva_with_R_dispersions": 5102 },
+    { "gene": 2455, "sample": 8, "count": 1085, "R": 756, "surva": 757, "surva_with_R_dispersions": 756 },
+    { "gene": 2486, "sample": 8, "count": 977, "R": 490, "surva": 489, "surva_with_R_dispersions": 490 },
+    { "gene": 2487, "sample": 4, "count": 387, "R": 467, "surva": 466, "surva_with_R_dispersions": 467 },
+    { "gene": 2618, "sample": 2, "count": 3473, "R": 4309, "surva": 4308, "surva_with_R_dispersions": 4309 },
+    { "gene": 2618, "sample": 6, "count": 6552, "R": 5173, "surva": 5170, "surva_with_R_dispersions": 5173 },
+    { "gene": 2618, "sample": 7, "count": 2616, "R": 2111, "surva": 2112, "surva_with_R_dispersions": 2111 },
+    { "gene": 2618, "sample": 8, "count": 4379, "R": 3551, "surva": 3553, "surva_with_R_dispersions": 3551 },
+    { "gene": 2635, "sample": 8, "count": 1087, "R": 1487, "surva": 1486, "surva_with_R_dispersions": 1487 },
+    { "gene": 2978, "sample": 6, "count": 514, "R": 391, "surva": 390, "surva_with_R_dispersions": 391 },
+    { "gene": 3060, "sample": 8, "count": 1287, "R": 752, "surva": 751, "surva_with_R_dispersions": 752 },
+    { "gene": 3066, "sample": 4, "count": 2889, "R": 1083, "surva": 1084, "surva_with_R_dispersions": 1083 },
+    { "gene": 3163, "sample": 8, "count": 233, "R": 117, "surva": 116, "surva_with_R_dispersions": 117 },
+    { "gene": 3190, "sample": 1, "count": 258, "R": 392, "surva": 391, "surva_with_R_dispersions": 392 },
+    { "gene": 3242, "sample": 8, "count": 774, "R": 561, "surva": 562, "surva_with_R_dispersions": 561 },
+    { "gene": 3242, "sample": 9, "count": 804, "R": 572, "surva": 571, "surva_with_R_dispersions": 572 },
+    { "gene": 3251, "sample": 2, "count": 2013, "R": 2535, "surva": 2534, "surva_with_R_dispersions": 2535 },
+    { "gene": 3251, "sample": 5, "count": 1480, "R": 1178, "surva": 1179, "surva_with_R_dispersions": 1178 },
+    { "gene": 3251, "sample": 6, "count": 3890, "R": 3074, "surva": 3073, "surva_with_R_dispersions": 3074 },
+    { "gene": 3251, "sample": 7, "count": 1522, "R": 1206, "surva": 1207, "surva_with_R_dispersions": 1206 },
+    { "gene": 3499, "sample": 2, "count": 2816, "R": 3457, "surva": 3456, "surva_with_R_dispersions": 3457 },
+    { "gene": 3499, "sample": 3, "count": 1884, "R": 2314, "surva": 2313, "surva_with_R_dispersions": 2314 },
+    { "gene": 3499, "sample": 5, "count": 481, "R": 391, "surva": 392, "surva_with_R_dispersions": 391 },
+    { "gene": 3499, "sample": 6, "count": 5231, "R": 4249, "surva": 4248, "surva_with_R_dispersions": 4249 },
+    { "gene": 3499, "sample": 7, "count": 554, "R": 454, "surva": 455, "surva_with_R_dispersions": 454 },
+    { "gene": 3499, "sample": 8, "count": 3586, "R": 2932, "surva": 2933, "surva_with_R_dispersions": 2932 },
+    { "gene": 3573, "sample": 2, "count": 3742, "R": 3680, "surva": 3681, "surva_with_R_dispersions": 3680 },
+    { "gene": 3573, "sample": 3, "count": 2419, "R": 2381, "surva": 2382, "surva_with_R_dispersions": 2381 },
+    { "gene": 3573, "sample": 6, "count": 4663, "R": 4745, "surva": 4746, "surva_with_R_dispersions": 4745 },
+    { "gene": 3633, "sample": 1, "count": 1545, "R": 1413, "surva": 1412, "surva_with_R_dispersions": 1413 },
+    { "gene": 3728, "sample": 8, "count": 950, "R": 628, "surva": 627, "surva_with_R_dispersions": 628 },
+    { "gene": 3746, "sample": 8, "count": 1241, "R": 1339, "surva": 1340, "surva_with_R_dispersions": 1339 },
+    { "gene": 3785, "sample": 8, "count": 696, "R": 682, "surva": 683, "surva_with_R_dispersions": 682 },
+    { "gene": 3793, "sample": 6, "count": 1528, "R": 1442, "surva": 1441, "surva_with_R_dispersions": 1442 },
+    { "gene": 3802, "sample": 4, "count": 554, "R": 870, "surva": 869, "surva_with_R_dispersions": 870 },
+    { "gene": 3814, "sample": 2, "count": 414, "R": 385, "surva": 386, "surva_with_R_dispersions": 385 },
+    { "gene": 3871, "sample": 2, "count": 5432, "R": 3509, "surva": 3508, "surva_with_R_dispersions": 3509 },
+    { "gene": 3923, "sample": 6, "count": 1471, "R": 1411, "surva": 1412, "surva_with_R_dispersions": 1411 }
+   ],
+   "gates": {
+    "integers": false,
+    "unchanged_genes": true,
+    "common_dispersion": false
+   },
+   "passed": false,
+   "R_cells_changed_by_edgeR_5": 10
+  },
+  {
+   "data": "very_dispersed",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    12
+   ],
+   "adjusted_genes": 3771,
+   "cells_changed_by_correction": 24551,
+   "different_cells": 0,
+   "common_dispersion": 7.45966621806815e-11,
+   "dispersion": 3.1282643142560573e-10,
+   "gamma": 1.6345758080404948e-10,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 6.270328700708205e-11
+   },
+   "seconds_python": 1.67,
+   "seconds_R": 2.201000000000022,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "unequal_depth",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    12
+   ],
+   "adjusted_genes": 3995,
+   "cells_changed_by_correction": 43368,
+   "different_cells": 10,
+   "common_dispersion": 1.6705351040702254e-05,
+   "dispersion": 1.6705351040702254e-05,
+   "gamma": 1.268951726557388e-06,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 10,
+    "common_dispersion": 1.670718533341997e-05
+   },
+   "seconds_python": 1.15,
+   "seconds_R": 2.673999999999978,
+   "different_cells_with_R_dispersions": 0,
+   "cells": [
+    { "gene": 750, "sample": 6, "count": 709, "R": 664, "surva": 663, "surva_with_R_dispersions": 664 },
+    { "gene": 953, "sample": 3, "count": 28609, "R": 72818, "surva": 72817, "surva_with_R_dispersions": 72818 },
+    { "gene": 953, "sample": 7, "count": 380873, "R": 218471, "surva": 218470, "surva_with_R_dispersions": 218471 },
+    { "gene": 1468, "sample": 5, "count": 230255, "R": 479514, "surva": 479513, "surva_with_R_dispersions": 479514 },
+    { "gene": 1564, "sample": 7, "count": 447269, "R": 131572, "surva": 131573, "surva_with_R_dispersions": 131572 },
+    { "gene": 2344, "sample": 5, "count": 243124, "R": 289064, "surva": 289065, "surva_with_R_dispersions": 289064 },
+    { "gene": 2896, "sample": 3, "count": 32329, "R": 24291, "surva": 24290, "surva_with_R_dispersions": 24291 },
+    { "gene": 3256, "sample": 5, "count": 69783, "R": 82937, "surva": 82936, "surva_with_R_dispersions": 82937 },
+    { "gene": 3460, "sample": 5, "count": 382702, "R": 162592, "surva": 162593, "surva_with_R_dispersions": 162592 },
+    { "gene": 3835, "sample": 1, "count": 8235, "R": 6257, "surva": 6256, "surva_with_R_dispersions": 6257 }
+   ],
+   "gates": {
+    "integers": false,
+    "unchanged_genes": true,
+    "common_dispersion": false
+   },
+   "passed": false,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "saturated",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    4
+   ],
+   "adjusted_genes": 3833,
+   "cells_changed_by_correction": 13446,
+   "different_cells": 0,
+   "common_dispersion": 6.764500071199109e-11,
+   "dispersion": 6.764500071199109e-11,
+   "gamma": 7.105427357601002e-15,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 0
+   },
+   "seconds_python": 0.22,
+   "seconds_R": 0.6879999999999882,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "two_batches_group",
+   "full_mod": false,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    4000,
+    8
+   ],
+   "adjusted_genes": 3869,
+   "cells_changed_by_correction": 24586,
+   "different_cells": 0,
+   "common_dispersion": 4.0655590005655995e-11,
+   "dispersion": 5.479318110346298e-10,
+   "gamma": 4.495182004404796e-12,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 1.7706192068089877e-10
+   },
+   "seconds_python": 0.5,
+   "seconds_R": 2.0150000000001,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "two_batches_group",
+   "full_mod": true,
+   "shrink": true,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    600,
+    8
+   ],
+   "adjusted_genes": 581,
+   "cells_changed_by_correction": 3650,
+   "different_cells": 0,
+   "common_dispersion": 1.278841477159176e-09,
+   "dispersion": 1.278841477159176e-09,
+   "gamma": 1.1458101828454303e-10,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 0
+   },
+   "seconds_python": 0.26,
+   "seconds_R": 12.444999999999936,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "two_batches_group",
+   "full_mod": true,
+   "shrink": true,
+   "shrink_disp": true,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    600,
+    8
+   ],
+   "adjusted_genes": 581,
+   "cells_changed_by_correction": 3602,
+   "different_cells": 0,
+   "common_dispersion": 1.278841477159176e-09,
+   "dispersion": 1.278841477159176e-09,
+   "gamma": 1.1458101828454303e-10,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 0
+   },
+   "seconds_python": 0.27,
+   "seconds_R": 10.126999999999953,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "four_batches_of_two",
+   "full_mod": true,
+   "shrink": true,
+   "shrink_disp": true,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    600,
+    8
+   ],
+   "adjusted_genes": 545,
+   "cells_changed_by_correction": 3603,
+   "different_cells": 0,
+   "common_dispersion": 3.663078174120926e-09,
+   "dispersion": 3.663078174120926e-09,
+   "gamma": 1.4778338552901005e-09,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 0
+   },
+   "seconds_python": 0.24,
+   "seconds_R": 15.552999999999884,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "numeric_covariates",
+   "full_mod": true,
+   "shrink": true,
+   "shrink_disp": true,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    600,
+    18
+   ],
+   "adjusted_genes": 588,
+   "cells_changed_by_correction": 8178,
+   "different_cells": 0,
+   "common_dispersion": 0.00010178157171081281,
+   "dispersion": 0.00010178157171081281,
+   "gamma": 2.237458603771003e-05,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 2,
+    "common_dispersion": 5.736460040428604e-05
+   },
+   "seconds_python": 3.09,
+   "seconds_R": 18.624000000000024,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": false
+   },
+   "passed": false,
+   "R_cells_changed_by_edgeR_5": 2
+  },
+  {
+   "data": "many_zeros",
+   "full_mod": true,
+   "shrink": true,
+   "shrink_disp": true,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    600,
+    16
+   ],
+   "adjusted_genes": 456,
+   "cells_changed_by_correction": 2044,
+   "different_cells": 0,
+   "common_dispersion": 5.054401341908488e-12,
+   "dispersion": 9.700695802195014e-11,
+   "gamma": 7.598366380534571e-13,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 1.7081891456882659e-12
+   },
+   "seconds_python": 0.22,
+   "seconds_R": 8.45399999999995,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "two_batches",
+   "full_mod": true,
+   "shrink": true,
+   "shrink_disp": true,
+   "gene_subset_n": 575,
+   "standardize": false,
+   "shape": [
+    600,
+    8
+   ],
+   "adjusted_genes": 576,
+   "cells_changed_by_correction": 3373,
+   "different_cells": 0,
+   "common_dispersion": 6.638045668694303e-11,
+   "dispersion": 1.3873735493774575e-10,
+   "gamma": 2.5619506516250112e-12,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 2.1735768740427375e-10
+   },
+   "seconds_python": 0.16,
+   "seconds_R": 17.59999999999991,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  }
+ ],
+ "griffith": [
+  {
+   "data": "no_group",
+   "shape": [
+    17302,
+    16
+   ],
+   "adjusted_genes": 16401,
+   "cells_changed_by_correction": 240799,
+   "different_cells": 0,
+   "common_dispersion": 2.2888131390175204e-09,
+   "dispersion": 5.959354565376884e-09,
+   "gamma": 7.265499313291457e-11,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 1.3577570179279519e-09
+   },
+   "seconds_python": 2.86,
+   "seconds_R": 12.329,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "group",
+   "shape": [
+    17302,
+    16
+   ],
+   "adjusted_genes": 16401,
+   "cells_changed_by_correction": 239205,
+   "different_cells": 0,
+   "common_dispersion": 1.6673407099432325e-09,
+   "dispersion": 1.3003617294060632e-07,
+   "gamma": 5.767900490560862e-09,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 2.0086804441987738e-09
+   },
+   "seconds_python": 4.95,
+   "seconds_R": 7.9469999999999885,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  },
+  {
+   "data": "group_ignored",
+   "shape": [
+    17302,
+    16
+   ],
+   "adjusted_genes": 16401,
+   "cells_changed_by_correction": 240799,
+   "different_cells": 0,
+   "common_dispersion": 2.2888131390175204e-09,
+   "dispersion": 5.959354565376884e-09,
+   "gamma": 7.265499313291457e-11,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 1.3577570179279519e-09
+   },
+   "seconds_python": 3.22,
+   "seconds_R": 16.298999999999978,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true,
+   "R_cells_changed_by_edgeR_5": 0
+  }
+ ],
+ "second_fixture": [
+  {
+   "data": "age",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": true,
+   "shape": [
+    120,
+    18
+   ],
+   "adjusted_genes": 117,
+   "cells_changed_by_correction": 1663,
+   "different_cells": 0,
+   "common_dispersion": 1.186670823827285e-07,
+   "dispersion": 1.1866716143060785e-07,
+   "gamma": 1.0441616460354908e-08,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 3.533803480948e-07
+   },
+   "seconds_python": 1.02,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "height",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": true,
+   "shape": [
+    120,
+    18
+   ],
+   "adjusted_genes": 113,
+   "cells_changed_by_correction": 1622,
+   "different_cells": 0,
+   "common_dispersion": 1.9262635930772376e-10,
+   "dispersion": 1.9270895990075587e-10,
+   "gamma": 7.43238803835311e-12,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 3.199112086349e-10
+   },
+   "seconds_python": 3.9,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "year",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": true,
+   "shape": [
+    120,
+    18
+   ],
+   "adjusted_genes": 115,
+   "cells_changed_by_correction": 1610,
+   "different_cells": 0,
+   "common_dispersion": 5.812412784411691e-08,
+   "dispersion": 8.81432970734064e-06,
+   "gamma": 1.3613141502943904e-08,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 1.888648443493e-05
+   },
+   "seconds_python": 6.42,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "several",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": true,
+   "shape": [
+    120,
+    18
+   ],
+   "adjusted_genes": 116,
+   "cells_changed_by_correction": 1659,
+   "different_cells": 0,
+   "common_dispersion": 1.8588841431244063e-05,
+   "dispersion": 1.8588841431244063e-05,
+   "gamma": 5.597076250696276e-06,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 0.0001145718697098
+   },
+   "seconds_python": 1.36,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": false
+   },
+   "passed": false
+  },
+  {
+   "data": "high_counts",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": true,
+   "shape": [
+    120,
+    16
+   ],
+   "adjusted_genes": 118,
+   "cells_changed_by_correction": 1888,
+   "different_cells": 5,
+   "common_dispersion": 1.9577459982933476e-05,
+   "dispersion": 1.8538494562791996e-06,
+   "gamma": 5.049917162214257e-08,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 3,
+    "common_dispersion": 8.136125049241e-07
+   },
+   "seconds_python": 0.16,
+   "seconds_R": null,
+   "different_cells_with_R_dispersions": 0,
+   "cells": [
+    { "gene": 41, "sample": 2, "count": 277589, "R": 266319, "surva": 266318, "surva_with_R_dispersions": 266319 },
+    { "gene": 43, "sample": 2, "count": 572884, "R": 577322, "surva": 577323, "surva_with_R_dispersions": 577322 },
+    { "gene": 56, "sample": 9, "count": 81267, "R": 142066, "surva": 142067, "surva_with_R_dispersions": 142066 },
+    { "gene": 111, "sample": 2, "count": 669433, "R": 611127, "surva": 611126, "surva_with_R_dispersions": 611127 },
+    { "gene": 116, "sample": 3, "count": 350626, "R": 197072, "surva": 197073, "surva_with_R_dispersions": 197072 }
+   ],
+   "gates": {
+    "integers": false,
+    "unchanged_genes": true,
+    "common_dispersion": false
+   },
+   "passed": false
+  },
+  {
+   "data": "high_counts_dispersed",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": true,
+   "shape": [
+    120,
+    16
+   ],
+   "adjusted_genes": 118,
+   "cells_changed_by_correction": 1888,
+   "different_cells": 0,
+   "common_dispersion": 1.99457090510613e-07,
+   "dispersion": 2.2023545209748363e-08,
+   "gamma": 1.0753121171269697e-09,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 19,
+    "common_dispersion": 1.505260976065e-05
+   },
+   "seconds_python": 0.14,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "height",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    120,
+    18
+   ],
+   "adjusted_genes": 113,
+   "cells_changed_by_correction": 1618,
+   "different_cells": 0,
+   "common_dispersion": 5.599942731748797e-11,
+   "dispersion": 4.324010038914139e-10,
+   "gamma": 4.494238314833865e-12,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 3.120637082077e-10
+   },
+   "seconds_python": 4.49,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "height",
+   "full_mod": true,
+   "shrink": true,
+   "shrink_disp": true,
+   "gene_subset_n": null,
+   "standardize": true,
+   "shape": [
+    120,
+    18
+   ],
+   "adjusted_genes": 113,
+   "cells_changed_by_correction": 1561,
+   "different_cells": 0,
+   "common_dispersion": 1.9262635930772376e-10,
+   "dispersion": 1.9270895990075587e-10,
+   "gamma": 7.43238803835311e-12,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 1.965547724581e-10
+   },
+   "seconds_python": 5.11,
+   "seconds_R": null,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  }
+ ],
+ "second_large": [
+  {
+   "data": "age",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": true,
+   "shape": [
+    2000,
+    18
+   ],
+   "adjusted_genes": 1939,
+   "cells_changed_by_correction": 27209,
+   "different_cells": 0,
+   "common_dispersion": 4.000157982630981e-09,
+   "dispersion": 1.4341558688402145e-06,
+   "gamma": 2.99033930950543e-09,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 2.0762081609504435e-08
+   },
+   "seconds_python": 10.75,
+   "seconds_R": 2.5469999999999997,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "height",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": true,
+   "shape": [
+    2000,
+    18
+   ],
+   "adjusted_genes": 1934,
+   "cells_changed_by_correction": 27636,
+   "different_cells": 0,
+   "common_dispersion": 4.572669576319299e-09,
+   "dispersion": 4.656571207517501e-06,
+   "gamma": 6.762530091464214e-09,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 8.999978207135939e-09
+   },
+   "seconds_python": 17.31,
+   "seconds_R": 2.2310000000000016,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "year",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": true,
+   "shape": [
+    2000,
+    18
+   ],
+   "adjusted_genes": 1953,
+   "cells_changed_by_correction": 28049,
+   "different_cells": 0,
+   "common_dispersion": 1.4686386373696791e-07,
+   "dispersion": 1.004281818262065e-05,
+   "gamma": 3.370543594227726e-07,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 0,
+    "common_dispersion": 2.2352770168154734e-07
+   },
+   "seconds_python": 16.7,
+   "seconds_R": 2.206000000000003,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  },
+  {
+   "data": "several",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": true,
+   "shape": [
+    2000,
+    18
+   ],
+   "adjusted_genes": 1956,
+   "cells_changed_by_correction": 28147,
+   "different_cells": 0,
+   "common_dispersion": 1.6417802650714464e-06,
+   "dispersion": 3.863855032304464e-05,
+   "gamma": 9.255467960933572e-07,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 6,
+    "common_dispersion": 6.751616694278262e-05
+   },
+   "seconds_python": 8.76,
+   "seconds_R": 2.8189999999999884,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": false
+   },
+   "passed": false
+  },
+  {
+   "data": "high_counts",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": true,
+   "shape": [
+    2000,
+    16
+   ],
+   "adjusted_genes": 1998,
+   "cells_changed_by_correction": 31963,
+   "different_cells": 3,
+   "common_dispersion": 4.320594948481471e-08,
+   "dispersion": 1.0424648744233878e-07,
+   "gamma": 4.602459953984006e-07,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 43,
+    "common_dispersion": 1.7530753881889183e-07
+   },
+   "seconds_python": 0.66,
+   "seconds_R": 1.2290000000000134,
+   "different_cells_with_R_dispersions": 0,
+   "cells": [
+    { "gene": 231, "sample": 4, "count": 2099235, "R": 884408, "surva": 884409, "surva_with_R_dispersions": 884408 },
+    { "gene": 231, "sample": 5, "count": 8641658, "R": 5408390, "surva": 5408391, "surva_with_R_dispersions": 5408390 },
+    { "gene": 617, "sample": 5, "count": 2406614, "R": 1567468, "surva": 1567467, "surva_with_R_dispersions": 1567468 }
+   ],
+   "gates": {
+    "integers": false,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": false
+  },
+  {
+   "data": "high_counts_dispersed",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": true,
+   "shape": [
+    2000,
+    16
+   ],
+   "adjusted_genes": 1998,
+   "cells_changed_by_correction": 31945,
+   "different_cells": 3,
+   "common_dispersion": 1.4375645118747116e-08,
+   "dispersion": 2.3728078168971933e-08,
+   "gamma": 5.689810077987023e-07,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 107,
+    "common_dispersion": 1.5613745374176702e-05
+   },
+   "seconds_python": 0.75,
+   "seconds_R": 3.629000000000019,
+   "different_cells_with_R_dispersions": 1,
+   "cells": [
+    { "gene": 729, "sample": 2, "count": 126301, "R": 116292, "surva": 116291, "surva_with_R_dispersions": 116291 },
+    { "gene": 880, "sample": 2, "count": 2770645, "R": 5380340, "surva": 5380341, "surva_with_R_dispersions": 5380340 },
+    { "gene": 1638, "sample": 7, "count": 3153044, "R": 3541329, "surva": 3541330, "surva_with_R_dispersions": 3541329 }
+   ],
+   "gates": {
+    "integers": false,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": false
+  },
+  {
+   "data": "height",
+   "full_mod": true,
+   "shrink": false,
+   "shrink_disp": false,
+   "gene_subset_n": null,
+   "standardize": false,
+   "shape": [
+    2000,
+    18
+   ],
+   "adjusted_genes": 1934,
+   "cells_changed_by_correction": 27758,
+   "different_cells": 2,
+   "common_dispersion": 3.4182333807919463e-07,
+   "dispersion": 3.4698229711693784e-07,
+   "gamma": 7.931548546835643e-07,
+   "R_reordered": {
+    "orders": 20,
+    "cells": 3,
+    "common_dispersion": 6.876854339310512e-07
+   },
+   "seconds_python": 15.81,
+   "seconds_R": 2.187000000000012,
+   "different_cells_with_R_dispersions": 0,
+   "cells": [
+    { "gene": 503, "sample": 7, "count": 4, "R": 24819748, "surva": 24819747, "surva_with_R_dispersions": 24819748 },
+    { "gene": 503, "sample": 14, "count": 3, "R": 5790435, "surva": 5790434, "surva_with_R_dispersions": 5790435 }
+   ],
+   "gates": {
+    "integers": false,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": false
+  },
+  {
+   "data": "height",
+   "full_mod": true,
+   "shrink": true,
+   "shrink_disp": true,
+   "gene_subset_n": null,
+   "standardize": true,
+   "shape": [
+    600,
+    18
+   ],
+   "adjusted_genes": 585,
+   "cells_changed_by_correction": 8032,
+   "different_cells": 0,
+   "common_dispersion": 6.822458487043548e-08,
+   "dispersion": 1.1153618606485338e-07,
+   "gamma": 8.033512216565342e-09,
+   "R_reordered": {
+    "orders": 5,
+    "cells": 0,
+    "common_dispersion": 1.0615507295419491e-07
+   },
+   "seconds_python": 8.34,
+   "seconds_R": 9.368999999999971,
+   "gates": {
+    "integers": true,
+    "unchanged_genes": true,
+    "common_dispersion": true
+   },
+   "passed": true
+  }
+ ],
+ "passed": false
+}
