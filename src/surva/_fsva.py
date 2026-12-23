@@ -121,13 +121,15 @@ def _fast(data, new, weights, vectors):
     below differs from that by a factor per surrogate, which the scaling removes.
     """
     scores = np.zeros((new.shape[1], vectors.shape[1]))
+    size = np.zeros(vectors.shape[1])
     for rows, block in _blocks(data):
         left = (_centred(block) * weights[rows, None]) @ vectors
-        scores += (new[rows] * weights[rows, None]).T @ left
-    size = np.abs(scores).max(axis=0)
+        added = new[rows] * weights[rows, None]
+        scores += added.T @ left
+        size += np.abs(added).max(axis=1) @ np.abs(left)
     scores -= scores.mean(axis=0)
     spread = scores.std(axis=0, ddof=1)
-    if np.any(spread <= 1e-13 * size):
+    if np.any(spread <= 1e-13 * size):  # Nothing but rounding.
         return None
     return scores / spread / np.sqrt(len(scores))
 
