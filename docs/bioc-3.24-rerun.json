@@ -1,0 +1,865 @@
+{
+ "protocol": "docs/bioc-3.24-protocol.md",
+ "python": "3.14.5",
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "R": "4.6.1",
+ "packages": {
+  "sva": "3.62.1",
+  "edgeR": "5.0.1",
+  "limma": "4.0.1",
+  "genefilter": "1.96.0",
+  "Biobase": "2.74.1",
+  "BiocParallel": "1.48.1",
+  "AnnotationDbi": "1.76.1",
+  "mgcv": "1.9.4",
+  "matrixStats": "1.6.0",
+  "locfit": "1.5.9.12"
+ },
+ "exit_status": {
+  "combatseq fixtures": 0,
+  "second combatseq fixtures": 0,
+  "combatseq large": 0,
+  "combatseq second large": 0,
+  "combatseq griffith": 0,
+  "combatseq comparison": 1
+ },
+ "changes_in_R_fixtures": {
+  "automatic.json": {
+   "absolute": 0.0,
+   "relative": 0.0
+  },
+  "combat.json": {
+   "absolute": 0.0,
+   "relative": 0.0
+  },
+  "combat_underflow.json": {
+   "absolute": 0.0,
+   "relative": 0.0
+  },
+  "combatseq.json": {
+   "absolute": 0.7277053716754,
+   "relative": 0.9999270503874285
+  },
+  "combatseq_second.json": {
+   "absolute": 13,
+   "relative": 0.9576821918753561
+  },
+  "dimension.json": {
+   "absolute": 0.0,
+   "relative": 0.0
+  },
+  "f_test.json": {
+   "absolute": 0.0,
+   "relative": 0.0
+  },
+  "fsva.json": {
+   "absolute": 0.0,
+   "relative": 0.0
+  },
+  "irw_one.json": {
+   "absolute": 0.0,
+   "relative": 0.0
+  },
+  "irw_two.json": {
+   "absolute": 0.0,
+   "relative": 0.0
+  },
+  "local_fdr.json": {
+   "absolute": 0.0,
+   "relative": 0.0
+  },
+  "provenance.json": {
+   "absolute": 0.0,
+   "relative": 0.0
+  },
+  "smoothing.json": {
+   "absolute": 0.0,
+   "relative": 0.0
+  },
+  "supervised.json": {
+   "absolute": 0.0,
+   "relative": 0.0
+  },
+  "svaseq.json": {
+   "absolute": 0.0,
+   "relative": 0.0
+  },
+  "ties.json": {
+   "absolute": 0.0,
+   "relative": 0.0
+  }
+ },
+ "combatseq": {
+  "simulated_fixture": {
+   "cases": 23,
+   "passed": 19,
+   "cells": 34200,
+   "different_cells": 0,
+   "failed": [
+    {
+     "data": "numeric_covariates",
+     "full_mod": true,
+     "shrink": false,
+     "shrink_disp": false,
+     "gene_subset_n": null,
+     "standardize": false,
+     "edger_4_10_7": false,
+     "shape": [
+      120,
+      18
+     ],
+     "adjusted_genes": 115,
+     "cells_changed_by_correction": 1736,
+     "different_cells": 0,
+     "common_dispersion": 6.445678221722595e-05,
+     "dispersion": 0.000282671936959078,
+     "gamma": 5.541322207092136e-06,
+     "R_reordered": {
+      "orders": 20,
+      "cells": 0,
+      "common_dispersion": 0.0001103455755649
+     },
+     "seconds_python": 1.48,
+     "seconds_R": null,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": false
+     },
+     "passed": false
+    },
+    {
+     "data": "text_covariates_only",
+     "full_mod": true,
+     "shrink": false,
+     "shrink_disp": false,
+     "gene_subset_n": null,
+     "standardize": false,
+     "edger_4_10_7": false,
+     "shape": [
+      120,
+      18
+     ],
+     "adjusted_genes": 115,
+     "cells_changed_by_correction": 1611,
+     "different_cells": 0,
+     "common_dispersion": 9.714856932574456e-05,
+     "dispersion": 9.714856948284112e-05,
+     "gamma": 7.109470464145007e-06,
+     "R_reordered": {
+      "orders": 20,
+      "cells": 0,
+      "common_dispersion": 0.0001624882919755
+     },
+     "seconds_python": 1.3,
+     "seconds_R": null,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": false
+     },
+     "passed": false
+    },
+    {
+     "data": "nearly_poisson",
+     "full_mod": true,
+     "shrink": false,
+     "shrink_disp": false,
+     "gene_subset_n": null,
+     "standardize": false,
+     "edger_4_10_7": false,
+     "shape": [
+      120,
+      10
+     ],
+     "adjusted_genes": 116,
+     "cells_changed_by_correction": 1010,
+     "different_cells": 0,
+     "common_dispersion": 2.4825558789763735,
+     "dispersion": 14263.548880289529,
+     "gamma": 2.9562280159378673e-06,
+     "R_reordered": {
+      "orders": 20,
+      "cells": 0,
+      "common_dispersion": 1.725477668662
+     },
+     "seconds_python": 0.17,
+     "seconds_R": null,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": false
+     },
+     "passed": false
+    },
+    {
+     "data": "numeric_covariates",
+     "full_mod": true,
+     "shrink": true,
+     "shrink_disp": true,
+     "gene_subset_n": null,
+     "standardize": false,
+     "edger_4_10_7": false,
+     "shape": [
+      120,
+      18
+     ],
+     "adjusted_genes": 115,
+     "cells_changed_by_correction": 1684,
+     "different_cells": 0,
+     "common_dispersion": 6.445678221722595e-05,
+     "dispersion": 0.000282671936959078,
+     "gamma": 5.541322207092136e-06,
+     "R_reordered": {
+      "orders": 5,
+      "cells": 0,
+      "common_dispersion": 7.580966783827e-05
+     },
+     "seconds_python": 1.26,
+     "seconds_R": null,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": false
+     },
+     "passed": false
+    }
+   ]
+  },
+  "simulated_large": {
+   "cases": 23,
+   "passed": 18,
+   "cells": 915600,
+   "different_cells": 134,
+   "failed": [
+    {
+     "data": "numeric_covariates",
+     "full_mod": true,
+     "shrink": false,
+     "shrink_disp": false,
+     "gene_subset_n": null,
+     "standardize": false,
+     "edger_4_10_7": false,
+     "shape": [
+      4000,
+      18
+     ],
+     "adjusted_genes": 3911,
+     "cells_changed_by_correction": 56780,
+     "different_cells": 5,
+     "common_dispersion": 0.00012854553109908906,
+     "dispersion": 0.0005627637032019628,
+     "gamma": 0.0001899146597788004,
+     "R_reordered": {
+      "orders": 20,
+      "cells": 657,
+      "common_dispersion": 0.008543097685209222
+     },
+     "seconds_python": 11.03,
+     "seconds_R": 7.528999999999996,
+     "different_cells_with_R_dispersions": 0,
+     "cells": [
+      { "gene": 248, "sample": 14, "count": 56049, "R": 38424, "surva": 38423, "surva_with_R_dispersions": 38424 },
+      { "gene": 814, "sample": 8, "count": 33270, "R": 38122, "surva": 38123, "surva_with_R_dispersions": 38122 },
+      { "gene": 1111, "sample": 7, "count": 7799, "R": 12351, "surva": 12350, "surva_with_R_dispersions": 12351 },
+      { "gene": 1167, "sample": 1, "count": 203, "R": 698, "surva": 697, "surva_with_R_dispersions": 698 },
+      { "gene": 3918, "sample": 4, "count": 41004, "R": 31183, "surva": 31182, "surva_with_R_dispersions": 31183 }
+     ],
+     "gates": {
+      "integers": false,
+      "unchanged_genes": true,
+      "common_dispersion": false
+     },
+     "passed": false,
+     "R_cells_changed_by_edgeR_5": 0
+    },
+    {
+     "data": "text_covariates_only",
+     "full_mod": true,
+     "shrink": false,
+     "shrink_disp": false,
+     "gene_subset_n": null,
+     "standardize": false,
+     "edger_4_10_7": false,
+     "shape": [
+      4000,
+      18
+     ],
+     "adjusted_genes": 3889,
+     "cells_changed_by_correction": 56121,
+     "different_cells": 1,
+     "common_dispersion": 3.4320408873078634e-05,
+     "dispersion": 5.0131853387869185e-05,
+     "gamma": 2.2411914704978386e-05,
+     "R_reordered": {
+      "orders": 20,
+      "cells": 2,
+      "common_dispersion": 5.150227252082029e-05
+     },
+     "seconds_python": 6.58,
+     "seconds_R": 5.021999999999991,
+     "different_cells_with_R_dispersions": 0,
+     "cells": [
+      { "gene": 2369, "sample": 5, "count": 2819, "R": 5509, "surva": 5508, "surva_with_R_dispersions": 5509 }
+     ],
+     "gates": {
+      "integers": false,
+      "unchanged_genes": true,
+      "common_dispersion": false
+     },
+     "passed": false,
+     "R_cells_changed_by_edgeR_5": 0
+    },
+    {
+     "data": "nearly_poisson",
+     "full_mod": true,
+     "shrink": false,
+     "shrink_disp": false,
+     "gene_subset_n": null,
+     "standardize": false,
+     "edger_4_10_7": false,
+     "shape": [
+      4000,
+      10
+     ],
+     "adjusted_genes": 3875,
+     "cells_changed_by_correction": 31438,
+     "different_cells": 116,
+     "common_dispersion": 0.9989977025970511,
+     "dispersion": 0.9999997552984856,
+     "gamma": 0.0001562429485037764,
+     "R_reordered": {
+      "orders": 20,
+      "cells": 115,
+      "common_dispersion": 0.9903294167457266
+     },
+     "seconds_python": 1.38,
+     "seconds_R": 0.9840000000000373,
+     "different_cells_with_R_dispersions": 0,
+     "cells": [
+      { "gene": 5, "sample": 4, "count": 129, "R": 148, "surva": 149, "surva_with_R_dispersions": 148 },
+      { "gene": 41, "sample": 6, "count": 3435, "R": 2596, "surva": 2597, "surva_with_R_dispersions": 2596 },
+      { "gene": 45, "sample": 6, "count": 1692, "R": 1245, "surva": 1244, "surva_with_R_dispersions": 1245 },
+      { "gene": 45, "sample": 8, "count": 1145, "R": 863, "surva": 864, "surva_with_R_dispersions": 863 },
+      { "gene": 139, "sample": 1, "count": 2109, "R": 3009, "surva": 3008, "surva_with_R_dispersions": 3009 },
+      { "gene": 139, "sample": 6, "count": 6652, "R": 4649, "surva": 4648, "surva_with_R_dispersions": 4649 },
+      { "gene": 139, "sample": 7, "count": 2500, "R": 1742, "surva": 1741, "surva_with_R_dispersions": 1742 },
+      { "gene": 139, "sample": 8, "count": 4392, "R": 3086, "surva": 3087, "surva_with_R_dispersions": 3086 },
+      { "gene": 218, "sample": 7, "count": 800, "R": 805, "surva": 804, "surva_with_R_dispersions": 805 },
+      { "gene": 223, "sample": 0, "count": 7915, "R": 8537, "surva": 8538, "surva_with_R_dispersions": 8537 },
+      { "gene": 223, "sample": 1, "count": 11937, "R": 12865, "surva": 12863, "surva_with_R_dispersions": 12865 },
+      { "gene": 223, "sample": 2, "count": 17298, "R": 18636, "surva": 18630, "surva_with_R_dispersions": 18636 },
+      { "gene": 223, "sample": 3, "count": 11489, "R": 12388, "surva": 12387, "surva_with_R_dispersions": 12388 },
+      { "gene": 223, "sample": 4, "count": 13987, "R": 15089, "surva": 15092, "surva_with_R_dispersions": 15089 },
+      { "gene": 223, "sample": 5, "count": 7728, "R": 7166, "surva": 7165, "surva_with_R_dispersions": 7166 },
+      { "gene": 223, "sample": 6, "count": 25204, "R": 23367, "surva": 23361, "surva_with_R_dispersions": 23367 },
+      { "gene": 223, "sample": 7, "count": 8357, "R": 7755, "surva": 7757, "surva_with_R_dispersions": 7755 },
+      { "gene": 223, "sample": 8, "count": 16380, "R": 15204, "surva": 15211, "surva_with_R_dispersions": 15204 },
+      { "gene": 337, "sample": 1, "count": 352, "R": 842, "surva": 841, "surva_with_R_dispersions": 842 },
+      { "gene": 337, "sample": 8, "count": 6348, "R": 2670, "surva": 2671, "surva_with_R_dispersions": 2670 },
+      { "gene": 407, "sample": 6, "count": 459, "R": 513, "surva": 514, "surva_with_R_dispersions": 513 },
+      { "gene": 582, "sample": 1, "count": 1902, "R": 1854, "surva": 1853, "surva_with_R_dispersions": 1854 },
+      { "gene": 582, "sample": 7, "count": 1025, "R": 1054, "surva": 1053, "surva_with_R_dispersions": 1054 },
+      { "gene": 601, "sample": 2, "count": 5619, "R": 12520, "surva": 12518, "surva_with_R_dispersions": 12520 },
+      { "gene": 601, "sample": 4, "count": 4709, "R": 10438, "surva": 10435, "surva_with_R_dispersions": 10438 },
+      { "gene": 601, "sample": 5, "count": 6492, "R": 2865, "surva": 2863, "surva_with_R_dispersions": 2865 },
+      { "gene": 601, "sample": 6, "count": 35225, "R": 15696, "surva": 15689, "surva_with_R_dispersions": 15696 },
+      { "gene": 601, "sample": 7, "count": 7183, "R": 3247, "surva": 3249, "surva_with_R_dispersions": 3247 },
+      { "gene": 601, "sample": 8, "count": 22749, "R": 10213, "surva": 10223, "surva_with_R_dispersions": 10213 },
+      { "gene": 601, "sample": 9, "count": 5085, "R": 2298, "surva": 2299, "surva_with_R_dispersions": 2298 },
+      { "gene": 838, "sample": 4, "count": 355, "R": 630, "surva": 629, "surva_with_R_dispersions": 630 },
+      { "gene": 888, "sample": 3, "count": 263, "R": 454, "surva": 453, "surva_with_R_dispersions": 454 },
+      { "gene": 888, "sample": 8, "count": 1030, "R": 614, "surva": 615, "surva_with_R_dispersions": 614 },
+      { "gene": 1024, "sample": 5, "count": 1126, "R": 1295, "surva": 1296, "surva_with_R_dispersions": 1295 },
+      { "gene": 1024, "sample": 8, "count": 1920, "R": 2206, "surva": 2205, "surva_with_R_dispersions": 2206 },
+      { "gene": 1186, "sample": 8, "count": 302, "R": 342, "surva": 343, "surva_with_R_dispersions": 342 },
+      { "gene": 1429, "sample": 6, "count": 1308, "R": 1202, "surva": 1201, "surva_with_R_dispersions": 1202 },
+      { "gene": 1451, "sample": 8, "count": 492, "R": 596, "surva": 597, "surva_with_R_dispersions": 596 },
+      { "gene": 1511, "sample": 0, "count": 967, "R": 577, "surva": 576, "surva_with_R_dispersions": 577 },
+      { "gene": 1511, "sample": 1, "count": 1354, "R": 803, "surva": 804, "surva_with_R_dispersions": 803 },
+      { "gene": 1572, "sample": 3, "count": 33, "R": 41, "surva": 42, "surva_with_R_dispersions": 41 },
+      { "gene": 1582, "sample": 1, "count": 9404, "R": 8114, "surva": 8116, "surva_with_R_dispersions": 8114 },
+      { "gene": 1582, "sample": 2, "count": 38504, "R": 33058, "surva": 33064, "surva_with_R_dispersions": 33058 },
+      { "gene": 1582, "sample": 3, "count": 25456, "R": 21941, "surva": 21947, "surva_with_R_dispersions": 21941 },
+      { "gene": 1582, "sample": 4, "count": 31166, "R": 26880, "surva": 26887, "surva_with_R_dispersions": 26880 },
+      { "gene": 1582, "sample": 5, "count": 3999, "R": 4654, "surva": 4653, "surva_with_R_dispersions": 4654 },
+      { "gene": 1582, "sample": 6, "count": 36258, "R": 42613, "surva": 42668, "surva_with_R_dispersions": 42613 },
+      { "gene": 1582, "sample": 8, "count": 22906, "R": 26389, "surva": 26330, "surva_with_R_dispersions": 26389 },
+      { "gene": 1582, "sample": 9, "count": 2928, "R": 3386, "surva": 3384, "surva_with_R_dispersions": 3386 },
+      { "gene": 1647, "sample": 4, "count": 779, "R": 807, "surva": 806, "surva_with_R_dispersions": 807 },
+      { "gene": 1695, "sample": 7, "count": 457, "R": 378, "surva": 377, "surva_with_R_dispersions": 378 },
+      { "gene": 1810, "sample": 1, "count": 41, "R": 54, "surva": 53, "surva_with_R_dispersions": 54 },
+      { "gene": 1813, "sample": 8, "count": 3199, "R": 1161, "surva": 1160, "surva_with_R_dispersions": 1161 },
+      { "gene": 1830, "sample": 1, "count": 4844, "R": 4788, "surva": 4787, "surva_with_R_dispersions": 4788 },
+      { "gene": 1830, "sample": 5, "count": 2715, "R": 2747, "surva": 2748, "surva_with_R_dispersions": 2747 },
+      { "gene": 1830, "sample": 6, "count": 6048, "R": 6123, "surva": 6121, "surva_with_R_dispersions": 6123 },
+      { "gene": 1830, "sample": 8, "count": 4071, "R": 4118, "surva": 4120, "surva_with_R_dispersions": 4118 },
+      { "gene": 1830, "sample": 9, "count": 2043, "R": 2067, "surva": 2068, "surva_with_R_dispersions": 2067 },
+      { "gene": 1889, "sample": 4, "count": 421, "R": 223, "surva": 224, "surva_with_R_dispersions": 223 },
+      { "gene": 2020, "sample": 6, "count": 2245, "R": 1512, "surva": 1513, "surva_with_R_dispersions": 1512 },
+      { "gene": 2020, "sample": 9, "count": 501, "R": 330, "surva": 329, "surva_with_R_dispersions": 330 },
+      { "gene": 2043, "sample": 4, "count": 1441, "R": 675, "surva": 674, "surva_with_R_dispersions": 675 },
+      { "gene": 2065, "sample": 6, "count": 1206, "R": 953, "surva": 952, "surva_with_R_dispersions": 953 },
+      { "gene": 2065, "sample": 7, "count": 496, "R": 396, "surva": 397, "surva_with_R_dispersions": 396 },
+      { "gene": 2109, "sample": 4, "count": 54, "R": 53, "surva": 52, "surva_with_R_dispersions": 53 },
+      { "gene": 2158, "sample": 3, "count": 1347, "R": 2384, "surva": 2383, "surva_with_R_dispersions": 2384 },
+      { "gene": 2158, "sample": 5, "count": 2871, "R": 1616, "surva": 1617, "surva_with_R_dispersions": 1616 },
+      { "gene": 2158, "sample": 6, "count": 7919, "R": 4448, "surva": 4449, "surva_with_R_dispersions": 4448 },
+      { "gene": 2158, "sample": 8, "count": 4900, "R": 2722, "surva": 2720, "surva_with_R_dispersions": 2722 },
+      { "gene": 2175, "sample": 2, "count": 407, "R": 574, "surva": 573, "surva_with_R_dispersions": 574 },
+      { "gene": 2238, "sample": 4, "count": 25, "R": 38, "surva": 39, "surva_with_R_dispersions": 38 },
+      { "gene": 2256, "sample": 8, "count": 1184, "R": 660, "surva": 661, "surva_with_R_dispersions": 660 },
+      { "gene": 2267, "sample": 4, "count": 1968, "R": 2378, "surva": 2377, "surva_with_R_dispersions": 2378 },
+      { "gene": 2363, "sample": 9, "count": 734, "R": 440, "surva": 439, "surva_with_R_dispersions": 440 },
+      { "gene": 2373, "sample": 7, "count": 524, "R": 586, "surva": 585, "surva_with_R_dispersions": 586 },
+      { "gene": 2425, "sample": 2, "count": 7183, "R": 6220, "surva": 6219, "surva_with_R_dispersions": 6220 },
+      { "gene": 2425, "sample": 4, "count": 5726, "R": 4971, "surva": 4972, "surva_with_R_dispersions": 4971 },
+      { "gene": 2425, "sample": 6, "count": 6722, "R": 7746, "surva": 7745, "surva_with_R_dispersions": 7746 },
+      { "gene": 2425, "sample": 8, "count": 4417, "R": 5102, "surva": 5103, "surva_with_R_dispersions": 5102 },
+      { "gene": 2455, "sample": 8, "count": 1085, "R": 756, "surva": 757, "surva_with_R_dispersions": 756 },
+      { "gene": 2486, "sample": 8, "count": 977, "R": 490, "surva": 489, "surva_with_R_dispersions": 490 },
+      { "gene": 2487, "sample": 4, "count": 387, "R": 467, "surva": 466, "surva_with_R_dispersions": 467 },
+      { "gene": 2618, "sample": 2, "count": 3473, "R": 4309, "surva": 4308, "surva_with_R_dispersions": 4309 },
+      { "gene": 2618, "sample": 6, "count": 6552, "R": 5173, "surva": 5170, "surva_with_R_dispersions": 5173 },
+      { "gene": 2618, "sample": 7, "count": 2616, "R": 2111, "surva": 2112, "surva_with_R_dispersions": 2111 },
+      { "gene": 2618, "sample": 8, "count": 4379, "R": 3551, "surva": 3553, "surva_with_R_dispersions": 3551 },
+      { "gene": 2635, "sample": 8, "count": 1087, "R": 1487, "surva": 1486, "surva_with_R_dispersions": 1487 },
+      { "gene": 2978, "sample": 6, "count": 514, "R": 391, "surva": 390, "surva_with_R_dispersions": 391 },
+      { "gene": 3060, "sample": 8, "count": 1287, "R": 752, "surva": 751, "surva_with_R_dispersions": 752 },
+      { "gene": 3066, "sample": 4, "count": 2889, "R": 1083, "surva": 1084, "surva_with_R_dispersions": 1083 },
+      { "gene": 3163, "sample": 8, "count": 233, "R": 117, "surva": 116, "surva_with_R_dispersions": 117 },
+      { "gene": 3190, "sample": 1, "count": 258, "R": 392, "surva": 391, "surva_with_R_dispersions": 392 },
+      { "gene": 3242, "sample": 8, "count": 774, "R": 561, "surva": 562, "surva_with_R_dispersions": 561 },
+      { "gene": 3242, "sample": 9, "count": 804, "R": 572, "surva": 571, "surva_with_R_dispersions": 572 },
+      { "gene": 3251, "sample": 2, "count": 2013, "R": 2535, "surva": 2534, "surva_with_R_dispersions": 2535 },
+      { "gene": 3251, "sample": 5, "count": 1480, "R": 1178, "surva": 1179, "surva_with_R_dispersions": 1178 },
+      { "gene": 3251, "sample": 6, "count": 3890, "R": 3074, "surva": 3073, "surva_with_R_dispersions": 3074 },
+      { "gene": 3251, "sample": 7, "count": 1522, "R": 1206, "surva": 1207, "surva_with_R_dispersions": 1206 },
+      { "gene": 3499, "sample": 2, "count": 2816, "R": 3457, "surva": 3456, "surva_with_R_dispersions": 3457 },
+      { "gene": 3499, "sample": 3, "count": 1884, "R": 2314, "surva": 2313, "surva_with_R_dispersions": 2314 },
+      { "gene": 3499, "sample": 5, "count": 481, "R": 391, "surva": 392, "surva_with_R_dispersions": 391 },
+      { "gene": 3499, "sample": 6, "count": 5231, "R": 4249, "surva": 4248, "surva_with_R_dispersions": 4249 },
+      { "gene": 3499, "sample": 7, "count": 554, "R": 454, "surva": 455, "surva_with_R_dispersions": 454 },
+      { "gene": 3499, "sample": 8, "count": 3586, "R": 2932, "surva": 2933, "surva_with_R_dispersions": 2932 },
+      { "gene": 3573, "sample": 2, "count": 3742, "R": 3680, "surva": 3681, "surva_with_R_dispersions": 3680 },
+      { "gene": 3573, "sample": 3, "count": 2419, "R": 2381, "surva": 2382, "surva_with_R_dispersions": 2381 },
+      { "gene": 3573, "sample": 6, "count": 4663, "R": 4745, "surva": 4746, "surva_with_R_dispersions": 4745 },
+      { "gene": 3633, "sample": 1, "count": 1545, "R": 1413, "surva": 1412, "surva_with_R_dispersions": 1413 },
+      { "gene": 3728, "sample": 8, "count": 950, "R": 628, "surva": 627, "surva_with_R_dispersions": 628 },
+      { "gene": 3746, "sample": 8, "count": 1241, "R": 1339, "surva": 1340, "surva_with_R_dispersions": 1339 },
+      { "gene": 3785, "sample": 8, "count": 696, "R": 682, "surva": 683, "surva_with_R_dispersions": 682 },
+      { "gene": 3793, "sample": 6, "count": 1528, "R": 1442, "surva": 1441, "surva_with_R_dispersions": 1442 },
+      { "gene": 3802, "sample": 4, "count": 554, "R": 870, "surva": 869, "surva_with_R_dispersions": 870 },
+      { "gene": 3814, "sample": 2, "count": 414, "R": 385, "surva": 386, "surva_with_R_dispersions": 385 },
+      { "gene": 3871, "sample": 2, "count": 5432, "R": 3509, "surva": 3508, "surva_with_R_dispersions": 3509 },
+      { "gene": 3923, "sample": 6, "count": 1471, "R": 1411, "surva": 1412, "surva_with_R_dispersions": 1411 }
+     ],
+     "gates": {
+      "integers": false,
+      "unchanged_genes": true,
+      "common_dispersion": false
+     },
+     "passed": false,
+     "R_cells_changed_by_edgeR_5": 0
+    },
+    {
+     "data": "unequal_depth",
+     "full_mod": true,
+     "shrink": false,
+     "shrink_disp": false,
+     "gene_subset_n": null,
+     "standardize": false,
+     "edger_4_10_7": false,
+     "shape": [
+      4000,
+      12
+     ],
+     "adjusted_genes": 3995,
+     "cells_changed_by_correction": 43368,
+     "different_cells": 10,
+     "common_dispersion": 1.6704437454828636e-05,
+     "dispersion": 1.6704437454828636e-05,
+     "gamma": 1.2688881459999024e-06,
+     "R_reordered": {
+      "orders": 20,
+      "cells": 10,
+      "common_dispersion": 1.6704718132309893e-05
+     },
+     "seconds_python": 1.56,
+     "seconds_R": 1.9269999999999072,
+     "different_cells_with_R_dispersions": 0,
+     "cells": [
+      { "gene": 750, "sample": 6, "count": 709, "R": 664, "surva": 663, "surva_with_R_dispersions": 664 },
+      { "gene": 953, "sample": 3, "count": 28609, "R": 72818, "surva": 72817, "surva_with_R_dispersions": 72818 },
+      { "gene": 953, "sample": 7, "count": 380873, "R": 218471, "surva": 218470, "surva_with_R_dispersions": 218471 },
+      { "gene": 1468, "sample": 5, "count": 230255, "R": 479514, "surva": 479513, "surva_with_R_dispersions": 479514 },
+      { "gene": 1564, "sample": 7, "count": 447269, "R": 131572, "surva": 131573, "surva_with_R_dispersions": 131572 },
+      { "gene": 2344, "sample": 5, "count": 243124, "R": 289064, "surva": 289065, "surva_with_R_dispersions": 289064 },
+      { "gene": 2896, "sample": 3, "count": 32329, "R": 24291, "surva": 24290, "surva_with_R_dispersions": 24291 },
+      { "gene": 3256, "sample": 5, "count": 69783, "R": 82937, "surva": 82936, "surva_with_R_dispersions": 82937 },
+      { "gene": 3460, "sample": 5, "count": 382702, "R": 162592, "surva": 162593, "surva_with_R_dispersions": 162592 },
+      { "gene": 3835, "sample": 1, "count": 8235, "R": 6257, "surva": 6256, "surva_with_R_dispersions": 6257 }
+     ],
+     "gates": {
+      "integers": false,
+      "unchanged_genes": true,
+      "common_dispersion": false
+     },
+     "passed": false,
+     "R_cells_changed_by_edgeR_5": 0
+    },
+    {
+     "data": "numeric_covariates",
+     "full_mod": true,
+     "shrink": true,
+     "shrink_disp": true,
+     "gene_subset_n": null,
+     "standardize": false,
+     "edger_4_10_7": false,
+     "shape": [
+      600,
+      18
+     ],
+     "adjusted_genes": 588,
+     "cells_changed_by_correction": 8178,
+     "different_cells": 2,
+     "common_dispersion": 4.407052807942069e-05,
+     "dispersion": 4.410427683554374e-05,
+     "gamma": 1.137374494675214e-05,
+     "R_reordered": {
+      "orders": 5,
+      "cells": 2,
+      "common_dispersion": 7.723905342826853e-05
+     },
+     "seconds_python": 3.05,
+     "seconds_R": 11.209999999999923,
+     "different_cells_with_R_dispersions": 0,
+     "cells": [
+      { "gene": 270, "sample": 2, "count": 5526, "R": 5398, "surva": 5397, "surva_with_R_dispersions": 5398 },
+      { "gene": 374, "sample": 1, "count": 2541, "R": 3421, "surva": 3422, "surva_with_R_dispersions": 3421 }
+     ],
+     "gates": {
+      "integers": false,
+      "unchanged_genes": true,
+      "common_dispersion": false
+     },
+     "passed": false,
+     "R_cells_changed_by_edgeR_5": 0
+    }
+   ]
+  },
+  "griffith": {
+   "cases": 3,
+   "passed": 3,
+   "cells": 830496,
+   "different_cells": 0,
+   "failed": []
+  },
+  "second_fixture": {
+   "cases": 8,
+   "passed": 6,
+   "cells": 16800,
+   "different_cells": 5,
+   "failed": [
+    {
+     "data": "several",
+     "full_mod": true,
+     "shrink": false,
+     "shrink_disp": false,
+     "gene_subset_n": null,
+     "standardize": true,
+     "edger_4_10_7": false,
+     "shape": [
+      120,
+      18
+     ],
+     "adjusted_genes": 116,
+     "cells_changed_by_correction": 1659,
+     "different_cells": 0,
+     "common_dispersion": 6.499797454195821e-05,
+     "dispersion": 6.499797454195821e-05,
+     "gamma": 5.290433018556584e-06,
+     "R_reordered": {
+      "orders": 20,
+      "cells": 0,
+      "common_dispersion": 0.0001394742045695
+     },
+     "seconds_python": 1.34,
+     "seconds_R": null,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": false
+     },
+     "passed": false
+    },
+    {
+     "data": "high_counts",
+     "full_mod": true,
+     "shrink": false,
+     "shrink_disp": false,
+     "gene_subset_n": null,
+     "standardize": true,
+     "edger_4_10_7": false,
+     "shape": [
+      120,
+      16
+     ],
+     "adjusted_genes": 118,
+     "cells_changed_by_correction": 1888,
+     "different_cells": 5,
+     "common_dispersion": 1.9413447958527286e-05,
+     "dispersion": 1.8389501091897742e-06,
+     "gamma": 4.990247159941674e-08,
+     "R_reordered": {
+      "orders": 20,
+      "cells": 16,
+      "common_dispersion": 1.922624400885e-05
+     },
+     "seconds_python": 0.09,
+     "seconds_R": null,
+     "different_cells_with_R_dispersions": 0,
+     "cells": [
+      { "gene": 41, "sample": 2, "count": 277589, "R": 266319, "surva": 266318, "surva_with_R_dispersions": 266319 },
+      { "gene": 43, "sample": 2, "count": 572884, "R": 577322, "surva": 577323, "surva_with_R_dispersions": 577322 },
+      { "gene": 56, "sample": 9, "count": 81267, "R": 142066, "surva": 142067, "surva_with_R_dispersions": 142066 },
+      { "gene": 111, "sample": 2, "count": 669433, "R": 611127, "surva": 611126, "surva_with_R_dispersions": 611127 },
+      { "gene": 116, "sample": 3, "count": 350626, "R": 197072, "surva": 197073, "surva_with_R_dispersions": 197072 }
+     ],
+     "gates": {
+      "integers": false,
+      "unchanged_genes": true,
+      "common_dispersion": false
+     },
+     "passed": false
+    }
+   ]
+  },
+  "second_large": {
+   "cases": 8,
+   "passed": 5,
+   "cells": 254800,
+   "different_cells": 112,
+   "failed": [
+    {
+     "data": "several",
+     "full_mod": true,
+     "shrink": false,
+     "shrink_disp": false,
+     "gene_subset_n": null,
+     "standardize": true,
+     "edger_4_10_7": false,
+     "shape": [
+      2000,
+      18
+     ],
+     "adjusted_genes": 1956,
+     "cells_changed_by_correction": 28147,
+     "different_cells": 5,
+     "common_dispersion": 4.695667473064713e-05,
+     "dispersion": 0.00024690413627714847,
+     "gamma": 7.159955107338689e-05,
+     "R_reordered": {
+      "orders": 20,
+      "cells": 6,
+      "common_dispersion": 4.936657923204635e-05
+     },
+     "seconds_python": 7.87,
+     "seconds_R": 2.641999999999996,
+     "different_cells_with_R_dispersions": 0,
+     "cells": [
+      { "gene": 137, "sample": 0, "count": 3032, "R": 7487, "surva": 7488, "surva_with_R_dispersions": 7487 },
+      { "gene": 137, "sample": 4, "count": 957, "R": 4538, "surva": 4539, "surva_with_R_dispersions": 4538 },
+      { "gene": 137, "sample": 14, "count": 263, "R": 115, "surva": 114, "surva_with_R_dispersions": 115 },
+      { "gene": 1822, "sample": 4, "count": 1705, "R": 2136, "surva": 2137, "surva_with_R_dispersions": 2136 },
+      { "gene": 1904, "sample": 17, "count": 1280, "R": 3849, "surva": 3850, "surva_with_R_dispersions": 3849 }
+     ],
+     "gates": {
+      "integers": false,
+      "unchanged_genes": true,
+      "common_dispersion": false
+     },
+     "passed": false
+    },
+    {
+     "data": "high_counts",
+     "full_mod": true,
+     "shrink": false,
+     "shrink_disp": false,
+     "gene_subset_n": null,
+     "standardize": true,
+     "edger_4_10_7": false,
+     "shape": [
+      2000,
+      16
+     ],
+     "adjusted_genes": 1998,
+     "cells_changed_by_correction": 31963,
+     "different_cells": 3,
+     "common_dispersion": 3.381547641900795e-08,
+     "dispersion": 7.712825933481327e-08,
+     "gamma": 1.8245112309855926e-08,
+     "R_reordered": {
+      "orders": 20,
+      "cells": 21,
+      "common_dispersion": 1.970829139885666e-07
+     },
+     "seconds_python": 0.57,
+     "seconds_R": 0.9449999999999932,
+     "different_cells_with_R_dispersions": 0,
+     "cells": [
+      { "gene": 231, "sample": 5, "count": 8641658, "R": 5408390, "surva": 5408391, "surva_with_R_dispersions": 5408390 },
+      { "gene": 617, "sample": 5, "count": 2406614, "R": 1567468, "surva": 1567467, "surva_with_R_dispersions": 1567468 },
+      { "gene": 940, "sample": 10, "count": 1069943, "R": 1277106, "surva": 1277105, "surva_with_R_dispersions": 1277106 }
+     ],
+     "gates": {
+      "integers": false,
+      "unchanged_genes": true,
+      "common_dispersion": true
+     },
+     "passed": false
+    },
+    {
+     "data": "high_counts_dispersed",
+     "full_mod": true,
+     "shrink": false,
+     "shrink_disp": false,
+     "gene_subset_n": null,
+     "standardize": true,
+     "edger_4_10_7": false,
+     "shape": [
+      2000,
+      16
+     ],
+     "adjusted_genes": 1998,
+     "cells_changed_by_correction": 31945,
+     "different_cells": 104,
+     "common_dispersion": 1.56415457812642e-05,
+     "dispersion": 1.56415457812642e-05,
+     "gamma": 4.250176380726778e-06,
+     "R_reordered": {
+      "orders": 20,
+      "cells": 114,
+      "common_dispersion": 1.5638678552587493e-05
+     },
+     "seconds_python": 0.58,
+     "seconds_R": 3.3010000000000446,
+     "different_cells_with_R_dispersions": 6,
+     "cells": [
+      { "gene": 0, "sample": 10, "count": 64001, "R": 68058, "surva": 68059, "surva_with_R_dispersions": 68058 },
+      { "gene": 0, "sample": 14, "count": 4341, "R": 6942, "surva": 6943, "surva_with_R_dispersions": 6942 },
+      { "gene": 33, "sample": 1, "count": 169820, "R": 188947, "surva": 188948, "surva_with_R_dispersions": 188947 },
+      { "gene": 102, "sample": 0, "count": 38160, "R": 47427, "surva": 47426, "surva_with_R_dispersions": 47427 },
+      { "gene": 132, "sample": 3, "count": 31370, "R": 37679, "surva": 37678, "surva_with_R_dispersions": 37679 },
+      { "gene": 160, "sample": 3, "count": 342180, "R": 272687, "surva": 272686, "surva_with_R_dispersions": 272687 },
+      { "gene": 186, "sample": 13, "count": 1748715, "R": 778720, "surva": 778721, "surva_with_R_dispersions": 778720 },
+      { "gene": 204, "sample": 12, "count": 782516, "R": 873841, "surva": 873840, "surva_with_R_dispersions": 873841 },
+      { "gene": 223, "sample": 10, "count": 1026788, "R": 956759, "surva": 956760, "surva_with_R_dispersions": 956759 },
+      { "gene": 225, "sample": 0, "count": 116184, "R": 131866, "surva": 131865, "surva_with_R_dispersions": 131866 },
+      { "gene": 227, "sample": 4, "count": 149069, "R": 137757, "surva": 137756, "surva_with_R_dispersions": 137757 },
+      { "gene": 233, "sample": 1, "count": 14777, "R": 13920, "surva": 13919, "surva_with_R_dispersions": 13920 },
+      { "gene": 252, "sample": 1, "count": 115704, "R": 100931, "surva": 100932, "surva_with_R_dispersions": 100931 },
+      { "gene": 306, "sample": 11, "count": 304924, "R": 476711, "surva": 476710, "surva_with_R_dispersions": 476711 },
+      { "gene": 315, "sample": 4, "count": 218189, "R": 218751, "surva": 218750, "surva_with_R_dispersions": 218751 },
+      { "gene": 315, "sample": 6, "count": 361709, "R": 360206, "surva": 360205, "surva_with_R_dispersions": 360206 },
+      { "gene": 322, "sample": 2, "count": 790739, "R": 579462, "surva": 579463, "surva_with_R_dispersions": 579462 },
+      { "gene": 322, "sample": 14, "count": 305728, "R": 363554, "surva": 363553, "surva_with_R_dispersions": 363554 },
+      { "gene": 330, "sample": 6, "count": 240122, "R": 398368, "surva": 398369, "surva_with_R_dispersions": 398368 },
+      { "gene": 340, "sample": 13, "count": 99858, "R": 64393, "surva": 64392, "surva_with_R_dispersions": 64393 },
+      { "gene": 362, "sample": 12, "count": 73280, "R": 84931, "surva": 84932, "surva_with_R_dispersions": 84931 },
+      { "gene": 390, "sample": 10, "count": 89402, "R": 339183, "surva": 339184, "surva_with_R_dispersions": 339183 },
+      { "gene": 403, "sample": 12, "count": 529315, "R": 486044, "surva": 486045, "surva_with_R_dispersions": 486044 },
+      { "gene": 406, "sample": 13, "count": 108166, "R": 187025, "surva": 187026, "surva_with_R_dispersions": 187025 },
+      { "gene": 408, "sample": 7, "count": 133576, "R": 224886, "surva": 224885, "surva_with_R_dispersions": 224886 },
+      { "gene": 414, "sample": 10, "count": 871072, "R": 1871974, "surva": 1871973, "surva_with_R_dispersions": 1871974 },
+      { "gene": 502, "sample": 10, "count": 218536, "R": 178901, "surva": 178902, "surva_with_R_dispersions": 178901 },
+      { "gene": 523, "sample": 6, "count": 391943, "R": 342445, "surva": 342446, "surva_with_R_dispersions": 342445 },
+      { "gene": 537, "sample": 7, "count": 20365, "R": 19370, "surva": 19369, "surva_with_R_dispersions": 19370 },
+      { "gene": 558, "sample": 2, "count": 354300, "R": 347049, "surva": 347048, "surva_with_R_dispersions": 347049 },
+      { "gene": 584, "sample": 8, "count": 11826, "R": 4220, "surva": 4219, "surva_with_R_dispersions": 4220 },
+      { "gene": 591, "sample": 6, "count": 141195, "R": 184062, "surva": 184061, "surva_with_R_dispersions": 184062 },
+      { "gene": 640, "sample": 0, "count": 84787, "R": 55726, "surva": 55727, "surva_with_R_dispersions": 55726 },
+      { "gene": 667, "sample": 8, "count": 276683, "R": 284911, "surva": 284910, "surva_with_R_dispersions": 284911 },
+      { "gene": 714, "sample": 7, "count": 31623, "R": 37643, "surva": 37644, "surva_with_R_dispersions": 37643 },
+      { "gene": 720, "sample": 9, "count": 137476, "R": 80131, "surva": 80132, "surva_with_R_dispersions": 80131 },
+      { "gene": 720, "sample": 13, "count": 194337, "R": 86092, "surva": 86091, "surva_with_R_dispersions": 86092 },
+      { "gene": 746, "sample": 10, "count": 23003, "R": 23873, "surva": 23872, "surva_with_R_dispersions": 23873 },
+      { "gene": 786, "sample": 10, "count": 83039, "R": 29110, "surva": 29109, "surva_with_R_dispersions": 29110 },
+      { "gene": 813, "sample": 8, "count": 220115, "R": 199732, "surva": 199731, "surva_with_R_dispersions": 199732 },
+      { "gene": 835, "sample": 10, "count": 39780, "R": 40767, "surva": 40768, "surva_with_R_dispersions": 40767 },
+      { "gene": 880, "sample": 2, "count": 2770645, "R": 5380340, "surva": 5380341, "surva_with_R_dispersions": 5380340 },
+      { "gene": 880, "sample": 3, "count": 283318, "R": 175239, "surva": 175238, "surva_with_R_dispersions": 175239 },
+      { "gene": 905, "sample": 10, "count": 351347, "R": 94704, "surva": 94705, "surva_with_R_dispersions": 94704 },
+      { "gene": 906, "sample": 5, "count": 186311, "R": 130639, "surva": 130638, "surva_with_R_dispersions": 130639 },
+      { "gene": 925, "sample": 10, "count": 249085, "R": 179342, "surva": 179343, "surva_with_R_dispersions": 179342 },
+      { "gene": 947, "sample": 9, "count": 13164, "R": 8844, "surva": 8843, "surva_with_R_dispersions": 8844 },
+      { "gene": 995, "sample": 6, "count": 563677, "R": 424858, "surva": 424857, "surva_with_R_dispersions": 424858 },
+      { "gene": 1049, "sample": 1, "count": 1928704, "R": 2607241, "surva": 2607240, "surva_with_R_dispersions": 2607240 },
+      { "gene": 1049, "sample": 3, "count": 3662224, "R": 4819296, "surva": 4819295, "surva_with_R_dispersions": 4819296 },
+      { "gene": 1049, "sample": 9, "count": 1469631, "R": 1084880, "surva": 1084884, "surva_with_R_dispersions": 1084884 },
+      { "gene": 1049, "sample": 10, "count": 292562, "R": 218585, "surva": 218586, "surva_with_R_dispersions": 218586 },
+      { "gene": 1049, "sample": 11, "count": 1017443, "R": 730949, "surva": 730952, "surva_with_R_dispersions": 730952 },
+      { "gene": 1049, "sample": 13, "count": 7308189, "R": 5594134, "surva": 5594158, "surva_with_R_dispersions": 5594158 },
+      { "gene": 1049, "sample": 15, "count": 1722716, "R": 1278972, "surva": 1278978, "surva_with_R_dispersions": 1278978 },
+      { "gene": 1091, "sample": 1, "count": 2032912, "R": 586205, "surva": 586206, "surva_with_R_dispersions": 586205 },
+      { "gene": 1091, "sample": 2, "count": 5894180, "R": 2522781, "surva": 2522782, "surva_with_R_dispersions": 2522781 },
+      { "gene": 1091, "sample": 4, "count": 10143169, "R": 6447990, "surva": 6447988, "surva_with_R_dispersions": 6447990 },
+      { "gene": 1091, "sample": 5, "count": 9325470, "R": 5458861, "surva": 5458860, "surva_with_R_dispersions": 5458861 },
+      { "gene": 1091, "sample": 11, "count": 2811321, "R": 4920751, "surva": 4920752, "surva_with_R_dispersions": 4920751 },
+      { "gene": 1123, "sample": 11, "count": 1321, "R": 4694, "surva": 4693, "surva_with_R_dispersions": 4694 },
+      { "gene": 1171, "sample": 15, "count": 113853, "R": 133706, "surva": 133705, "surva_with_R_dispersions": 133706 },
+      { "gene": 1178, "sample": 7, "count": 1186870, "R": 789474, "surva": 789473, "surva_with_R_dispersions": 789474 },
+      { "gene": 1184, "sample": 4, "count": 210418, "R": 271069, "surva": 271070, "surva_with_R_dispersions": 271069 },
+      { "gene": 1216, "sample": 7, "count": 113119, "R": 116312, "surva": 116311, "surva_with_R_dispersions": 116312 },
+      { "gene": 1262, "sample": 5, "count": 557483, "R": 204780, "surva": 204781, "surva_with_R_dispersions": 204780 },
+      { "gene": 1386, "sample": 4, "count": 3192, "R": 3883, "surva": 3882, "surva_with_R_dispersions": 3883 },
+      { "gene": 1433, "sample": 9, "count": 5783, "R": 2700, "surva": 2699, "surva_with_R_dispersions": 2700 },
+      { "gene": 1434, "sample": 14, "count": 268287, "R": 102536, "surva": 102535, "surva_with_R_dispersions": 102536 },
+      { "gene": 1474, "sample": 7, "count": 123516, "R": 89808, "surva": 89807, "surva_with_R_dispersions": 89808 },
+      { "gene": 1480, "sample": 13, "count": 32948, "R": 29689, "surva": 29690, "surva_with_R_dispersions": 29689 },
+      { "gene": 1500, "sample": 11, "count": 37209, "R": 50647, "surva": 50646, "surva_with_R_dispersions": 50647 },
+      { "gene": 1507, "sample": 11, "count": 959486, "R": 397632, "surva": 397631, "surva_with_R_dispersions": 397632 },
+      { "gene": 1527, "sample": 10, "count": 41403, "R": 77215, "surva": 77216, "surva_with_R_dispersions": 77215 },
+      { "gene": 1566, "sample": 11, "count": 10466, "R": 9799, "surva": 9800, "surva_with_R_dispersions": 9799 },
+      { "gene": 1569, "sample": 8, "count": 255196, "R": 130402, "surva": 130403, "surva_with_R_dispersions": 130402 },
+      { "gene": 1569, "sample": 13, "count": 626524, "R": 1138718, "surva": 1138717, "surva_with_R_dispersions": 1138718 },
+      { "gene": 1569, "sample": 14, "count": 379211, "R": 490488, "surva": 490487, "surva_with_R_dispersions": 490488 },
+      { "gene": 1603, "sample": 13, "count": 15020, "R": 27854, "surva": 27853, "surva_with_R_dispersions": 27854 },
+      { "gene": 1638, "sample": 9, "count": 1917239, "R": 1676646, "surva": 1676647, "surva_with_R_dispersions": 1676646 },
+      { "gene": 1638, "sample": 11, "count": 2235824, "R": 1934613, "surva": 1934614, "surva_with_R_dispersions": 1934613 },
+      { "gene": 1638, "sample": 13, "count": 13535249, "R": 13187351, "surva": 13187350, "surva_with_R_dispersions": 13187351 },
+      { "gene": 1639, "sample": 7, "count": 62000, "R": 126864, "surva": 126865, "surva_with_R_dispersions": 126864 },
+      { "gene": 1640, "sample": 8, "count": 1075933, "R": 907705, "surva": 907706, "surva_with_R_dispersions": 907705 },
+      { "gene": 1640, "sample": 9, "count": 583641, "R": 273564, "surva": 273563, "surva_with_R_dispersions": 273564 },
+      { "gene": 1640, "sample": 13, "count": 2633857, "R": 2631621, "surva": 2631622, "surva_with_R_dispersions": 2631621 },
+      { "gene": 1641, "sample": 1, "count": 9846836, "R": 7088410, "surva": 7088409, "surva_with_R_dispersions": 7088410 },
+      { "gene": 1641, "sample": 5, "count": 1969121, "R": 1171481, "surva": 1171482, "surva_with_R_dispersions": 1171481 },
+      { "gene": 1641, "sample": 10, "count": 3367326, "R": 4715450, "surva": 4715451, "surva_with_R_dispersions": 4715450 },
+      { "gene": 1641, "sample": 14, "count": 14483, "R": 37118, "surva": 37117, "surva_with_R_dispersions": 37118 },
+      { "gene": 1641, "sample": 15, "count": 859650, "R": 1336428, "surva": 1336427, "surva_with_R_dispersions": 1336428 },
+      { "gene": 1657, "sample": 3, "count": 137050, "R": 102883, "surva": 102884, "surva_with_R_dispersions": 102883 },
+      { "gene": 1685, "sample": 0, "count": 108607, "R": 57028, "surva": 57029, "surva_with_R_dispersions": 57028 },
+      { "gene": 1685, "sample": 9, "count": 27019, "R": 39147, "surva": 39146, "surva_with_R_dispersions": 39147 },
+      { "gene": 1692, "sample": 9, "count": 10573, "R": 7696, "surva": 7695, "surva_with_R_dispersions": 7696 },
+      { "gene": 1698, "sample": 14, "count": 105856, "R": 87093, "surva": 87092, "surva_with_R_dispersions": 87093 },
+      { "gene": 1719, "sample": 8, "count": 2391, "R": 1763, "surva": 1764, "surva_with_R_dispersions": 1763 },
+      { "gene": 1728, "sample": 10, "count": 81117, "R": 66741, "surva": 66742, "surva_with_R_dispersions": 66741 },
+      { "gene": 1746, "sample": 5, "count": 297540, "R": 351442, "surva": 351441, "surva_with_R_dispersions": 351442 },
+      { "gene": 1780, "sample": 10, "count": 73437, "R": 249391, "surva": 249390, "surva_with_R_dispersions": 249391 },
+      { "gene": 1849, "sample": 2, "count": 1331776, "R": 947658, "surva": 947659, "surva_with_R_dispersions": 947658 },
+      { "gene": 1886, "sample": 4, "count": 427283, "R": 288273, "surva": 288274, "surva_with_R_dispersions": 288273 },
+      { "gene": 1927, "sample": 4, "count": 8636, "R": 1570, "surva": 1571, "surva_with_R_dispersions": 1570 },
+      { "gene": 1942, "sample": 0, "count": 14662, "R": 16734, "surva": 16735, "surva_with_R_dispersions": 16734 }
+     ],
+     "gates": {
+      "integers": false,
+      "unchanged_genes": true,
+      "common_dispersion": false
+     },
+     "passed": false
+    }
+   ]
+  }
+ }
+}

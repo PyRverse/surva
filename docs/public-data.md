@@ -18,7 +18,7 @@ edgeR 4.10.7 and for sva 3.62.1 with edgeR 5.0.1. Python 3.14.5, NumPy 2.5.5, Sc
 - In 9 of the 11, the cause is rounding in R's F test. In the other two, one residual degree of
   freedom is left, and such a fit enlarges the smallest differences.
 - The one failed ComBat-seq case has a clear cause: edgeR 5.0.1 corrected a constant, and Surva
-  still follows edgeR 4.10.7.
+  still followed edgeR 4.10.7. **It passes now**, see [below](#with-the-corrected-constant).
 
 ## svaseq
 
@@ -111,6 +111,13 @@ samples were reordered.
 **The 11 cells** are in five pasilla genes and differ by 1 to 4 counts of 1,500 to 19,000. All
 come from [a constant that edgeR corrected](bioc-3.24.md#the-corrected-constant-in-edger-501).
 With the corrected constant in Surva, all 11 agree.
+
+### With the corrected constant
+
+On the same day the corrected constant became the default of `combat_seq`, and the comparison was
+repeated from the same R outputs ([`public-data-rerun.json`](public-data-rerun.json)). All 7 cases
+pass with edgeR 5.0.1, without a differing cell. With `edger_4_10_7=True` all 7 pass with edgeR
+4.10.7 as before. The other results of this page did not change in any digit.
 
 ## Deviations from the protocol
 

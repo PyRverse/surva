@@ -5,7 +5,8 @@ Run on 2026-12-23, after a review of the [first comparison](combatseq.md). It fo
 [`combatseq-results-2.json`](combatseq-results-2.json) has every case and every differing cell.
 
 Two things are new since the first comparison. Numeric covariates are now centred and scaled by
-default, and there are cases with very high counts.
+default, and there are cases with very high counts. The numbers belong to the calculation of
+edgeR 4.10.7, which now needs `edger_4_10_7=True`; see the [first comparison](combatseq.md).
 
 ## Result
 

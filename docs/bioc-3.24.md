@@ -8,7 +8,8 @@ cell. Reference: R 4.6.1 with sva 3.62.1, edgeR 5.0.1, limma 4.0.1 and genefilte
 ## In short
 
 Surva agrees with Bioconductor 3.24 about as well as with 3.23. The pinned reference stays
-3.60.0.
+3.60.0. ComBat-seq was changed after these runs and
+[compared again](#with-the-corrected-constant); the numbers up to there are the first ones.
 
 - **No call at a false discovery rate of 0.05 differs** in any comparison that has calls.
 - `sva`, `svaseq`, `fsva`, `num.sv`, `f.pvalue`: the same four cases fail as before, and no new
@@ -91,20 +92,42 @@ C code writes one of its constants as `2/3`, which in C is a division of integer
 edgeR 5.0.1 writes `2.0 / 3.0`. The deviance decides which fitting steps are accepted, so the
 fit of a gene can end at another point.
 
-Surva follows the pinned 4.10.7, mistake included. When the constant was changed in Surva, the
-10 cells above and all 11 differing cells of the [pasilla data](public-data.md#combat-seq) became
-identical to R.
+In the runs above Surva followed the pinned 4.10.7, mistake included. When the constant was
+changed in Surva, the 10 cells above and all 11 differing cells of the [pasilla
+data](public-data.md#combat-seq) became identical to R.
 
 **Usually this changes a few counts, but not always.** For one simulated gene, number 284 of
 `nearly_poisson`, all ten corrected counts are about 4.5 times too high. The largest difference is
-in a count of 571: edgeR 5 turns it into 1,670 and Surva, like edgeR 4.10.7, into 7,594. The old
+in a count of 571: edgeR 5 turns it into 1,670 and edgeR 4.10.7 into 7,594. The old
 constant stops the fit far from the solution there, so the values of edgeR 5 are the better ones.
 
-Surva keeps this known mistake for now, because changing it would mean changing the pinned
-reference. **Since the comparison, `combat_seq` warns and names every gene whose fit ends far from
-the maximum of the likelihood.** The counts are unchanged. A
+**Since then `combat_seq` uses the corrected constant.** `edger_4_10_7=True` repeats the calculation
+of edgeR 4.10.7. In both cases `combat_seq` warns and names every gene whose fit ends far from the
+maximum of the likelihood. A
 [small script](../reference/edger_constant.R) repeats the fit of this gene in both edgeR versions,
 and the tests check that Surva agrees with each when it uses the same constant.
+
+### With the corrected constant
+
+On 2026-12-23 the ComBat-seq comparisons were run again under a
+[new protocol](corrections-protocol.md), with the original limits and fresh runs of R.
+[`bioc-3.24-rerun.json`](bioc-3.24-rerun.json) lists every failed case and all 251 differing cells.
+
+- **By default, against edgeR 5.0.1: 51 of 65 cases passed and 14 failed**, the same as before.
+  251 counts differ instead of 261: the 10 of gene 284 now agree. `nearly_poisson` still fails,
+  because its other 116 cells remain.
+- 245 of the 251 come from rounding in the common dispersion and are identical when Surva is given
+  R's dispersions. The other 6 are those of gene 1049 in `high_counts_dispersed`.
+- All 7 cases of the [public data](public-data.md#with-the-corrected-constant) passed, one more
+  than before.
+- With `edger_4_10_7=True`, against edgeR 4.10.7, the 65 cases gave the same results as
+  [archived](combatseq.md): 50 passed, 15 failed, with the same cells and values.
+- That holds with the package versions of the archive, NumPy 2.4.6 and SciPy 1.17.1. With NumPy
+  2.5.5 and SciPy 1.18.1, 7 instead of 76 cells of `numeric_covariates` differ, with the code
+  before this change too. The same 15 cases fail.
+- No fit ended far from the maximum with the corrected constant. The largest distance was 0.36
+  standard errors of the score, and the warning starts at 1. With the old constant it was 193,
+  in gene 284.
 
 ## Not done
 
@@ -125,4 +148,5 @@ With the 3.24 packages in the R library, and the two public files named in the
 python reference/bioc324.py new-directory bladderbatch_1.50.0.tar.gz counts.tsv
 ```
 
-It takes about two hours and exits 1, see above.
+It takes about two hours and exits 1, see above. With `combatseq` as a further argument it runs only
+the ComBat-seq comparisons.

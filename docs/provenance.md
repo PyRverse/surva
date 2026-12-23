@@ -159,8 +159,10 @@ rows and samples of differing cells are in
 
 The [rerun with Bioconductor 3.24](bioc-3.24.md) used sva 3.62.1 and edgeR 5.0.1 as references.
 The C source of edgeR 5.0.1 (GPL-2.0-or-later) was compared with that of 4.10.7 to explain
-differences; no code was adapted from it. [`reference/edger_constant.R`](../reference/edger_constant.R)
-fits one simulated gene with either version and prints numbers used in `tests/test_combat_seq.py`.
+differences. One corrected constant was taken over from it, 2/3 in the deviance near the Poisson
+limit (`src/compute_nbdev.c`), and nothing else.
+[`reference/edger_constant.R`](../reference/edger_constant.R) fits one simulated gene with either
+version and prints numbers used in `tests/test_combat_seq.py`.
 
 ## Existing Python work
 

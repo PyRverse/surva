@@ -9,6 +9,12 @@ A [second comparison](combatseq-2.md) covers standardised covariates, which beca
 later, and high counts. The numbers below are those of the first run. They were the same in a
 repeat with the later code and `standardize=False`.
 
+Since then `combat_seq` uses a constant that edgeR 5.0.1
+[corrected](bioc-3.24.md#the-corrected-constant-in-edger-501). `edger_4_10_7=True` gives the
+calculation compared here. With it and the package versions of the first run, all cases of both
+comparisons were repeated and every count, estimate and failure was the same
+([`combatseq-rerun.json`](combatseq-rerun.json)).
+
 The protocol and the first R outputs were committed before the Python code was run on them.
 After that, one field was added to the R outputs: how much R's dispersions change when samples
 are reordered. All other values in the committed fixture stayed the same.
