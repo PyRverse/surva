@@ -163,6 +163,8 @@ What differs from R:
   `adjusted` of the fit.
 - A warning names genes that have a corrected count more than 100 times their largest count.
   The result is still returned, as R does without a warning. Leave such genes out.
+- A warning names genes whose model fit stopped far from the best one, that is, more than one
+  standard error of the score away from the maximum of the likelihood. R says nothing.
 - `gene_subset_n` draws random genes with NumPy and `seed`. **R's random genes cannot be
   reproduced.** Without this argument nothing is random. `gene_subset_n` and `shrink_disp`
   raise an error without `shrink=True`, where R ignores them.
@@ -197,6 +199,11 @@ By default Surva follows R, including behaviour that looks like a bug, and docum
 it. The exception is behaviour that would silently mislead the user. There Surva is
 safe by default and offers R's behaviour as an option. The rule applies to new work.
 The differences listed below came before it and are kept.
+
+One mistake of edgeR 4.10.7 is an exception for now: ComBat-seq
+[keeps it](bioc-3.24.md#the-corrected-constant-in-edger-501), because it is part of the pinned
+reference, and there is no option for the corrected value. It is not silent: `combat_seq` names the
+genes whose fit went wrong.
 
 ## Labels
 
@@ -295,14 +302,16 @@ the batch effects and dispersions.
   number is zero.
 - **Tests with surrogates in the model can give too many false positives, as in R.** In
   [simulations with real effects](real-effects.md) and a hidden factor related to the groups, 9.4%
-  of the unaffected features had p < 0.05 in place of 5%. Five iterations, the default of
-  both tools, were too few: `n_iter=50` gave 5.2%. With 96 samples the rate was about 62% in both
-  tools, and more iterations did not reliably help. Rates were close to nominal in data
-  [without any group effect](false-positives.md).
-- **Surva can stop where R returns a result.** If nearly every feature is associated with the
-  groups, `sva` often fails with "local-FDR density became nonpositive": for 11% to 58% of the
-  simulated data sets with 96 samples, and for more with 50 iterations. R's results were
-  often wrong there, but [not always](real-effects.md#where-surva-stops).
+  of the unaffected features had p < 0.05 in place of 5%. Five iterations, the default of both
+  tools, were too few: `n_iter=50` gave 5.2%. With 96 samples and the same strong relation the
+  rate was about 62% in both tools, and more iterations did not reliably help. Without the
+  relation it was [5%](real-effects.md#96-samples-with-a-weaker-relation-or-none). Rates were
+  close to nominal in data [without any group effect](false-positives.md).
+- **Surva can stop where R returns a result.** If nearly every feature depends on the hidden
+  factor, `sva` can fail with "local-FDR density became nonpositive". The groups need not be
+  related to it. In simulations with 96 samples this happened for 2% to 11% of the data sets
+  without such a relation, where R's results were good, and for 11% to 58% with a strong one,
+  where R's were often wrong. See [where Surva stops](real-effects.md#where-surva-stops).
 - **Small or nearly saturated fits on real counts can exceed our limits.** In a recorded
   [comparison on four public count sets](public-data.md), 11 of 21 `svaseq` fits failed at least
   one limit, 5 of them the 1e-7 limit for the projection matrix. The fits with a handful of
@@ -314,8 +323,9 @@ the batch effects and dispersions.
   corrected.
 - **ComBat-seq follows edgeR 4.10.7, also in a mistake that edgeR 5.0.1 corrected.** This can
   change some counts against current R, usually by a few. In one simulated gene with little
-  variation Surva gives 7,594 where edgeR 5 gives 1,670, which is the better value. See [the
-  details](bioc-3.24.md#the-corrected-constant-in-edger-501).
+  variation all ten corrected counts were about 4.5 times those of edgeR 5, which are the better
+  ones. `combat_seq` warns and names genes whose fit stops far from the best one; leave them
+  out. See [the details](bioc-3.24.md#the-corrected-constant-in-edger-501).
 - **Two smoothing constants differed from R** in 0.1.0rc2 and affected every IRW fit
   slightly. They are corrected since, and most errors against R fell. The failure at seed
   75111 below remains. See [the results](speed.md#two-smoothing-constants).

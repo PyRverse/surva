@@ -95,16 +95,23 @@ Surva follows the pinned 4.10.7, mistake included. When the constant was changed
 10 cells above and all 11 differing cells of the [pasilla data](public-data.md#combat-seq) became
 identical to R.
 
-**Usually this changes a few counts, but not always.** For one simulated gene the difference is
-large: edgeR 5 turns a count of 571 into 1,670 and Surva, like edgeR 4.10.7, into 7,594. There
-the old constant stops the fit far from the solution, so the value of edgeR 5 is the better
-one. This is a known mistake that Surva keeps for now; changing it would mean changing the
-pinned reference.
+**Usually this changes a few counts, but not always.** For one simulated gene, number 284 of
+`nearly_poisson`, all ten corrected counts are about 4.5 times too high. The largest difference is
+in a count of 571: edgeR 5 turns it into 1,670 and Surva, like edgeR 4.10.7, into 7,594. The old
+constant stops the fit far from the solution there, so the values of edgeR 5 are the better ones.
+
+Surva keeps this known mistake for now, because changing it would mean changing the pinned
+reference. **Since the comparison, `combat_seq` warns and names every gene whose fit ends far from
+the maximum of the likelihood.** The counts are unchanged. A
+[small script](../reference/edger_constant.R) repeats the fit of this gene in both edgeR versions,
+and the tests check that Surva agrees with each when it uses the same constant.
 
 ## Not done
 
 - The non-parametric ComBat fit on all 22,283 probe sets was left out, as announced. The first 100
   probe sets of that mode and smaller sets were compared and passed.
+- The comparison with R in [20 sample orders](false-positives.md#comparison-with-r) was not
+  repeated.
 - The [public data](public-data.md) were compared with 3.24 in a study of their own.
 - The check of the edgeR constant and the reordered fits of the single gene were added after the
   results were seen, to find the causes. The second is not in the committed scripts.

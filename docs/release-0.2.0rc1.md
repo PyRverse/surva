@@ -33,19 +33,22 @@ The numerical defaults, such as five iterations and 20 permutations, are the sam
 | [Public data](public-data.md) | ComBat 16 of 16, ComBat-seq 7 of 7, number of surrogates 4 of 4, `svaseq` 10 of 21; **11 failed** |
 | [Bioconductor 3.24](bioc-3.24.md) | no new failure outside ComBat-seq, and no changed call; ComBat 165 of 165, ComBat-seq 51 of 65, **14 failed** |
 | [False positives without real effects](false-positives.md) | rates near nominal; 2 of 300 comparisons with R **failed** |
-| [False positives with real effects](real-effects.md) | **rates up to 9.4% in place of 5% with 24 samples and about 62% with 96**, in R too; 168 of 2250 comparisons with R **failed** |
+| [False positives with real effects](real-effects.md) | **rates up to 9.4% in place of 5% with 24 samples and about 62% with 96**, in R too, if a hidden factor is strongly related to the groups; 530 of 5250 comparisons with R **failed**, 500 of them because Surva stops |
 
 ## Known failures
 
 - **False positives.** The usual workflow can give far too many if a hidden factor is related to the
   groups. Surva repeats R here.
-- **Errors where R returns a result.** Surva stopped on 11% to 58% of the simulated data sets with
-  96 samples. See [where Surva stops](real-effects.md#where-surva-stops).
+- **Errors where R returns a result.** With 96 samples Surva stopped on 11% to 58% of the
+  simulated data sets with a hidden factor strongly related to the groups, and on 2% to 11%
+  without a relation, where R's results were good. See
+  [where Surva stops](real-effects.md#where-surva-stops).
 - **`svaseq` on small count data** exceeds the limits. No call changed, but many of those
   fits have no calls at all.
-- **ComBat-seq** can differ from R in a few counts, more often for very high ones, and
-  Surva keeps a mistake of the pinned edgeR 4.10.7 that edgeR 5.0.1 corrected. In one simulated
-  gene of low variation this changed a count from 1,670 to 7,594. See
+- **ComBat-seq** can differ from R in some counts, and in many (921 of 4,410 at worst) for very
+  high ones, by less than 0.05% there. Surva also keeps a mistake of the pinned edgeR 4.10.7 that
+  edgeR 5.0.1 corrected. In one simulated gene of low variation it made all corrected counts about
+  4.5 times too high. Surva warns about such genes. See
   [the constant](bioc-3.24.md#the-corrected-constant-in-edger-501).
 - Seed 75111 of the [stress study](stress.md) still exceeds 1e-7.
 

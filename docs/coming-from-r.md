@@ -22,7 +22,7 @@ in Python.
 | `empirical.controls` | `sva(..., n_sv=k).pprob_gam` | different | No function of its own. Use `svaseq` for `type="counts"`. R ignores the `mod0` and `B` you pass; Surva uses them |
 | `fstats` | none | missing | `f_pvalues` returns p-values only |
 | `ComBat` | `combat` | supported | Needs 0.2.0rc1. All numerical options; no prior plots and no parallel backend |
-| `ComBat_seq` | `combat_seq` | supported | Needs 0.2.0rc1. All options; the random genes of `gene.subset.n` differ from R. Numeric covariates are standardised by default. A few counts can [differ](support.md#combat-seq) in some designs |
+| `ComBat_seq` | `combat_seq` | supported | Needs 0.2.0rc1. All options; the random genes of `gene.subset.n` differ from R. Numeric covariates are standardised by default. Some counts can [differ](support.md#combat-seq), more of them if counts are very high |
 | `fsva` | `fsva` | supported | Needs 0.2.0rc1. `method="fast"` and `"exact"`; see [frozen SVA](fsva.md) |
 | `psva` | none | missing | |
 | `qsva` | none | missing | |
@@ -90,8 +90,11 @@ R prints progress messages; Surva does not.
 
 ### Newer Bioconductor versions
 
-Surva is pinned to Bioconductor 3.23. Against [3.24](bioc-3.24.md) the results are the same,
-except for a few ComBat-seq counts.
+Surva is pinned to Bioconductor 3.23. Against [3.24](bioc-3.24.md) no call changed, and only
+ComBat-seq has new differences. They are small in most genes. In one simulated gene all corrected
+counts are about 4.5 times those of 3.24, because Surva keeps
+[a mistake](bioc-3.24.md#the-corrected-constant-in-edger-501) of the pinned edgeR. Surva warns
+about such genes.
 
 ## Names
 

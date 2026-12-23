@@ -10,7 +10,7 @@ They are the project's own rules. No independent statistician has reviewed them.
 | sva | 3.60.0 | 3.62.1 |
 | edgeR (used by ComBat-seq) | 4.10.7 | 5.0.1 |
 | limma (used by `psva`) | 3.68.4 | 4.0.1 |
-| Use | Pinned reference of the package, with R 4.6.1 | All recorded comparisons [repeated](bioc-3.24.md) on 2026-12-23; target for new methods |
+| Use | Pinned reference of the package, with R 4.6.1 | Main recorded comparisons [repeated](bioc-3.24.md) on 2026-12-23; target for new methods |
 
 New methods target Bioconductor 3.24. The methods Surva has now stay pinned to 3.23.
 
@@ -19,7 +19,7 @@ New methods target Bioconductor 3.24. The methods Surva has now stay pinned to 3
 14 of 65 ComBat-seq cases fail (15 with 3.23). No call at a false discovery rate of 0.05
 differs. The R code of sva is identical in both versions. edgeR 5.0.1 corrected a
 [constant](bioc-3.24.md#the-corrected-constant-in-edger-501) that Surva keeps as in 4.10.7. One slow
-ComBat fit was left out.
+ComBat fit and the check in 20 sample orders were left out.
 
 The other packages that sva uses are pinned when a reference is generated, as in
 [`provenance.json`](../tests/fixtures/provenance.json).

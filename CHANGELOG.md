@@ -18,6 +18,7 @@ the [release page](docs/release-0.2.0rc1.md).
   [its limits](docs/support.md#combat-seq).
 - `fsva`, a port of `fsva` from sva 3.60.0, removes hidden effects from new samples
   (`method="fast"` or `"exact"`). See the [description and comparison](docs/fsva.md).
+- `combat_seq` names genes whose model fit stopped far from the best one, which R does not.
 - `return_fit=True` of `combat` and `combat_seq` also returns the estimates. Both functions and
   `fsva` keep the labels of DataFrames.
 
@@ -48,12 +49,14 @@ the [release page](docs/release-0.2.0rc1.md).
 
 - The recorded comparisons were [repeated with Bioconductor 3.24](docs/bioc-3.24.md) (sva 3.62.1,
   edgeR 5.0.1). No call changed; 14 of 65 ComBat-seq cases fail, 15 with 3.23. ComBat-seq keeps
-  a mistake of edgeR 4.10.7 that edgeR 5.0.1 corrected.
+  a mistake of edgeR 4.10.7 that edgeR 5.0.1 corrected, and warns about genes whose fit goes
+  wrong.
 - [Public data](docs/public-data.md): ComBat and ComBat-seq agree on every new set with the pinned
   versions. 11 of 21 `svaseq` fits exceed a limit, mostly because of rounding in R.
 - [False positives with real effects](docs/real-effects.md): the usual workflow can give too many,
   in R as well. Five iterations can be too few, and with 96 samples in which a hidden factor
-  related to the groups acts on every feature, more did not reliably help.
+  strongly related to the groups acts on every feature, more did not reliably help. Surva can
+  stop where R returns a result, also a good one.
 - [False positives without real effects](docs/false-positives.md) were close to nominal.
 - A [tutorial](docs/tutorial.md), [how results are judged against R](docs/acceptance.md) and
   [coming from R](docs/coming-from-r.md).

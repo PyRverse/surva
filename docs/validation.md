@@ -107,7 +107,7 @@ The [bladderbatch comparison](bladder.md) follows the merged
 not part of the normal test suite.
 
 The [public data study](public-data.md) covers seven more sets, for `svaseq`, ComBat and
-ComBat-seq. The [rerun with Bioconductor 3.24](bioc-3.24.md) repeats all recorded comparisons with
+ComBat-seq. The [rerun with Bioconductor 3.24](bioc-3.24.md) repeats the main recorded comparisons with
 newer R packages.
 
 ## Smoothing constants, speed and frozen SVA

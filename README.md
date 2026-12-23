@@ -16,8 +16,10 @@ project. It is not made or endorsed by the authors of the R package.
   lists every R function.
 - Exact agreement with R in every case. Small count data and fits that leave hardly any residual
   degrees of freedom exceed our limits
-  ([public data](https://github.com/PyRverse/surva/blob/main/docs/public-data.md)), and ComBat-seq can
-  differ in a few counts ([limits](https://github.com/PyRverse/surva/blob/main/docs/support.md#combat-seq)).
+  ([public data](https://github.com/PyRverse/surva/blob/main/docs/public-data.md)). ComBat-seq can
+  differ in some counts, and in many (up to a fifth in one test) when counts are very high. The
+  differences are usually tiny, but
+  [not always](https://github.com/PyRverse/surva/blob/main/docs/support.md#known-limitations).
 - A review by an independent statistician, and comparisons with R on other systems than Linux.
 
 ## Small studies and strong hidden effects
@@ -27,9 +29,13 @@ from the same data as the test. In
 [simulations](https://github.com/PyRverse/surva/blob/main/docs/real-effects.md) with two groups of
 12, real effects and a hidden factor related to the groups, 9.4% of the unaffected features had
 p < 0.05 in place of 5%. More iterations (`n_iter=50`) gave 5.2%. With two groups of 48 and a
-hidden factor acting on every feature, `sva` did not work in either tool: about 62% of the
-unaffected features had p < 0.05, and Surva often stops with an error. Where a batch is recorded, use it in the model
-instead. A result that matches R is not proof that it is right.
+hidden factor that acts on every feature and is strongly related to the groups (correlation 0.6),
+`sva` did not work in either tool: about 62% of the unaffected features had p < 0.05. Without a
+relation to the groups the rate was 5%. Where a batch is recorded, use it in the model instead. A
+result that matches R is not proof that it is right.
+
+If nearly every feature depends on the hidden factor, Surva can stop with an error where R returns
+a result, [also a good one](https://github.com/PyRverse/surva/blob/main/docs/real-effects.md#where-surva-stops).
 
 ## Install
 
