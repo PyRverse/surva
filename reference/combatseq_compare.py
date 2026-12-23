@@ -30,6 +30,11 @@ ROOT = Path(__file__).resolve().parents[1]
 DISPERSION_LIMIT = 1e-6
 
 
+def edger_option(packages):
+    """edgeR 4.10.7 has a mistake that edgeR 5.0.1 corrected. Surva repeats it only on request."""
+    return {"edger_4_10_7": packages["edgeR"].startswith("4.")}
+
+
 def with_dispersions(common, dispersion, *inputs, **options):
     """Run Surva with the dispersions of R, to see whether they cause the differences."""
     given = iter(zip(common, dispersion, strict=True))
@@ -85,6 +90,7 @@ def simulated(path, newer=None):
                                                   "gene_subset_n")}
         # The first references used the covariates as they are.
         options["standardize"] = case.get("standardize", False)
+        options |= edger_option(reference["packages"])
         result = {"data": case["data"], **options, **compare(inputs, options, case, corrected)}
         if other:
             result["R_cells_changed_by_edgeR_5"] = int(
@@ -93,7 +99,7 @@ def simulated(path, newer=None):
     return reference["packages"], results
 
 
-def griffith(table, folder, newer):
+def griffith(table, folder, newer, packages):
     counts = pd.read_csv(table, sep="\t").iloc[:, 2:].to_numpy()
     batch = np.repeat(["Ribo", "Poly"], 8)
     group = np.tile(np.repeat(["UHR", "HBR"], 4), 2)
@@ -108,7 +114,8 @@ def griffith(table, folder, newer):
     for name, case in reference["cases"].items():
         inputs = counts, batch, None if name == "no_group" else group
         corrected = read(folder, name)
-        result = compare(inputs, {"full_mod": name != "group_ignored"}, case, corrected)
+        options = {"full_mod": name != "group_ignored", **edger_option(packages)}
+        result = compare(inputs, options, case, corrected)
         result["R_cells_changed_by_edgeR_5"] = int(np.sum(read(newer, name) != corrected))
         results.append({"data": name, **result})
     return results
@@ -124,7 +131,7 @@ if __name__ == "__main__":
     groups = {"simulated_fixture": small,
               "simulated_large": simulated(large / "simulated.json",
                                            large_newer / "simulated.json")[1],
-              "griffith": griffith(table, public, public_newer),
+              "griffith": griffith(table, public, public_newer, packages),
               "second_fixture": simulated(fixtures[1])[1],
               "second_large": simulated(second / "simulated.json")[1]}
     sources = [ROOT / "reference" / name for name in (

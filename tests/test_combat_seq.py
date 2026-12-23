@@ -53,6 +53,7 @@ def inputs(case):
     options = {key: case.get(key) for key in ("full_mod", "shrink", "shrink_disp",
                                               "gene_subset_n")}
     options["standardize"] = False  # R used the covariates as they are.
+    options["edger_4_10_7"] = REFERENCE["packages"]["edgeR"] == "4.10.7"
     return (np.array(data["counts"]), data["batch"], data.get("group"),
             columns(data.get("covariates"))), options
 
@@ -93,6 +94,7 @@ def test_matches_r_with_standardized_covariates_and_high_counts(case, monkeypatc
     data = SECOND["datasets"][case["data"]]
     design = data["batch"], data.get("group"), columns(data.get("covariates"))
     options = {key: case[key] for key in ("standardize", "shrink", "shrink_disp")}
+    options["edger_4_10_7"] = SECOND["packages"]["edgeR"] == "4.10.7"
     counts, corrected = np.array(data["counts"]), np.array(case["corrected"])
     free = combat_seq(counts, *design, **options)
     # Five high counts differ by one, which fails the protocol; see docs/combatseq-2.md. Which
@@ -335,14 +337,14 @@ def test_optimizer_stops_where_r_does():
 
 
 @pytest.mark.parametrize("constant", [0, 2 / 3])
-def test_deviance_near_the_poisson_limit(constant, monkeypatch):
-    # edgeR 4.10.7 has 0 where edgeR 5.0.1 has 2/3. Surva follows 4.10.7 unless told otherwise.
-    if constant:
-        monkeypatch.setattr(nb, "_CUBIC", constant)
+def test_deviance_near_the_poisson_limit(constant):
+    # edgeR 4.10.7 has 0 where edgeR 5.0.1 has 2/3. Surva has 2/3 unless told otherwise.
+    options = () if constant else (0.0,)
     y, mean, phi = 1000, 900, 5e-5
     expected = 2 * (y * np.log(y / mean) - 100
                     - 0.5 * 100**2 * phi * (1 + phi * (constant * 100 - y)))
-    found = nb._deviance(np.array([[float(y)]]), np.array([[float(mean)]]), np.array([[phi]]))
+    found = nb._deviance(np.array([[float(y)]]), np.array([[float(mean)]]), np.array([[phi]]),
+                         *options)
     # The two constants differ by 1.7e-3, or 1.6e-4 of the value.
     np.testing.assert_allclose(found, expected, rtol=1e-8)
 
@@ -358,13 +360,12 @@ STOPPED_DISPERSION = np.array([8.5e-5, 3.6e-12])
 @pytest.mark.parametrize("constant, expected", [
     (0, [-2.5613653051, -7.2438909316, -0.5833045351]),  # edgeR 4.10.7
     (2 / 3, [-5.3439725719, -7.4915031999, -0.1447825765])])  # edgeR 5.0.1
-def test_fit_stops_where_edger_does(constant, expected, monkeypatch):
-    if constant:
-        monkeypatch.setattr(nb, "_CUBIC", constant)
+def test_fit_stops_where_edger_does(constant, expected):
+    options = () if constant else (0.0,)
     y, offset = nb.add_prior(STOPPED[None].astype(float), np.log(LIBRARY), 1e-4)
     design = np.column_stack([STOPPED_BATCH == 0, STOPPED_BATCH == 1, STOPPED_GROUP]).astype(float)
     phi = STOPPED_DISPERSION[STOPPED_BATCH][None]
-    coefficients, mean = nb.fit(y, offset, phi, design)
+    coefficients, mean = nb.fit(y, offset, phi, design, *options)
     np.testing.assert_allclose(coefficients[0], expected, rtol=0, atol=1e-6)
     distance = nb.distance_from_maximum(y, mean, phi, design)[0]
     assert distance < 0.01 if constant else distance > 100
@@ -372,11 +373,10 @@ def test_fit_stops_where_edger_does(constant, expected, monkeypatch):
 
 def test_fits_far_from_the_maximum_are_named(monkeypatch):
     counts = np.array([LIBRARY - STOPPED, STOPPED])  # The library sizes are as above.
-    monkeypatch.setattr(module, "_batch_dispersions", lambda y, offset, model, level: (
+    monkeypatch.setattr(module, "_batch_dispersions", lambda y, offset, model, level, cubic: (
         STOPPED_DISPERSION[level], np.full(2, STOPPED_DISPERSION[level])))
     with pytest.warns(UserWarning, match=r"1 gene whose model fit stopped far .*positions 1\)"):
-        stopped = combat_seq(counts, STOPPED_BATCH, STOPPED_GROUP)
-    monkeypatch.setattr(nb, "_CUBIC", 2 / 3)
+        stopped = combat_seq(counts, STOPPED_BATCH, STOPPED_GROUP, edger_4_10_7=True)
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         finished = combat_seq(counts, STOPPED_BATCH, STOPPED_GROUP)

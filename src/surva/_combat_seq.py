@@ -158,7 +158,7 @@ def _check_confounding(batches, group, covariates, names):
         raise ValueError(f"{problem}; remove one or more (columns that add nothing new: {shown})")
 
 
-def _batch_dispersions(y, offset, model, level):
+def _batch_dispersions(y, offset, model, level, cubic=nb.CUBIC):
     """Return the common and the gene-wise dispersions of one batch.
 
     If the batch is too small for ``model``, or cannot separate its effects, every gene gets
@@ -174,13 +174,13 @@ def _batch_dispersions(y, offset, model, level):
             raise ValueError(f"the covariates cannot be told apart numerically in batch {level!r}, "
                              "because their scales are too different or they hardly vary there; "
                              "use standardize=True, or remove a covariate")
-    common = nb.common_dispersion(y, offset, model)
+    common = nb.common_dispersion(y, offset, model, cubic)
     if np.isnan(common):
         raise ValueError(f"no gene has five or more counts in batch {level!r}, so its dispersion "
                          "cannot be estimated")
     if simple:
         return common, np.full(len(y), common)
-    return common, nb.genewise_dispersions(y, offset, model, common)
+    return common, nb.genewise_dispersions(y, offset, model, common, cubic)
 
 
 def _log_probability(x, mean, size):
@@ -339,7 +339,8 @@ def _warn_genes(counts, rows, message, advice):
 
 
 def combat_seq(counts, batch, group=None, covariates=None, *, standardize=True, full_mod=True,
-               shrink=False, shrink_disp=False, gene_subset_n=None, seed=0, return_fit=False):
+               shrink=False, shrink_disp=False, gene_subset_n=None, seed=0, edger_4_10_7=False,
+               return_fit=False):
     """Remove known batch effects from raw counts with ComBat-seq.
 
     ``counts`` is genes x samples and holds whole numbers that were not normalised. ``batch``
@@ -365,6 +366,10 @@ def combat_seq(counts, batch, group=None, covariates=None, *, standardize=True, 
     This takes time that grows with the square of the number of genes. ``gene_subset_n`` uses
     that many other genes, drawn at random for each gene with ``seed``. R draws other genes.
 
+    ``edger_4_10_7=True`` repeats a mistake in the model fits of edgeR 4.10.7, which edgeR 5.0.1
+    corrected. It is meant for comparisons with results of that version. In rare genes with very
+    little variation it can make every corrected count several times too large.
+
     Returns the corrected counts, or a :class:`ComBatSeqFit` with ``return_fit=True``. A
     DataFrame gives a DataFrame with the same labels, and anything else an array. If ``counts``
     is a DataFrame, ``batch``, ``group`` and ``covariates`` from pandas are matched to its
@@ -374,7 +379,8 @@ def combat_seq(counts, batch, group=None, covariates=None, *, standardize=True, 
     given. Differences between groups can then look more certain than they are.
     """
     for value, name in ((standardize, "standardize"), (full_mod, "full_mod"), (shrink, "shrink"),
-                        (shrink_disp, "shrink_disp"), (return_fit, "return_fit")):
+                        (shrink_disp, "shrink_disp"), (edger_4_10_7, "edger_4_10_7"),
+                        (return_fit, "return_fit")):
         if not isinstance(value, (bool, np.bool_)):
             raise ValueError(f"{name} must be True or False")
     if not shrink and (shrink_disp or gene_subset_n is not None):
@@ -428,16 +434,17 @@ def combat_seq(counts, batch, group=None, covariates=None, *, standardize=True, 
     shape = (len(levels), len(rows))
     common, dispersion, gamma = np.empty(len(levels)), np.empty(shape), np.empty(shape)
     unfinished = np.zeros(len(rows), dtype=bool)
+    cubic = 0.0 if edger_4_10_7 else nb.CUBIC
 
     def fit(block, y, offset, phi):
-        coefficients, mean = nb.fit(y, offset, phi, design)
+        coefficients, mean = nb.fit(y, offset, phi, design, cubic)
         unfinished[block] |= nb.distance_from_maximum(y, mean, phi, design) > _UNFINISHED
         return coefficients, mean
 
     try:
         for k, index in enumerate(samples):
             common[k], dispersion[k] = _batch_dispersions(
-                y[:, index], offset[index], model[index], levels[k])
+                y[:, index], offset[index], model[index], levels[k], cubic)
         mean = np.empty(y.shape)
         for block in nb.blocks(*y.shape):
             part, phi = y[block], dispersion[:, block].T[:, member]
@@ -488,7 +495,7 @@ def combat_seq(counts, batch, group=None, covariates=None, *, standardize=True, 
     _warn_genes(counts, unusable, "returned unchanged because a corrected count would be too "
                 "large to be exact", "Look for extreme counts in such genes")
     _warn_genes(counts, rows[usable & unfinished], "whose model fit stopped far from the best "
-                "one, as it can in edgeR 4.10.7", "All corrected counts of such genes can be "
+                "one", "All corrected counts of such genes can be "
                 "wrong; leave them out")
     _warn_genes(counts, suspicious, f"with a corrected count more than {_SUSPICIOUS} times the "
                 "largest count of the gene", "The model does not fit such genes; leave them out")
