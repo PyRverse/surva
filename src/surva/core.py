@@ -10,6 +10,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy import linalg, stats
 
+from ._combat import _is_categorical
 from ._labels import align
 from ._numerics import local_fdr
 
@@ -62,6 +63,9 @@ def _integer(value, name, minimum=0):
 
 
 def _design(value, n, name):
+    if _is_categorical(value):  # Text such as "1" and "2" would otherwise be read as numbers.
+        raise ValueError(f"{name} must be numeric; turn categories into 0/1 columns first, "
+                         "leaving out one category")
     result = _matrix(value, name)
     if result.shape[0] != n:
         raise ValueError(f"{name} must have one row per sample ({n})")
