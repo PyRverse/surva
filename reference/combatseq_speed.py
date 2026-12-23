@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as folder:
     before, seconds = memory_mb("VmRSS"), []
     for _ in range(3):
         started = time.perf_counter()
-        corrected = combat_seq(counts, batch, group)
+        corrected = combat_seq(counts, batch, group, edger_4_10_7=True)
         seconds.append(round(time.perf_counter() - started, 1))
     print("Surva seconds", *seconds, "extra peak MB", round(memory_mb("VmHWM") - before),
           flush=True)

@@ -44,8 +44,8 @@ follows `optimize` and `spline` of the R stats package (The R Core Team, with co
 R. Brent, G. Forsythe, M. Malcolm and C. Moler; GPL version 2 or later).
 
 Changes made in Surva: unused parts were removed, `genewise_dispersions` was added after
-edgeR's `dispCoxReidInterpolateTagwise.R`, and means that edgeR leaves unfinished are found
-by bisection.
+edgeR's `dispCoxReidInterpolateTagwise.R`, means that edgeR leaves unfinished are found
+by bisection, and one constant of the deviance has the value corrected in edgeR 5.0.1.
 
 ## R stats
 

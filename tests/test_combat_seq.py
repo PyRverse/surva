@@ -53,6 +53,7 @@ def inputs(case):
     options = {key: case.get(key) for key in ("full_mod", "shrink", "shrink_disp",
                                               "gene_subset_n")}
     options["standardize"] = False  # R used the covariates as they are.
+    options["edger_4_10_7"] = REFERENCE["packages"]["edgeR"] == "4.10.7"
     return (np.array(data["counts"]), data["batch"], data.get("group"),
             columns(data.get("covariates"))), options
 
@@ -93,6 +94,7 @@ def test_matches_r_with_standardized_covariates_and_high_counts(case, monkeypatc
     data = SECOND["datasets"][case["data"]]
     design = data["batch"], data.get("group"), columns(data.get("covariates"))
     options = {key: case[key] for key in ("standardize", "shrink", "shrink_disp")}
+    options["edger_4_10_7"] = SECOND["packages"]["edgeR"] == "4.10.7"
     counts, corrected = np.array(data["counts"]), np.array(case["corrected"])
     free = combat_seq(counts, *design, **options)
     # Five high counts differ by one, which fails the protocol; see docs/combatseq-2.md. Which
@@ -335,14 +337,14 @@ def test_optimizer_stops_where_r_does():
 
 
 @pytest.mark.parametrize("constant", [0, 2 / 3])
-def test_deviance_near_the_poisson_limit(constant, monkeypatch):
-    # edgeR 4.10.7 has 0 where edgeR 5.0.1 has 2/3. Surva follows 4.10.7 unless told otherwise.
-    if constant:
-        monkeypatch.setattr(nb, "_CUBIC", constant)
+def test_deviance_near_the_poisson_limit(constant):
+    # edgeR 4.10.7 has 0 where edgeR 5.0.1 has 2/3. Surva has 2/3 unless told otherwise.
+    options = () if constant else (0.0,)
     y, mean, phi = 1000, 900, 5e-5
     expected = 2 * (y * np.log(y / mean) - 100
                     - 0.5 * 100**2 * phi * (1 + phi * (constant * 100 - y)))
-    found = nb._deviance(np.array([[float(y)]]), np.array([[float(mean)]]), np.array([[phi]]))
+    found = nb._deviance(np.array([[float(y)]]), np.array([[float(mean)]]), np.array([[phi]]),
+                         *options)
     # The two constants differ by 1.7e-3, or 1.6e-4 of the value.
     np.testing.assert_allclose(found, expected, rtol=1e-8)
 
@@ -358,13 +360,12 @@ STOPPED_DISPERSION = np.array([8.5e-5, 3.6e-12])
 @pytest.mark.parametrize("constant, expected", [
     (0, [-2.5613653051, -7.2438909316, -0.5833045351]),  # edgeR 4.10.7
     (2 / 3, [-5.3439725719, -7.4915031999, -0.1447825765])])  # edgeR 5.0.1
-def test_fit_stops_where_edger_does(constant, expected, monkeypatch):
-    if constant:
-        monkeypatch.setattr(nb, "_CUBIC", constant)
+def test_fit_stops_where_edger_does(constant, expected):
+    options = () if constant else (0.0,)
     y, offset = nb.add_prior(STOPPED[None].astype(float), np.log(LIBRARY), 1e-4)
     design = np.column_stack([STOPPED_BATCH == 0, STOPPED_BATCH == 1, STOPPED_GROUP]).astype(float)
     phi = STOPPED_DISPERSION[STOPPED_BATCH][None]
-    coefficients, mean = nb.fit(y, offset, phi, design)
+    coefficients, mean = nb.fit(y, offset, phi, design, *options)
     np.testing.assert_allclose(coefficients[0], expected, rtol=0, atol=1e-6)
     distance = nb.distance_from_maximum(y, mean, phi, design)[0]
     assert distance < 0.01 if constant else distance > 100
@@ -372,15 +373,52 @@ def test_fit_stops_where_edger_does(constant, expected, monkeypatch):
 
 def test_fits_far_from_the_maximum_are_named(monkeypatch):
     counts = np.array([LIBRARY - STOPPED, STOPPED])  # The library sizes are as above.
-    monkeypatch.setattr(module, "_batch_dispersions", lambda y, offset, model, level: (
+    monkeypatch.setattr(module, "_batch_dispersions", lambda y, offset, model, level, cubic: (
         STOPPED_DISPERSION[level], np.full(2, STOPPED_DISPERSION[level])))
     with pytest.warns(UserWarning, match=r"1 gene whose model fit stopped far .*positions 1\)"):
-        stopped = combat_seq(counts, STOPPED_BATCH, STOPPED_GROUP)
-    monkeypatch.setattr(nb, "_CUBIC", 2 / 3)
+        stopped = combat_seq(counts, STOPPED_BATCH, STOPPED_GROUP, edger_4_10_7=True)
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         finished = combat_seq(counts, STOPPED_BATCH, STOPPED_GROUP)
     assert np.all(stopped[1] > 3 * finished[1])  # All counts of the gene are wrong.
+
+
+# One batch with little variation, with the outputs of reference/edger_dispersions.R.
+QUIET = np.array([[9293, 22459, 10097, 58615, 6653, 56878, 7292, 26362],
+                  [163926, 6806, 169318, 10040, 143596, 10056, 148274, 7061],
+                  [21877, 28137, 21675, 27562, 22133, 27557, 21886, 29105],
+                  [47713, 636, 59745, 14934, 15019, 13103, 21407, 1083]])
+QUIET = np.vstack([QUIET, 10**7 - QUIET.sum(axis=0)])
+QUIET_GROUP = np.tile([0, 1], 4)
+QUIET_COVARIATE = np.array([-0.6, 2.4, -0.8, -0.4, 0.4, -0.3, 0.1, 1.9])
+QUIET_DISPERSIONS = {  # The common dispersion, and those of the genes.
+    True: (1.51084851888e-05, [2.36070081075e-07, 1.24797377845e-05, 0.000149248569342,
+                               2.36070081075e-07, 3.14216200451e-06]),  # edgeR 4.10.7
+    False: (1.51657516807e-05, [2.36964870011e-07, 1.25242516165e-05, 0.000149229638679,
+                                2.36964870011e-07, 3.14183043943e-06])}  # edgeR 5.0.1
+
+
+@pytest.mark.parametrize("old", [True, False])
+def test_dispersions_use_the_chosen_constant(old):
+    options = (0.0,) if old else ()
+    common, genewise = QUIET_DISPERSIONS[old]
+    y, offset = QUIET.astype(float), np.log(QUIET.sum(axis=0))
+    design = np.column_stack([np.ones(8), QUIET_GROUP, QUIET_COVARIATE])
+    # The two constants differ by 4e-3. With the old one the difference from R is 6e-6, which
+    # fails the protocol; see docs/bioc-3.24.md.
+    assert nb.common_dispersion(y, offset, design, *options) == pytest.approx(common, rel=1e-4)
+    found = nb.genewise_dispersions(y, offset, design, common, *options)
+    # With the other constant one gene is off by 4e-5, and with the old one another 16-fold.
+    np.testing.assert_allclose(found, genewise, rtol=1e-5)
+
+    # The same batch twice, so that combat_seq has to pass the constant on to both functions.
+    fit = combat_seq(np.hstack([QUIET, QUIET]), np.repeat([0, 1], 8), np.tile(QUIET_GROUP, 2),
+                     np.tile(QUIET_COVARIATE, 2), standardize=False, edger_4_10_7=old,
+                     return_fit=True)
+    np.testing.assert_allclose(fit.common_dispersion, common, rtol=1e-4)
+    for own, dispersion in zip(fit.common_dispersion, fit.dispersion, strict=True):
+        direct = nb.genewise_dispersions(y, offset, design, own, *options)
+        np.testing.assert_allclose(dispersion, direct, rtol=1e-6)
 
 
 def test_unfinished_means_are_solved(monkeypatch):
@@ -417,6 +455,7 @@ def test_unfinished_means_are_solved(monkeypatch):
     ({"covariates": np.random.default_rng(1).normal(size=(12, 1)) * [[1e-9]],
       "standardize": False}, "scales are too different"),
     ({"standardize": 1}, "standardize must be True or False"),
+    ({"edger_4_10_7": "yes"}, "edger_4_10_7 must be True or False"),
     ({"shrink": 1}, "shrink must be True or False"),
     ({"shrink_disp": True}, "no effect without shrink=True"),
     ({"gene_subset_n": 10}, "no effect without shrink=True"),

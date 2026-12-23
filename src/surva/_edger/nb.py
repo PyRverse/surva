@@ -36,12 +36,12 @@ def _dispersions(dispersion, shape):
 
 
 # The expansion in _deviance has a cubic term with 2/3. edgeR 4.10.7 writes 2/3 in integers, which
-# is 0. edgeR 5.0.1 corrected this. The value follows the pinned reference, edgeR 4.10.7. A fit can
-# then stop far from the maximum, which combat_seq checks with distance_from_maximum.
-_CUBIC = 0.0
+# is 0, and a fit can then stop far from the maximum. edgeR 5.0.1 corrected this. Pass 0 as
+# ``cubic`` to the functions below for the fits of edgeR 4.10.7.
+CUBIC = 2 / 3
 
 
-def _deviance(y, mean, phi):
+def _deviance(y, mean, phi, cubic=CUBIC):
     """Return the deviance of each row.
 
     edgeR uses an expansion near the Poisson limit and a gamma limit for large
@@ -62,7 +62,7 @@ def _deviance(y, mean, phi):
             a, m, f = y[poisson], mean[poisson], phi[poisson]
             r = a - m
             out[poisson] = 2 * (a * ratio[poisson] - r
-                                - 0.5 * r * r * f * (1 + f * (_CUBIC * r - a)))
+                                - 0.5 * r * r * f * (1 + f * (cubic * r - a)))
         return np.maximum(out, 0).sum(axis=1)
 
 
@@ -174,7 +174,7 @@ def _null_start(y, offset, phi, design):
     return level[:, None] * ones
 
 
-def _fit_levenberg(y, offset, phi, design):
+def _fit_levenberg(y, offset, phi, design, cubic=CUBIC):
     """Fisher scoring with Levenberg damping, as fit_leven_vec in glm.c.
 
     Like edgeR, this returns the current state of the few rows that are not finished after
@@ -192,7 +192,7 @@ def _fit_levenberg(y, offset, phi, design):
     products = (design[:, :, None] * design[:, None, :]).reshape(len(design), -1)
     top = y.max(axis=1)
     mean = np.exp(offset + beta @ design.T)
-    dev = _deviance(y, mean, phi)
+    dev = _deviance(y, mean, phi, cubic)
     damping = np.zeros(len(active))
     largest = np.full(len(active), -1.0)
     for iteration in range(250):
@@ -215,7 +215,7 @@ def _fit_levenberg(y, offset, phi, design):
             new_beta = beta[i] + step[i]
             with np.errstate(over="ignore"):
                 new_mean = np.exp(offset[i] + new_beta @ design.T)
-            new_dev = _deviance(y[i], new_mean, phi[i])
+            new_dev = _deviance(y[i], new_mean, phi[i], cubic)
             negligible = new_dev / top[i] < 1e-13
             done[i] |= negligible
             better = (new_dev <= dev[i]) | negligible
@@ -239,7 +239,7 @@ def _fit_levenberg(y, offset, phi, design):
     return coefficients, means
 
 
-def fit(y, offset, dispersion, design):
+def fit(y, offset, dispersion, design, cubic=CUBIC):
     """Fit each row and return its coefficients, on the natural log scale, and means.
 
     Groups without counts get very negative coefficients and means of zero.
@@ -248,7 +248,7 @@ def fit(y, offset, dispersion, design):
     phi = _dispersions(dispersion, y.shape)
     first, group = _one_way_groups(design)
     if group is None:
-        return _fit_levenberg(y, offset, phi, design)
+        return _fit_levenberg(y, offset, phi, design, cubic)
     levels = np.empty((len(y), design.shape[1]))
     for k in range(design.shape[1]):
         j = group == k
@@ -312,10 +312,10 @@ def _half_log_determinant(matrix):
     return out
 
 
-def adjusted_profile_likelihood(y, offset, dispersion, design):
+def adjusted_profile_likelihood(y, offset, dispersion, design, cubic=CUBIC):
     """Return the Cox-Reid adjusted log-likelihood of each row, as adjustedProfileLik."""
     phi = _dispersions(dispersion, y.shape)
-    mean = fit(y, offset, dispersion, design)[1]
+    mean = fit(y, offset, dispersion, design, cubic)[1]
     value = _log_likelihood(y, mean, phi)
     weight = mean / (1 + phi * mean)
     p = design.shape[1]
@@ -333,7 +333,7 @@ def add_prior(y, offset, prior):
     return y + added, np.log(size + 2 * added)
 
 
-def common_dispersion(y, offset, design):
+def common_dispersion(y, offset, design, cubic=CUBIC):
     """Return the dispersion between 0 and 4 shared by all rows, as dispCoxReid.
 
     All rows with at least five counts are used, without edgeR's subset of 10,000. The
@@ -344,13 +344,13 @@ def common_dispersion(y, offset, design):
         return np.nan
 
     def objective(root):
-        return -sum(adjusted_profile_likelihood(y[i], offset, root**4, design).sum()
+        return -sum(adjusted_profile_likelihood(y[i], offset, root**4, design, cubic).sum()
                     for i in blocks(*y.shape))
 
     return float(brent_minimum(objective, 0.0, 4**0.25, 1e-5) ** 4)
 
 
-def genewise_dispersions(y, offset, design, common):
+def genewise_dispersions(y, offset, design, common, cubic=CUBIC):
     """Return a dispersion for each row, as estimateGLMTagwiseDisp with ``prior.df=0``.
 
     The likelihood is computed at eleven values around the common dispersion, and the peak
@@ -361,7 +361,7 @@ def genewise_dispersions(y, offset, design, common):
     for i in blocks(len(used), y.shape[1]):
         counts = y[used[i]]
         grid = np.column_stack([
-            adjusted_profile_likelihood(counts, offset, common * 2**value, design)
+            adjusted_profile_likelihood(counts, offset, common * 2**value, design, cubic)
             for value in _GRID])
         out[used[i]] = common * 2 ** CubicSpline(_GRID, grid).argmax()
     return out

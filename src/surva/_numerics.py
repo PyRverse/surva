@@ -98,6 +98,14 @@ def local_fdr(pvalues):
 
     This private helper requires finite probabilities and at least two rows.
     Ties reproduce R's average-rank indexing, including truncation to integers.
+
+    The smoothing spline can swing below zero next to a sharp peak of the density, for
+    example if most p-values are tiny. R then divides by the negative density. Its next step,
+    which makes the values nondecreasing in p, replaces the negative ratio by the value of the
+    next smaller p-value, and so does this function. That fails if the density is negative at
+    the smallest p-values, where R returns a negative local FDR and thus a weight above 1.
+    There the local FDR is set to 0, which is R's value limited to the range from 0 to 1. The
+    other features keep R's values.
     """
     pvalues = np.asarray(pvalues, dtype=float)
     if len(pvalues) < 2 or not np.isfinite(pvalues).all():
@@ -106,10 +114,14 @@ def local_fdr(pvalues):
     p = np.clip(pvalues, 1e-8, 1 - 1e-8)
     x = special.ndtri(p)
     grid, density = _density(x)
-    smooth = _smooth_density(grid, density, x)
-    if np.any(smooth <= 0) or not np.isfinite(smooth).all():
-        raise ValueError("local-FDR density became nonpositive; data are numerically degenerate")
-    lfdr = np.minimum(pi0 * stats.norm.pdf(x) / smooth, 1)
+    fitted = _smooth_density(grid, density, x)
+    if not np.isfinite(fitted).all() or not (fitted > 0).any():
+        raise ValueError("the density of the p-values could not be estimated, so there is no "
+                         "local FDR; look for extreme or repeated values in the data")
+    # A zero stands for a negative ratio. The running maximum below replaces it.
+    lfdr = np.zeros(len(p))
+    np.divide(pi0 * stats.norm.pdf(x), fitted, out=lfdr, where=fitted > 0)
+    lfdr = np.minimum(lfdr, 1)
     ordered = np.maximum.accumulate(lfdr[np.argsort(p, kind="stable")])
     ranks = stats.rankdata(p, method="average").astype(int) - 1
     return ordered[ranks]

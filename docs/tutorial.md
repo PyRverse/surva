@@ -110,7 +110,7 @@ with 12 or 40 samples, 5.0 to 5.1% of the genes had p < 0.05
 ([false-positive study](false-positives.md)). In simulations with real effects and a hidden
 effect related to the groups, 9.4% of the unaffected genes did, in R too. With `n_iter=50` in
 place of 5 it was 5.2%, so compare both settings. With 96 samples and the same relation, more
-iterations did not reliably help, and Surva often stopped with an error. Two settings that agree
+iterations did not reliably help. Two settings that agree
 can both be wrong ([study with real effects](real-effects.md)).
 
 ## 5. Known batches

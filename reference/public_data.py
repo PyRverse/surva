@@ -14,17 +14,16 @@ import sys
 import time
 import warnings
 from pathlib import Path
-from unittest import mock
 
 import numpy as np
 import scipy
 from bladder import bh
 from combat_bladder import distances, unchanged
 from combatseq_compare import compare as compare_counts
+from combatseq_compare import edger_option
 
 import surva
-from surva import combat, combat_seq, estimate_n_sv, f_pvalues, sva, svaseq
-from surva._edger import nb
+from surva import combat, estimate_n_sv, f_pvalues, sva, svaseq
 
 LIMITS = {"projector": 1e-7, "pprob_gam": 1e-6, "pprob_b": 1e-6, "p_value": 1e-6,
           "p_value_same_surrogates": 1e-10}
@@ -155,17 +154,12 @@ def compare_combatseq(raw):
         if case["rows"] is not None:
             counts = counts[case["rows"]]
         options = {"full_mod": case["full_mod"], "shrink": case["shrink"],
-                   "shrink_disp": case["shrink"]}
+                   "shrink_disp": case["shrink"], **edger_option(raw.results["packages"])}
         group = None if case["kind"] == "no_group" else case["group"]
         inputs = counts, case["batch"], group
         corrected = raw.read(f"combatseq_{name}", len(case["batch"])).astype(np.int64)
         result = {"data": case["data"], "kind": case["kind"],
                   **compare_counts(inputs, options, case, corrected)}
-        if not result["passed"] and raw.results["packages"]["edgeR"] == "5.0.1":
-            # edgeR 5 corrected a constant that Surva keeps as in the pinned edgeR 4.10.7.
-            with mock.patch.object(nb, "_CUBIC", 2 / 3):
-                repeated = combat_seq(*inputs, **options)
-            result["different_cells_with_edgeR_5_constant"] = int(np.sum(repeated != corrected))
         results.append(result)
     return results
 

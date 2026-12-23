@@ -84,6 +84,7 @@ and `b_prior` are the variables inside `ComBat`, which R does not return.
 | `full_mod` | `full_mod` | Default `True`, as in R |
 | `shrink`, `shrink.disp` | `shrink`, `shrink_disp` | Default `False`, as in R |
 | `gene.subset.n` | `gene_subset_n` | Random genes are drawn with `seed`. The same seed gives other genes than in R |
+| none | `edger_4_10_7` | Default `False`. `True` repeats a [mistake](bioc-3.24.md#the-corrected-constant-in-edger-501) of edgeR 4.10.7, for comparisons with results of that version |
 | none | `return_fit` | Also returns the batch effects and dispersions |
 
 R prints progress messages; Surva does not.
@@ -91,10 +92,9 @@ R prints progress messages; Surva does not.
 ### Newer Bioconductor versions
 
 Surva is pinned to Bioconductor 3.23. Against [3.24](bioc-3.24.md) no call changed, and only
-ComBat-seq has new differences. They are small in most genes. In one simulated gene all corrected
-counts are about 4.5 times those of 3.24, because Surva keeps
-[a mistake](bioc-3.24.md#the-corrected-constant-in-edger-501) of the pinned edgeR. Surva warns
-about such genes.
+ComBat-seq has differences, all small. Its default follows edgeR 5.0.1 of Bioconductor 3.24 in
+[one constant](bioc-3.24.md#the-corrected-constant-in-edger-501) that was wrong in edgeR 4.10.7.
+`edger_4_10_7=True` gives the old value.
 
 ## Names
 
