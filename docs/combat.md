@@ -1,14 +1,27 @@
 # ComBat comparison
 
-This report applies the [protocol](combat-protocol.md) without deviation. The protocol,
-its limits and the first R outputs were committed before the Python code. `combat` is
-compared with `ComBat` from sva 3.60.0. [`combat-results.json`](combat-results.json) has
-every case, with versions, digests and timings.
+This report follows the [protocol](combat-protocol.md). `combat` is compared with `ComBat`
+from sva 3.60.0. [`combat-results.json`](combat-results.json) has every case, with versions,
+digests and timings.
+
+The protocol, its limits and the first R outputs were committed before the Python code. The
+limits were not chosen blindly: an earlier trial version had been compared with R on part of
+the bladderbatch data and agreed within 6.2e-14, so 1e-10 was known to be realistic. The
+simulated data has one variant more than the protocol lists, a missing value only in an
+unchanged feature. It was in the script committed with the protocol.
+
+After a review the input checks were extended and the comparison was run again with the final
+code against the same R outputs. No difference or result changed. The review also led to the
+checks of estimates and priors in this script, and to a [small case](support.md#combat) in
+which R returns `NaN` and Surva does not; that case is tested in `tests/test_combat.py`.
 
 ## Result
 
-All 166 cases passed every limit. The largest difference in a corrected value was
-1.3e-13 on the log2 scale; the limit is 1e-10.
+All 166 cases passed the limits that were checked for them. The largest difference in a
+corrected value was 1.3e-13 on the log2 scale; the limit is 1e-10. Corrected values, missing
+values and unchanged values were checked in every case, F tests in 11. Batch estimates were
+checked in only two simulated cases and priors in one of them. In the other cases an error
+there would show only through the corrected values.
 
 | Data | Cases | Largest difference | Largest change in R when samples are reordered |
 | --- | ---: | ---: | ---: |
@@ -37,8 +50,9 @@ reordered, as planned.
 
 - Missing values stayed in the same places. Features constant within a batch and samples
   of the reference batch were returned exactly.
-- For the simulated data the batch estimates and priors also agreed within 1e-10, for a
-  parametric and a non-parametric run.
+- In the two cases with recorded batch estimates, one parametric and one non-parametric,
+  the largest difference was 5.2e-14. The priors, recorded for the parametric case, differed
+  by at most 1.5e-14 of their value.
 - On the full matrix, F test p-values differed by at most 2.7e-13 and the calls at a
   false discovery rate of 0.05 were the same probe sets in all 11 cases with F tests.
 - The counts of p-values below 0.05 that the upstream tests publish were reproduced:
@@ -63,7 +77,7 @@ Measured on one shared, busy Linux machine with one thread. Timings vary.
 | --- | ---: | ---: |
 | 20,000 features by 200 samples, 4 batches, 1 covariate: time of 3 runs, twice | 0.4 to 0.7 s | 2.9 to 8.0 s |
 | Same: extra peak memory over 3 runs | 70 MB | 413 MB |
-| Non-parametric, 22,283 by 57, 5 batches: one run | 54 s | about 2.5 h |
+| Non-parametric, 22,283 by 57, 5 batches: three runs of Surva, one of sva | 50 to 54 s | about 2.5 h |
 
 The first two rows come from [`combat_speed.py`](../reference/combat_speed.py) on simulated
 data, where the largest difference from R was 7.1e-15. The slowest R run of each set is the
@@ -83,7 +97,7 @@ Rscript --vanilla reference/combat_bladder.R "$work/bladder.tar.gz" "$work/raw"
 python reference/combat_bladder.py "$work/raw" "$work/report"
 ```
 
-The last command exits 1 if any limit fails. `reference/combat.R` rewrites the test
+The last command exits 1 if any limit it checks fails. `reference/combat.R` rewrites the test
 fixture `tests/fixtures/combat.json`; use a disposable checkout.
 
 ## Limits of this evidence

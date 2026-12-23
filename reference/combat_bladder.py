@@ -4,7 +4,8 @@ Usage: python reference/combat_bladder.py <raw-directory> <new-directory>
 
 The raw directory is the output of reference/combat_bladder.R. Only aggregate metrics and
 probe identifiers are written, to <new-directory>/combat-results.json. Exits 1 if any limit
-in docs/combat-protocol.md fails.
+in docs/combat-protocol.md that is checked here fails. Batch estimates and priors are
+checked for the simulated cases in which combat.R records them, not for bladderbatch.
 """
 
 import hashlib
@@ -58,6 +59,20 @@ def unchanged(data, corrected, batch, ref):
     return bool(same), int(constant.sum())
 
 
+def estimate_distances(fit, estimates):
+    """Largest absolute difference in the estimates and relative difference in the priors."""
+    worst = {}  # A non-parametric fit has no recorded priors.
+    for k, expected in enumerate(estimates):
+        for name, value in expected.items():
+            actual = getattr(fit, name)[k]
+            if name.endswith(("_hat", "_star")):
+                key, change = "estimates_maximum", np.abs(actual[fit.adjusted] - value)
+            else:
+                key, change = "priors_maximum_relative", np.abs(actual - value) / np.abs(value)
+            worst[key] = max(worst.get(key, 0.0), float(np.max(change)))
+    return worst
+
+
 def simulated():
     reference = json.loads((ROOT / "tests/fixtures/combat.json").read_text())
     results = []
@@ -65,14 +80,21 @@ def simulated():
         dataset = reference["datasets"][case["dataset"]]
         data = np.array(dataset["data"], dtype=float)
         options = {key: case[key] for key in ("par_prior", "mean_only", "ref_batch")}
-        corrected = combat(data, dataset["batch"],
-                           reference["covariates"] if case["covariates"] else None, **options)
+        fit = combat(data, dataset["batch"],
+                     reference["covariates"] if case["covariates"] else None, **options,
+                     return_fit=True)
+        corrected = fit.corrected
         same, _ = unchanged(data, corrected, np.array(dataset["batch"]), case["ref_batch"])
         metrics = distances(corrected, np.array(case["corrected"], dtype=float),
                             np.array(case["reorder_change"]))
         gaps = np.array_equal(np.isnan(corrected), np.isnan(data))
+        passed = metrics["maximum"] <= LIMIT and same and gaps
+        if case["estimates"]:
+            extra = estimate_distances(fit, case["estimates"])
+            passed = passed and all(value <= LIMIT for value in extra.values())
+            metrics |= extra
         results.append({"dataset": case["dataset"], **options, "covariates": case["covariates"],
-                        **metrics, "passed": metrics["maximum"] <= LIMIT and same and gaps})
+                        **metrics, "passed": passed})
     return results
 
 
