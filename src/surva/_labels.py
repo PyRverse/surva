@@ -92,24 +92,35 @@ def _match(value, reference, name, reference_name, kind):
     return value if order is None else value.iloc[order]
 
 
+def _match_or_agree(data, first, second, first_name, second_name):
+    """Match two sample tables to the columns of ``data``, or to each other if it has none."""
+    samples = _labels(data, "columns")
+    if samples is not None:
+        first = _match(first, samples, first_name, "data", "sample")
+        second = _match(second, samples, second_name, "data", "sample")
+        return first, second
+    # Unlabelled data cannot say which of two orders is right, so do not choose one.
+    left, right = _labels(first, "index"), _labels(second, "index")
+    if left is not None and right is not None:
+        if _order(right, left, second_name, first_name, "sample") is not None:
+            raise ValueError(
+                f"{first_name} and {second_name} list the same samples in a different order, "
+                "and data has no sample labels to decide which order is right"
+            )
+    return first, second
+
+
 def align(data, model, null_model=None, controls=None):
     """Return the designs and controls in the sample and feature order of ``data``.
 
     Labels are compared only between labelled inputs. Everything else stays positional,
     and inputs that are already in order are returned unchanged.
     """
-    samples = _labels(data, "columns")
-    if samples is not None:
-        model = _match(model, samples, "model", "data", "sample")
-        null_model = _match(null_model, samples, "null_model", "data", "sample")
-    else:
-        # Unlabelled data cannot say which of two orders is right, so do not choose one.
-        full, null = _labels(model, "index"), _labels(null_model, "index")
-        if full is not None and null is not None:
-            if _order(null, full, "null_model", "model", "sample") is not None:
-                raise ValueError(
-                    "model and null_model list the same samples in a different order, and data "
-                    "has no sample labels to decide which order is right"
-                )
+    model, null_model = _match_or_agree(data, model, null_model, "model", "null_model")
     controls = _match(controls, _labels(data, "index"), "controls", "data", "feature")
     return model, null_model, controls
+
+
+def align_batch(data, batch, model=None):
+    """Return the batch labels and the design in the sample order of ``data``, as :func:`align`."""
+    return _match_or_agree(data, batch, model, "batch", "model")
