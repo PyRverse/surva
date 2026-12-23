@@ -74,4 +74,5 @@ Only the [ComBat comparison](combat.md) includes the third.
 
 Matching R is not evidence of error control. A faithful port repeats the errors of
 the original, including any false positives in small studies. That needs separate
-simulations with a known answer. None has been done for Surva.
+simulations with a known answer. The [false-positive study](false-positives.md) is the first
+for Surva and covers only data without any group difference.
