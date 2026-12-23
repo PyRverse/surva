@@ -10,6 +10,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy import linalg, stats
 
+from ._labels import align
 from ._numerics import local_fdr
 
 
@@ -19,6 +20,8 @@ class SVAResult:
 
     ``sv`` columns are orthonormal. Their signs are arbitrary; a rotated basis
     describes the same surrogate subspace. Append them to the downstream model.
+    Rows of ``sv`` follow the samples of ``data`` and the probabilities follow its
+    features, also when a labelled design or labelled controls came in another order.
     """
 
     sv: np.ndarray
@@ -110,7 +113,10 @@ def f_pvalues(data, model, null_model):
 
     Both designs must be full rank, nested, and leave residual degrees of
     freedom. The null must contain an intercept. Constant features are rejected.
+    Labelled designs are matched to labelled data as in :func:`sva`. The p-values
+    are an array in the feature order of ``data``.
     """
+    model, null_model, _ = align(data, model, null_model)
     data = _matrix(data, "data")
     model, null = _models(data, model, null_model)
     if np.any(np.ptp(data, axis=1) == 0):
@@ -127,7 +133,10 @@ def estimate_n_sv(data, model, *, n_permutations=20, seed=0, permutations=None):
     RNG. For cross-language comparisons supply integer ``permutations`` with
     shape (replicates, features, samples), each final axis a permutation of
     ``range(n_samples)``. The supplied schedule determines the replicate count.
+    Its indices are sample positions in ``data``. A labelled ``model`` is matched to
+    labelled ``data`` as in :func:`sva`.
     """
+    model, _, _ = align(data, model)
     data = _matrix(data, "data")
     model = _design(model, data.shape[1], "model")
     m, n = data.shape
@@ -181,9 +190,18 @@ def sva(data, model, null_model=None, *, n_sv=None, method="irw", controls=None,
     selection supply a row-wise schedule as in :func:`estimate_n_sv`. Its
     length overrides ``n_permutations`` and it takes precedence over ``seed``.
 
+    If ``data`` and a design are both pandas DataFrames, the rows of the design are
+    matched by name to the columns of ``data``. A ``controls`` Series is matched to its
+    rows. A different order is corrected; different, duplicate or missing labels raise
+    ``ValueError``, and so do default integer labels (0, 1, 2, ...) next to names or
+    next to the same integers in another order. Plain arrays are positional. Two
+    labelled designs must agree even if ``data`` is an array. Results are arrays in the
+    order of ``data``.
+
     No covariates are removed from the input matrix. Include the returned
     sample covariates in a downstream model appropriate to the assay.
     """
+    model, null_model, controls = align(data, model, null_model, controls)
     data = _matrix(data, "data")
     model, null = _models(data, model, null_model)
     if method not in ("irw", "supervised"):
@@ -243,16 +261,17 @@ def sva(data, model, null_model=None, *, n_sv=None, method="irw", controls=None,
     return SVAResult(vectors, pprob_gam, pprob_b, n_sv, method, n_iter)
 
 
-def svaseq(data, model, null_model=None, *, constant=1.0, **kwargs):
+def svaseq(data, model, null_model=None, *, constant=1.0, controls=None, **kwargs):
     """Run SVA on ``log(data + constant)`` for a nonnegative assay matrix.
 
     This is the upstream moderated-log svaseq transform; it does not perform
     library-size normalization or count-model fitting. ``constant`` must be
-    positive. All SVA options are passed to :func:`sva`.
+    positive. All SVA options are passed to :func:`sva`. Labels are matched as there.
     """
+    model, null_model, controls = align(data, model, null_model, controls)
     data = _matrix(data, "data")
     if np.any(data < 0):
         raise ValueError("svaseq requires nonnegative data")
     if not np.isscalar(constant) or not np.isfinite(constant) or constant <= 0:
         raise ValueError("constant must be finite and positive")
-    return sva(np.log(data + constant), model, null_model, **kwargs)
+    return sva(np.log(data + constant), model, null_model, controls=controls, **kwargs)

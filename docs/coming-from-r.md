@@ -1,0 +1,98 @@
+# Coming from R
+
+This page is for users of the Bioconductor package sva. It lists all 17 functions
+exported by sva 3.60.0; sva 3.62.1 exports the same ones. Surva is an independent
+port and covers only part of the package.
+
+- **supported**: does the same job; agreement with R has been checked on the
+  [recorded comparisons](validation.md).
+- **different**: the job can be done, but the call or the result differs.
+- **partial**: some options are missing.
+- **missing**: not available.
+
+| R function | Python | Status | Notes |
+| --- | --- | --- | --- |
+| `sva` | `sva` | partial | `irw` and `supervised` only. No `two-step`, `vfilter` or `numSVmethod="leek"` |
+| `svaseq` | `svaseq` | partial | As `sva`, on `log(data + constant)` |
+| `num.sv` | `estimate_n_sv` | partial | `method="be"` only, no `vfilter`; returns the statistics as well as the number |
+| `f.pvalue` | `f_pvalues` | supported | Constant features raise an error |
+| `irwsva.build` | `sva(..., n_sv=k)` | supported | `B` is `n_iter` |
+| `ssva` | `sva(..., controls=c, n_sv=k)` | supported | |
+| `empirical.controls` | `sva(..., n_sv=k).pprob_gam` | different | No function of its own. Use `svaseq` for `type="counts"`. R ignores the `mod0` and `B` you pass; Surva uses them |
+| `fstats` | none | missing | `f_pvalues` returns p-values only |
+| `ComBat` | none | missing | Planned next |
+| `ComBat_seq` | none | missing | Planned after ComBat |
+| `fsva` | none | missing | |
+| `psva` | none | missing | |
+| `qsva` | none | missing | |
+| `read.degradation.matrix` | none | missing | |
+| `sva_network` | none | missing | |
+| `sva.check` | none | missing | |
+| `twostepsva.build` | none | missing | |
+
+## Arguments and defaults
+
+| R | Python | Difference |
+| --- | --- | --- |
+| `dat` | `data` | Features in rows and samples in columns, as in R |
+| `mod`, `mod0` | `model`, `null_model` | Numeric matrices; there are no formulas. By default the null is the first model column, as in R |
+| `n.sv` | `n_sv` | Estimated when omitted, as in R |
+| `B` in `sva`, `svaseq` | `n_iter` | Default 5 in both |
+| `B` in `num.sv` | `n_permutations` | Default 20 in both. It can also be set in `sva` and `svaseq` |
+| `seed` in `num.sv` | `seed` | Python uses 0 unless told otherwise. The same seed gives different permutations in R and Python; pass `permutations` to share them |
+| `controls` | `controls` | The same probabilities from 0 to 1. Both tools switch to supervised SVA |
+| `constant` | `constant` | Default 1 in both |
+
+## Names
+
+R's sva does not compare the column names of `dat` with the row names of `mod`.
+Surva does when both are pandas DataFrames. **This is new after version 0.1.0rc2.** In
+0.1.0rc2 tables are read by position too, so align them yourself first, for example with
+`model = model.loc[data.columns]`.
+
+- The rows of `model` and `null_model` are matched to the columns of `data`, and a
+  `controls` Series to its rows. A different order is corrected.
+- Names that differ, repeat or are missing raise an error that shows the first few.
+- A design with the default index 0, 1, 2, ... next to named samples also raises an
+  error, because its order cannot be checked. If the rows are in the order of the
+  columns, write `model.index = data.columns`. The same applies if one table has the
+  labels 0, 1, 2, ... and the other has the same integers in another order.
+- Two labelled designs must agree with each other even if `data` is a plain array.
+- A labelled table next to a plain array is read by position. So are plain arrays.
+- Results are plain arrays in the order of `data`. To label them, use
+  `pd.DataFrame(fit.sv, index=data.columns)` or
+  `pd.Series(fit.pprob_gam, index=data.index)`.
+
+## Outputs
+
+- `sva` returns an object, so `svobj$sv` becomes `fit.sv`, and `pprob.gam`,
+  `pprob.b` and `n.sv` become `pprob_gam`, `pprob_b` and `n_sv`.
+- The sign of a surrogate is arbitrary in both tools. Compare the space they span.
+- With zero surrogates `fit.sv` has shape `(samples, 0)`. R's `svaseq` returns the
+  single number 0 there.
+- Surva raises errors for some input that R accepts, such as constant features or a
+  null model without an intercept.
+
+The [support page](support.md#deliberate-differences-and-numerical-choices) has the
+full list of deliberate differences.
+
+## Other Python tools
+
+We looked at these in December 2026. Versions and behaviour can change.
+
+| Need | Tool | What we found |
+| --- | --- | --- |
+| ComBat | [InMoose](https://inmoose.readthedocs.io/en/latest/) 0.9.1 | Differs from R on bladderbatch by up to 0.28 log2 units without a covariate, 0.30 with one and 0.56 with batches of 2 to 4 samples. Dividing variances by n instead of n - 1 explains the first of these |
+| ComBat | [Scanpy](https://scanpy.readthedocs.io/) 1.13.1 | Within 6.2e-5 of R in one comparison and 5e-4 in another. Parametric only; no reference batch or mean-only option. Version 1.13.1 needs Python 3.13 or newer. The older 1.11.5 gave badly wrong values with a categorical covariate |
+| ComBat | neuroCombat 0.2.12 | Within 1.6e-8 of R on batches of ordinary size. Released in 2021; its reference batch option fails with current NumPy |
+| ComBat, ComBat-seq | combatlearn 2.4.0 | Not run by us |
+| ComBat-seq | InMoose 0.9.1 | Same counts as R without a group. With a group, from no differences to 2.5% of counts, depending on the data |
+| Surrogate variables | pylimma 0.3.0 | Has limma's `wsva`, a related but simpler method than sva |
+
+All three ComBat tools we ran also change features that are constant within a batch,
+which R leaves alone. In the test with very small batches this moved a few features by
+up to 0.45, while Scanpy and neuroCombat agreed with R within 1.9e-4 on all others.
+These were exploratory comparisons and are not archived in this repository. A few small
+GitHub projects cover parts of SVA or use other algorithms; see [existing Python
+work](provenance.md#existing-python-work). We found no other usable Python version of
+sva's iteratively reweighted method, which does not prove that there is none.
