@@ -124,6 +124,9 @@ def _covariate_columns(covariates, n):
         raise ValueError(f"covariates has missing values at sample positions "
                          f"{_show(np.flatnonzero(np.isnan(values).any(axis=1)).tolist())}")
     kept = np.flatnonzero(~np.all(values == 1, axis=0))
+    constant = [names[j] for j in kept if np.ptp(values[:, j]) == 0]
+    if constant:
+        raise ValueError(f"covariates that are the same in all samples: {', '.join(constant)}")
     return values[:, kept], [names[j] for j in kept]
 
 
