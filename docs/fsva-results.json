@@ -1,0 +1,73 @@
+{
+  "python": "3.14.5",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "R": "4.6.1",
+  "sva": "3.60.0",
+  "limits": {
+    "shared": 1e-10,
+    "own": 1e-06
+  },
+  "cases": [
+    {
+      "n_sv": 1,
+      "method": "fast",
+      "shared_corrected": 3.552713678800501e-15,
+      "shared_new": 1.5987211554602254e-14,
+      "shared_new_sv": 1.582067810090848e-15,
+      "own_corrected": 1.014033301771633e-10,
+      "own_new": 1.0307310560619953e-10,
+      "passed": true
+    },
+    {
+      "n_sv": 1,
+      "method": "exact",
+      "shared_corrected": 3.552713678800501e-15,
+      "shared_new": 3.197442310920451e-14,
+      "shared_new_sv": 2.8935187579293142e-15,
+      "own_corrected": 1.014033301771633e-10,
+      "own_new": 8.36788416336276e-11,
+      "passed": true
+    },
+    {
+      "n_sv": 2,
+      "method": "fast",
+      "shared_corrected": 1.7763568394002505e-14,
+      "shared_new": 1.5987211554602254e-14,
+      "shared_new_sv": 8.604228440844963e-16,
+      "own_corrected": 2.3138824190027663e-11,
+      "own_new": 2.206235194535111e-11,
+      "passed": true
+    },
+    {
+      "n_sv": 2,
+      "method": "exact",
+      "shared_corrected": 1.7763568394002505e-14,
+      "shared_new": 1.4210854715202004e-14,
+      "shared_new_sv": 1.7208456881689926e-15,
+      "own_corrected": 2.3138824190027663e-11,
+      "own_new": 2.4993340730361524e-11,
+      "passed": true
+    },
+    {
+      "n_sv": 3,
+      "method": "fast",
+      "shared_corrected": 1.2434497875801753e-14,
+      "shared_new": 1.9539925233402755e-14,
+      "shared_new_sv": 1.304512053934559e-15,
+      "own_corrected": 2.836628709701472e-10,
+      "own_new": 2.007016774996373e-10,
+      "passed": true
+    },
+    {
+      "n_sv": 3,
+      "method": "exact",
+      "shared_corrected": 1.2434497875801753e-14,
+      "shared_new": 1.0658141036401503e-14,
+      "shared_new_sv": 5.898059818321144e-16,
+      "own_corrected": 2.836628709701472e-10,
+      "own_new": 1.7033041643799152e-10,
+      "passed": true
+    }
+  ]
+}
