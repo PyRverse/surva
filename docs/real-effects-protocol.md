@@ -98,3 +98,34 @@ iterations do harm there.
 The trial showed two more things. With 96 samples the rates were far above 5% in both tools, and
 there Surva sometimes stops with "local-FDR density became nonpositive" where R returns a
 result. Such data sets are counted and listed.
+
+## Second addition: 96 samples without or with a weaker relation
+
+Added on 2026-12-23, after the results of the runs above were known. A review of the report found
+two gaps. The study had no case with 96 samples and a hidden factor *unrelated* to the groups, and
+it did not say which test fails when Surva stops. The review tried this on some data sets of its
+own: the rates were near 5%, and Surva sometimes stopped there too. The run here repeats that in the
+open, so it is a check and not a blind test.
+
+[`reference/real_effects_96.py`](../reference/real_effects_96.py), two groups of 48:
+
+| Scenario | Features | Correlation | Effect of the 20% |
+| --- | ---: | ---: | ---: |
+| `unrelated` | 200 | 0 | 1.5 |
+| `unrelated_no_effect` | 200 | 0 | 0 |
+| `unrelated_more_features` | 2000 | 0 | 1.5 |
+| `weakly_related` | 200 | 0.2 | 1.5 |
+| `more_related` | 200 | 0.4 | 1.5 |
+| `more_samples`, as above | 200 | 0.6 | 1.5 |
+
+400 data sets per scenario (`i` from 0; the scenarios continue the numbering, with `j` from 9),
+with 5 and with 50 iterations. The first 100 are analysed in R as before, with the same limits.
+Reported:
+
+- the rate, by the same rule for *inflated*;
+- how often Surva stops, and whether the failing density belongs to the test of the group or to
+  the test of the surrogates;
+- the rate in R on the data sets where Surva stops;
+- where both numbers of iterations give a result: how often the rate with 50 is above 30%, and in
+  how many of these the two rates are within 5 percentage points. This shows whether agreement
+  between the two settings is a sign that they are right.
