@@ -72,7 +72,9 @@ largest of these differences from 3.7e-4 to 1.1e-5 and left the other five above
 iterations. The cross-product is built from 2,048 features at a time, and the F tests use the
 same blocks. If the smallest eigenvalue needed is below 1e-6 of the largest, the
 cross-product is not accurate enough, and the full decomposition is used as before. The
-dimension estimate removes the model from the cross-product and not from the shuffled data.
+dimension estimate removes the model from the cross-product and not from the shuffled data,
+with the same rule for small eigenvalues. It then needs as much time and memory as before, for
+example if one feature varies a thousand times more than all others.
 It draws the same random numbers, so a seed gives the same answer as before.
 
 20,000 features by 100 samples, processor time, best and worst of three runs:
@@ -109,6 +111,16 @@ The first line includes p-values of F tests that use each version's own surrogat
 script gives them the limit of the projection matrix, since they change with it. The
 protocol did not say this. The largest value in that line is one of them, so under the
 stricter limit of 1e-12 for F tests these would have failed.
+
+## A later correction
+
+After a review the F test and the dimension estimate were changed once more: the units of
+the design columns no longer affect rounding, small eigenvalues in the dimension estimate lead
+to the full decomposition, and a feature that the null model explains completely gets p = 1.
+All comparisons on this page were run again with this code. Every pass and failure stayed the
+same, and the values moved only in digits that are not shown, apart from `f_pvalues` in the
+table above (now 8.6e-14). On a busier machine `sva` took 0.50 to 0.61 seconds and
+`estimate_n_sv` 1.83 to 2.47, with the same extra memory.
 
 ## Repeat it
 

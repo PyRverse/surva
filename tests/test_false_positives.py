@@ -65,3 +65,9 @@ def test_archived_results_and_failures_are_retained():
     assert found == [("small_none", 2), ("small_none", 6), ("small_none", 12),
                      ("small_none", 15), ("small_none", 33), ("moderate_none", 32),
                      ("moderate_none", 46)]
+
+
+def test_rerun_after_the_correction_keeps_the_two_remaining_failures():
+    rerun = json.loads((ROOT / "docs/false-positives-rerun.json").read_text())
+    found = [(p["scenario"], p["data_set"]) for p in rerun["R_subset"]["problems"]]
+    assert found == [("small_none", 15), ("moderate_none", 32)]

@@ -21,6 +21,9 @@
 - `sva` is about 6 times faster and `estimate_n_sv` about 2.7 times at 20,000 features by 100
   samples, with less memory. Results agree with the slower code within 1e-10 for the space of
   the surrogates, and a seed gives the same number of surrogates.
+- F tests give p = 1 to a feature that the null model explains up to rounding, for example
+  one that a surrogate copies. Before, its p-value was random and could make a fit depend on
+  the order of the samples.
 - Text and categories in `model` or `null_model` raise an error in every function. Before,
   labels such as "1", "2" and "3" were read as numbers without a message.
 - New: a [tutorial](docs/tutorial.md) and a [false-positive study](docs/false-positives.md).

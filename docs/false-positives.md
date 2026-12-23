@@ -2,7 +2,8 @@
 
 Results of 2026-12-23 under the [protocol](false-positives-protocol.md), which was committed
 before the simulations were run. [`false-positives-results.json`](false-positives-results.json)
-has every number. A trial of the script with 4 data sets per scenario only checked that it
+has every number of that first run; two later checks have files of their own, named
+[below](#comparison-with-r). A trial of the script with 4 data sets per scenario only checked that it
 ran. Python 3.14.5, NumPy 2.5.5, SciPy 1.18.1; R 4.6.1 with sva 3.60.0.
 
 ## In short
@@ -16,7 +17,7 @@ ran. Python 3.14.5, NumPy 2.5.5, SciPy 1.18.1; R 4.6.1 with sva 3.60.0.
   repository did find too many false positives with surrogates in the model: 7.9% in place of
   5% ([stress study](stress.md), "partial"). See [below](#why-an-earlier-study-was-worse).
 - With one surrogate forced on data that has no hidden effect, 7 of 300 comparisons with R
-  failed. See [the comparison](#comparison-with-r).
+  failed. After a correction 2 still fail. See [the comparison](#comparison-with-r).
 
 ## Rates
 
@@ -99,22 +100,42 @@ The first 50 data sets of every scenario, 300 in all, were also analysed in R.
 
 The seven are six data sets with a difference (`small_none` 2, 6, 12 and 33, `moderate_none`
 32 and 46) and one in which Surva stopped and R did not (`small_none` 15). None has a hidden
-batch, so there is nothing to find. A check after the run showed the cause:
+batch, so there is nothing to find. These are failures under the protocol and stay listed.
 
-- In each of the six, exactly one feature differs by more than 1e-6. The iterations gave it
-  by far the largest weight, and the surrogate became a copy of it. When that feature is tested
-  with the surrogate in the model, almost nothing is left of it, and its p-value comes from
+In each of the six, exactly one feature differs by more than 1e-6. The iterations gave it by
+far the largest weight, and the surrogate became nearly or exactly a copy of it. After the run
+both tools fitted the seven data sets again in 20 other sample orders, to see which values are
+stable ([`false-positives-orders.json`](false-positives-orders.json)). There are four causes:
+
+- **`small_none` 2, 6, 12 and 33: an exact copy.** With the surrogate in the model nothing but
+  rounding is left of the feature, so its p-value has no defined value. Surva returned
+  anything from 0.02 to 0.98, depending on the order. R mostly returned 1, but in 12 and 33
+  also values near 0.002.
+- **`moderate_none` 46: a weakness of Surva.** The final p-value is well defined, and R gave
+  0.2347304 in every order. Surva gave 0.2347 to 0.2584. Its surrogate was an exact copy in the
+  last iteration, the random p-value of that moment entered the weights, and so the final
+  surrogate depended on the order.
+- **`moderate_none` 32: rounding in R.** Surva gave the same value in every order, within
+  1e-12. R's values were spread over 5e-6.
+- **`small_none` 15: too little is left.** Surva reports that the weights leave no surrogate.
+  R returns one, but its p-values changed by up to 0.91 with the order.
+
+### After a correction
+
+Surva now gives p = 1 to a feature that the null model explains up to rounding, because nothing
+is left to test. This was decided after seeing the failures and R's values, so the agreement
+below is a check of the fix and not a new independent test. The whole study was then run
+again with the same data and limits
+([`false-positives-rerun.json`](false-positives-rerun.json)):
+
+- With one surrogate, 2 of the 300 data sets still break the limits, not 7: `moderate_none` 32
+  (1.6e-6, rounding in R) and `small_none` 15 (Surva stops). In the other five the tools now
+  agree, but in 12 and 33 only because R happens to return 1 in the original order.
+- Nothing changed for the other analyses, and no rate in the tables above changed after
   rounding.
-- When the samples were put in 20 other orders, R's own p-value for this feature changed by
-  0.82 or more in data sets 2, 12 and 33 and by 6e-6 in 32. In 6 and 46 R gave the same value
-  every time and Surva did not.
-- In data set 15 Surva reports that too little is left to compute a surrogate. R returns one,
-  but its p-values changed by up to 0.90 when the samples were reordered.
 
-The code before the changes of this date behaves in the same way. These are failures under
-the protocol and stay listed as such. **In practice: do not force a surrogate when the
-estimate is zero, and do not trust the p-value of a feature that a surrogate copies.** Surva
-does not warn about it yet.
+**In practice: do not force a surrogate when the estimate is zero, and do not interpret the
+p-value of a feature that a surrogate copies.** Surva does not warn about a copy.
 
 The rates of both tools were the same wherever both gave a result with the same number of
 surrogates, apart from these data sets. With its own permutations R chose the same number as
@@ -147,6 +168,9 @@ statistician has reviewed the study.
 
 ```sh
 python reference/false_positives.py <new-file.json>
+python reference/false_positives_orders.py <new-file.json>
 ```
 
-It exits with status 1 because of the seven data sets above.
+The first exits with status 1 because of the two data sets that still differ. The second
+repeats the check in other sample orders; it takes `PYTHONPATH=<older source>` to run an
+earlier version.

@@ -1,0 +1,231 @@
+{
+ "R": "4.6.1",
+ "sva": "3.60.0",
+ "other_orders": 20,
+ "before_correction": [
+  {
+   "scenario": "small_none",
+   "data_set": 2,
+   "feature": 916,
+   "left_over": 2.2159394477712034e-16,
+   "surva": {
+    "in_original_order": 0.28500529953931486,
+    "lowest": 0.015519971301234503,
+    "highest": 0.9675571973407779
+   },
+   "R": {
+    "in_original_order": 1.0,
+    "lowest": 1.0,
+    "highest": 1.0
+   },
+   "largest_difference_of_other_features": 6.215028491851626e-13
+  },
+  {
+   "scenario": "small_none",
+   "data_set": 6,
+   "feature": 443,
+   "left_over": 2.6890862868691693e-16,
+   "surva": {
+    "in_original_order": 0.9463970615348634,
+    "lowest": 0.06023482019431692,
+    "highest": 0.9463970615348634
+   },
+   "R": {
+    "in_original_order": 1.0,
+    "lowest": 1.0,
+    "highest": 1.0
+   },
+   "largest_difference_of_other_features": 1.2703171847761041e-12
+  },
+  {
+   "scenario": "small_none",
+   "data_set": 12,
+   "feature": 240,
+   "left_over": 3.4323286149039184e-16,
+   "surva": {
+    "in_original_order": 0.7367023820261782,
+    "lowest": 0.07833904230760846,
+    "highest": 0.9369513167101053
+   },
+   "R": {
+    "in_original_order": 1.0,
+    "lowest": 0.001803440426693781,
+    "highest": 1.0
+   },
+   "largest_difference_of_other_features": 7.086886633089762e-12
+  },
+  {
+   "scenario": "small_none",
+   "data_set": 15,
+   "surva": [
+    "posterior weights support fewer surrogate directions than n_sv"
+   ],
+   "surva_errors": 21,
+   "R_largest_change": 0.9100956782988397
+  },
+  {
+   "scenario": "small_none",
+   "data_set": 33,
+   "feature": 182,
+   "left_over": 2.859111822600571e-16,
+   "surva": {
+    "in_original_order": 0.5118415090463992,
+    "lowest": 0.12878357460568435,
+    "highest": 0.9750105346923862
+   },
+   "R": {
+    "in_original_order": 1.0,
+    "lowest": 0.0020260077120444198,
+    "highest": 1.0
+   },
+   "largest_difference_of_other_features": 3.1542546352625322e-12
+  },
+  {
+   "scenario": "moderate_none",
+   "data_set": 32,
+   "feature": 36,
+   "left_over": 0.0025771216280230905,
+   "surva": {
+    "in_original_order": 0.6898654087615078,
+    "lowest": 0.6898654087611028,
+    "highest": 0.6898654087620114
+   },
+   "R": {
+    "in_original_order": 0.6898670461448154,
+    "lowest": 0.6898636031492633,
+    "highest": 0.6898690249225898
+   },
+   "largest_difference_of_other_features": 6.731224133638136e-09
+  },
+  {
+   "scenario": "moderate_none",
+   "data_set": 46,
+   "feature": 210,
+   "left_over": 8.082895408536154e-05,
+   "surva": {
+    "in_original_order": 0.23646357983524335,
+    "lowest": 0.23469924297539269,
+    "highest": 0.2584236709415684
+   },
+   "R": {
+    "in_original_order": 0.23473043514475167,
+    "lowest": 0.23473043512373604,
+    "highest": 0.2347304352114581
+   },
+   "largest_difference_of_other_features": 2.3902963475208594e-07
+  }
+ ],
+ "after_correction": [
+  {
+   "scenario": "small_none",
+   "data_set": 2,
+   "feature": 916,
+   "left_over": 2.2159394477712034e-16,
+   "surva": {
+    "in_original_order": 1.0,
+    "lowest": 1.0,
+    "highest": 1.0
+   },
+   "R": {
+    "in_original_order": 1.0,
+    "lowest": 1.0,
+    "highest": 1.0
+   },
+   "largest_difference_of_other_features": 6.217248937900877e-13
+  },
+  {
+   "scenario": "small_none",
+   "data_set": 6,
+   "feature": 443,
+   "left_over": 6.817766240781049e-16,
+   "surva": {
+    "in_original_order": 1.0,
+    "lowest": 1.0,
+    "highest": 1.0
+   },
+   "R": {
+    "in_original_order": 1.0,
+    "lowest": 1.0,
+    "highest": 1.0
+   },
+   "largest_difference_of_other_features": 1.2704282070785666e-12
+  },
+  {
+   "scenario": "small_none",
+   "data_set": 12,
+   "feature": 240,
+   "left_over": 3.4323286149039184e-16,
+   "surva": {
+    "in_original_order": 1.0,
+    "lowest": 1.0,
+    "highest": 1.0
+   },
+   "R": {
+    "in_original_order": 1.0,
+    "lowest": 0.001803440426693781,
+    "highest": 1.0
+   },
+   "largest_difference_of_other_features": 7.086886633089762e-12
+  },
+  {
+   "scenario": "small_none",
+   "data_set": 15,
+   "surva": [
+    "posterior weights support fewer surrogate directions than n_sv"
+   ],
+   "surva_errors": 21,
+   "R_largest_change": 0.9100956782988397
+  },
+  {
+   "scenario": "small_none",
+   "data_set": 33,
+   "feature": 182,
+   "left_over": 2.859111822600571e-16,
+   "surva": {
+    "in_original_order": 1.0,
+    "lowest": 1.0,
+    "highest": 1.0
+   },
+   "R": {
+    "in_original_order": 1.0,
+    "lowest": 0.0020260077120444198,
+    "highest": 1.0
+   },
+   "largest_difference_of_other_features": 3.1540325906576072e-12
+  },
+  {
+   "scenario": "moderate_none",
+   "data_set": 32,
+   "feature": 36,
+   "left_over": 0.002577121628022915,
+   "surva": {
+    "in_original_order": 0.6898654087614282,
+    "lowest": 0.6898654087610514,
+    "highest": 0.6898654087617766
+   },
+   "R": {
+    "in_original_order": 0.6898670461448154,
+    "lowest": 0.6898636031492633,
+    "highest": 0.6898690249225898
+   },
+   "largest_difference_of_other_features": 6.731224799771951e-09
+  },
+  {
+   "scenario": "moderate_none",
+   "data_set": 46,
+   "feature": 210,
+   "left_over": 8.009101687461737e-05,
+   "surva": {
+    "in_original_order": 0.2347304254810112,
+    "lowest": 0.2347304254750524,
+    "highest": 0.23473042548178158
+   },
+   "R": {
+    "in_original_order": 0.23473043514475167,
+    "lowest": 0.23473043512373604,
+    "highest": 0.2347304352114581
+   },
+   "largest_difference_of_other_features": 8.281708652191355e-12
+  }
+ ]
+}

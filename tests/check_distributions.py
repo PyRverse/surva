@@ -97,6 +97,10 @@ def expected_files(wheel: bool) -> dict[str, Path | None]:
         "reference/false_positives.R",
         "reference/false_positives.py",
         "docs/false-positives-results.json",
+        "docs/false-positives-rerun.json",
+        "docs/false-positives-orders.json",
+        "reference/false_positives_orders.R",
+        "reference/false_positives_orders.py",
     }
     automatic = json.loads((ROOT / "docs/automatic-results.json").read_text())
     combat = json.loads((ROOT / "docs/combat-results.json").read_text())

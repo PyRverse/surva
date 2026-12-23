@@ -157,10 +157,10 @@ the estimates and prior parameters of each batch.
 ## Deliberate differences and numerical choices
 
 1. QR residual projection and SVD replace normal-equation inversion and covariance
-   eigendecomposition in 0.1.0rc2. Since then the fits use the eigenvectors of the
-   samples x samples cross-product, as R does, unless it is too inaccurate; then the
-   decomposition of the data itself is used. See [speed](speed.md). Well-conditioned reference fixtures agree within recorded
-   tolerances. With nearly repeated singular values at the requested dimension,
+   eigendecomposition in 0.1.0rc2. Since then the fits and the dimension estimate use the
+   samples x samples cross-product, unless it is too inaccurate; then the decomposition of
+   the data itself is used. R uses the cross-product in its fits. See [speed](speed.md).
+   Well-conditioned reference fixtures agree within recorded tolerances. With nearly repeated singular values at the requested dimension,
    individual directions are not identifiable and can differ from sva. See the
    [stress study](stress.md#spectrum-cases-nearly-repeated-values-and-mixed-weights).
 2. The local-FDR density grid follows R's post-4.4 coordinate convention. SciPy
@@ -179,7 +179,8 @@ the estimates and prior parameters of each batch.
    `svaseq` uses a different zero case. Surva's default random seed is 0; R's RNG
    defaults and sequence are not emulated.
 6. The F test squares the difference of the two residuals. R subtracts two sums of
-   squares, which loses accuracy for tied features. See the [tie study](ties.md).
+   squares, which loses accuracy for tied features. See the [tie study](ties.md). If the null
+   model explains a feature up to rounding, p is 1. R returns a rounding result, often also 1.
 7. Labelled tables are matched by name, see [Labels](#labels). R does not compare names.
    Pass plain arrays to get R's reading by position.
 8. For supervised SVA with zero surrogates, Surva returns the supplied controls as
@@ -194,10 +195,13 @@ the estimates and prior parameters of each batch.
 ## Known limitations
 
 - **A surrogate can become a copy of one feature.** This happened when one surrogate was
-  forced on data without a hidden effect. The p-value of that feature, tested with the
-  surrogate in the model, is then only rounding and can differ from R by any amount: 7 of 300
-  such [comparisons](false-positives.md#comparison-with-r) failed. Surva does not warn about
-  it. Do not fit surrogates when the estimated number is zero.
+  forced on data without a hidden effect, and 7 of 300 such
+  [comparisons](false-positives.md#comparison-with-r) with R failed: four because nothing but
+  rounding was left of the copied feature, one because this made Surva's surrogate depend on
+  the sample order, one because of rounding in R, and one because Surva stops where R returns
+  an unstable result. Surva now gives such a feature p = 1, which resolved the first five. The
+  other two remain. Surva does not warn about a copy. Do not fit surrogates when the estimated
+  number is zero.
 - **Tests with surrogates in the model can give too many false positives**, because the
   surrogates come from the same data. The [false-positive study](false-positives.md) found
   rates close to nominal in data without any group effect, but the [stress study](stress.md)
