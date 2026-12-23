@@ -34,7 +34,7 @@ def test_tutorial_runs_as_written(tmp_path):
     pytest.importorskip("pandas")
     tutorial = Path(__file__).resolve().parents[1] / "docs/tutorial.md"
     blocks = re.findall(r"```python\n(.*?)```", tutorial.read_text(encoding="utf-8"), re.S)
-    assert len(blocks) == 10
+    assert len(blocks) == 11
     script = tmp_path / "tutorial.py"
     script.write_text("\n".join(blocks) + CHECKS, encoding="utf-8")
     subprocess.run([sys.executable, script], cwd=tmp_path, check=True)
