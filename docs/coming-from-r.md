@@ -21,7 +21,7 @@ port and covers only part of the package.
 | `empirical.controls` | `sva(..., n_sv=k).pprob_gam` | different | No function of its own. Use `svaseq` for `type="counts"`. R ignores the `mod0` and `B` you pass; Surva uses them |
 | `fstats` | none | missing | `f_pvalues` returns p-values only |
 | `ComBat` | `combat` | supported | After 0.1.0rc2. All numerical options; no prior plots and no parallel backend |
-| `ComBat_seq` | `combat_seq` | supported | After 0.1.0rc2. All options; the random genes of `gene.subset.n` differ from R |
+| `ComBat_seq` | `combat_seq` | supported | After 0.1.0rc2. All options; the random genes of `gene.subset.n` differ from R. A few counts can [differ](combatseq.md#where-r-and-surva-differ) in some designs |
 | `fsva` | none | missing | |
 | `psva` | none | missing | |
 | `qsva` | none | missing | |

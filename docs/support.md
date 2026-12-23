@@ -159,9 +159,11 @@ What differs from R:
 - When edgeR fits the mean of one group of very dispersed counts and does not finish in 50
   steps, it returns a value that was never set. Surva finds the mean by bisection.
 
-**With numeric covariates the last digits are not stable, in R or Surva.** The model fits then
-stop at a point that depends on rounding, so estimated dispersions change slightly when
-samples are reordered, and some corrected counts can move, mostly by one. The
+**Corrected counts can differ from R in a few cells.** This happened with numeric covariates,
+very unequal sequencing depth and counts with almost no variation beyond Poisson noise,
+in 1 to 126 cells of 40,000 to 72,000. Rounding then decides the estimated dispersion. Most
+differences are one count; the largest was 59, in a corrected count of about 26,000. With numeric covariates
+R itself changes more when its samples are reordered. The
 [comparison](combatseq.md#where-r-and-surva-differ) has the numbers.
 
 ## Rule for bugs in the R package
