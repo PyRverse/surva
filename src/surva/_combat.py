@@ -58,7 +58,9 @@ def _numbers(value, name, hint=""):
         raise ValueError(f"{name} must be numeric{hint}") from exc
     if np.isinf(result).any():
         raise ValueError(f"{name} contains infinite values")
-    return result
+    # R's own NA, as found in binary files, is a NaN that sets off floating-point warnings.
+    missing = np.isnan(result)
+    return np.where(missing, np.nan, result) if missing.any() else result
 
 
 def _batches(batch, n):

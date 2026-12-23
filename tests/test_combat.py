@@ -290,6 +290,17 @@ def test_single_sample_reference_is_rejected(example):
         combat(data, batch, ref_batch=9)
 
 
+def test_missing_value_of_r_is_accepted_without_warnings(example):
+    data, batch, group = example
+    gap = data.copy()
+    gap[2, 3] = np.nan
+    data.view(np.uint64)[2, 3] = 0x7FF00000000007A2  # NA_real_ as R writes it.
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        corrected = combat(data, batch, group)
+    np.testing.assert_array_equal(corrected, combat(gap, batch, group))
+
+
 def test_masked_values_are_missing(example):
     data, batch, _ = example
     gap = np.where(data == data[2, 3], np.nan, data)

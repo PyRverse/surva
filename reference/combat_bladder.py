@@ -81,6 +81,7 @@ def bladder(raw):
 
     def read(name, width=1):
         values = np.fromfile(raw / f"{name}.bin", dtype="<f8")
+        values[np.isnan(values)] = np.nan  # R's NA makes NumPy warn.
         return values if width == 1 else values.reshape(width, -1).T
 
     cancer = read("covariates", 3)
