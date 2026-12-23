@@ -21,9 +21,9 @@ in Python.
 | `ssva` | `sva(..., controls=c, n_sv=k)` | supported | |
 | `empirical.controls` | `sva(..., n_sv=k).pprob_gam` | different | No function of its own. Use `svaseq` for `type="counts"`. R ignores the `mod0` and `B` you pass; Surva uses them |
 | `fstats` | none | missing | `f_pvalues` returns p-values only |
-| `ComBat` | `combat` | supported | After 0.1.0rc2. All numerical options; no prior plots and no parallel backend |
-| `ComBat_seq` | `combat_seq` | supported | After 0.1.0rc2. All options; the random genes of `gene.subset.n` differ from R. Numeric covariates are standardised by default. A few counts can [differ](support.md#combat-seq) in some designs |
-| `fsva` | `fsva` | supported | After 0.1.0rc2. `method="fast"` and `"exact"`; see [frozen SVA](fsva.md) |
+| `ComBat` | `combat` | supported | Needs 0.2.0rc1. All numerical options; no prior plots and no parallel backend |
+| `ComBat_seq` | `combat_seq` | supported | Needs 0.2.0rc1. All options; the random genes of `gene.subset.n` differ from R. Numeric covariates are standardised by default. A few counts can [differ](support.md#combat-seq) in some designs |
+| `fsva` | `fsva` | supported | Needs 0.2.0rc1. `method="fast"` and `"exact"`; see [frozen SVA](fsva.md) |
 | `psva` | none | missing | |
 | `qsva` | none | missing | |
 | `read.degradation.matrix` | none | missing | |
@@ -36,7 +36,7 @@ in Python.
 | R | Python | Difference |
 | --- | --- | --- |
 | `dat` | `data` | Features in rows and samples in columns, as in R |
-| `mod`, `mod0` | `model`, `null_model` | Numeric matrices; there are no formulas. Text and categories raise an error, also if they look like numbers (after 0.1.0rc2). By default the null is the first model column, as in R |
+| `mod`, `mod0` | `model`, `null_model` | Numeric matrices; there are no formulas. Text and categories raise an error, also if they look like numbers (from 0.2.0rc1 on). By default the null is the first model column, as in R |
 | `n.sv` | `n_sv` | Estimated when omitted, as in R |
 | `B` in `sva`, `svaseq` | `n_iter` | Default 5 in both |
 | `B` in `num.sv` | `n_permutations` | Default 20 in both. It can also be set in `sva` and `svaseq` |
@@ -91,7 +91,7 @@ R prints progress messages; Surva does not.
 ## Names
 
 R's sva does not compare the column names of `dat` with the row names of `mod`.
-Surva does when both are pandas DataFrames. **This is new after version 0.1.0rc2.** In
+Surva does when both are pandas DataFrames. **This needs version 0.2.0rc1.** In
 0.1.0rc2 tables are read by position too, so align them yourself first, for example with
 `model = model.loc[data.columns]`.
 

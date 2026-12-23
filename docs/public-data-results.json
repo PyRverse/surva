@@ -1,0 +1,3001 @@
+{
+ "protocol": "docs/public-data-protocol.md",
+ "python": "3.14.5",
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "surva": "0.2.0rc1",
+ "limits": {
+  "projector": 1e-07,
+  "pprob_gam": 1e-06,
+  "pprob_b": 1e-06,
+  "p_value": 1e-06,
+  "p_value_same_surrogates": 1e-10,
+  "combat": 1e-10
+ },
+ "input_sha256": {
+  "griffith.tsv": "1ae6f42ec78244fdd1e176a4cce212a65f108ac0039635a0fc51752c937aabf4",
+  "zebrafishRNASeq_1.34.0.tar.gz": "f0e8cdf0fe9b1dd78f5226a7a459294f62056c2b45c577f25ed506861cc2acc8",
+  "airway_1.34.0.tar.gz": "e317068add8ee4e27089712e4c131dbee21452622781700fb08ce2a946e189bd",
+  "bottomly_count_table.txt": "0a806262af4379fabde0819c80cedc367421b0da18afbdfa0ec0670cb81362e8",
+  "bottomly_phenodata.txt": "e740f7e06741cc79feb87d68a9d85e435c4ad89ef1ff02112c4f8b70aa9af6ad",
+  "pasilla_1.42.0.tar.gz": "9bebb3c92cb6c1d0baf23e10c881bfb722b953e110b2d26737bed796427737a0",
+  "HarmanData_1.42.0.tar.gz": "8aa2e21f31a476a5173ef465c36959756f2605a104de7de569e2ea5c20b06895"
+ },
+ "bioconductor": {
+  "3.23": {
+   "packages": {
+    "sva": "3.60.0",
+    "edgeR": "4.10.7",
+    "limma": "3.68.4",
+    "genefilter": "1.94.0",
+    "mgcv": "1.9.4",
+    "jsonlite": "2.0.0"
+   },
+   "svaseq": [
+    {
+     "data": "griffith",
+     "n_sv": 1,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.3710000000000022,
+     "R_reordered": {
+      "projector": 1.1891308354661234e-09,
+      "p_value": 2.0701215330820588e-07
+     },
+     "error": "",
+     "seconds_python": 0.39,
+     "projector": 4.835853939511026e-13,
+     "pprob_gam": 1.3306933333012694e-10,
+     "pprob_b": 8.789002858833328e-11,
+     "p_value": 1.9593215938584763e-11,
+     "p_value_same_surrogates": 5.501377131622576e-12,
+     "if_R_uses_residuals": {
+      "projector": 3.58643670317349e-13,
+      "pprob_gam": 6.031874999479214e-11,
+      "pprob_b": 8.14296408080395e-11,
+      "p_value": 6.333822355486518e-12,
+      "p_value_same_surrogates": 4.6407322429331543e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 12764,
+      "R": 12764,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "griffith",
+     "n_sv": 2,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.4159999999999968,
+     "R_reordered": {
+      "projector": 6.268857410951512e-08,
+      "p_value": 1.4395646290576991e-06
+     },
+     "error": "",
+     "seconds_python": 0.33,
+     "projector": 7.250057221241946e-10,
+     "pprob_gam": 3.6761449662137125e-08,
+     "pprob_b": 1.6301178296096452e-08,
+     "p_value": 8.627484615608694e-09,
+     "p_value_same_surrogates": 5.3939075428388605e-12,
+     "if_R_uses_residuals": {
+      "projector": 6.105338457018661e-12,
+      "pprob_gam": 2.662651210627587e-10,
+      "pprob_b": 1.3195955439471163e-10,
+      "p_value": 8.633627146537037e-11,
+      "p_value_same_surrogates": 5.051514762044462e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 13043,
+      "R": 13043,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "griffith",
+     "n_sv": 3,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.41099999999999426,
+     "R_reordered": {
+      "projector": 9.314084875589046e-08,
+      "p_value": 4.823993537517168e-06
+     },
+     "error": "",
+     "seconds_python": 0.41,
+     "projector": 9.14823772291129e-12,
+     "pprob_gam": 1.9735968415091065e-10,
+     "pprob_b": 7.763866216592419e-10,
+     "p_value": 4.76933270654456e-10,
+     "p_value_same_surrogates": 9.193645844618459e-12,
+     "if_R_uses_residuals": {
+      "projector": 9.32202925962855e-12,
+      "pprob_gam": 1.8149259872757284e-10,
+      "pprob_b": 7.524544320958171e-10,
+      "p_value": 4.66637950502502e-10,
+      "p_value_same_surrogates": 1.4266365866433262e-13,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 13951,
+      "R": 13951,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "griffith",
+     "n_sv": 4,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.36300000000000665,
+     "R_reordered": {
+      "projector": 4.552248122902114e-07,
+      "p_value": 1.5876997341734977e-05
+     },
+     "error": "",
+     "seconds_python": 0.4,
+     "projector": 4.418410082251967e-12,
+     "pprob_gam": 6.950376940650926e-10,
+     "pprob_b": 1.5871748360041238e-10,
+     "p_value": 3.1954050516702637e-10,
+     "p_value_same_surrogates": 3.5729685876617623e-10,
+     "if_R_uses_residuals": {
+      "projector": 4.438116540939063e-12,
+      "pprob_gam": 6.947675768032013e-10,
+      "pprob_b": 1.58123292237633e-10,
+      "p_value": 2.040219104770813e-10,
+      "p_value_same_surrogates": 1.042499420123022e-13,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 13914,
+      "R": 13914,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": false,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "griffith",
+     "n_sv": 5,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.43200000000000216,
+     "R_reordered": {
+      "projector": 7.113018107574032e-06,
+      "p_value": 4.506800776538089e-05
+     },
+     "error": "",
+     "seconds_python": 0.49,
+     "projector": 2.690860034793019e-11,
+     "pprob_gam": 1.2749779010334805e-10,
+     "pprob_b": 3.0547098184285915e-10,
+     "p_value": 1.288482653905021e-10,
+     "p_value_same_surrogates": 3.693634287316172e-11,
+     "if_R_uses_residuals": {
+      "projector": 2.5685342741610384e-11,
+      "pprob_gam": 1.1589007531398465e-10,
+      "pprob_b": 3.0405722384330147e-10,
+      "p_value": 1.4496470690517071e-10,
+      "p_value_same_surrogates": 7.216449660063518e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 13968,
+      "R": 13968,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "griffith",
+     "n_sv": 6,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.4450000000000074,
+     "R_reordered": {
+      "projector": 1.4467967859310704e-06,
+      "p_value": 9.80359352809046e-06
+     },
+     "error": "",
+     "seconds_python": 0.38,
+     "projector": 4.284650412245128e-10,
+     "pprob_gam": 4.301928813177369e-09,
+     "pprob_b": 3.119670077822434e-10,
+     "p_value": 8.214368074632716e-10,
+     "p_value_same_surrogates": 1.2603584842452165e-11,
+     "if_R_uses_residuals": {
+      "projector": 4.293683186773478e-10,
+      "pprob_gam": 4.298059019802736e-09,
+      "pprob_b": 3.0950730867118637e-10,
+      "p_value": 8.189707800809742e-10,
+      "p_value_same_surrogates": 8.948397578478762e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 13635,
+      "R": 13635,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "griffith",
+     "n_sv": 7,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.4129999999999967,
+     "R_reordered": {
+      "projector": 1.8670890751873448e-06,
+      "p_value": 2.437531492283096e-05
+     },
+     "error": "",
+     "seconds_python": 0.35,
+     "projector": 3.067079923368965e-11,
+     "pprob_gam": 8.061550316185162e-10,
+     "pprob_b": 3.635617362718335e-10,
+     "p_value": 3.0195412836775404e-10,
+     "p_value_same_surrogates": 4.3225423240755845e-12,
+     "if_R_uses_residuals": {
+      "projector": 2.302791290986761e-11,
+      "pprob_gam": 7.030871440605324e-10,
+      "pprob_b": 2.300519774678378e-10,
+      "p_value": 2.4484292371340644e-10,
+      "p_value_same_surrogates": 1.7119639039719914e-13,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 13954,
+      "R": 13954,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "griffith",
+     "n_sv": 8,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.3579999999999899,
+     "R_reordered": {
+      "projector": 6.43926806692674e-06,
+      "p_value": 2.8264309498426954e-05
+     },
+     "error": "",
+     "seconds_python": 0.42,
+     "projector": 2.2678081717207588e-09,
+     "pprob_gam": 6.792627571527987e-09,
+     "pprob_b": 1.7885104175441313e-08,
+     "p_value": 1.1789500709014078e-08,
+     "p_value_same_surrogates": 6.925571227611726e-11,
+     "if_R_uses_residuals": {
+      "projector": 1.2510344149507802e-10,
+      "pprob_gam": 7.46910200355444e-10,
+      "pprob_b": 9.393029687387866e-10,
+      "p_value": 7.27567783798122e-10,
+      "p_value_same_surrogates": 1.4432899320127035e-13,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 13982,
+      "R": 13982,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "zebrafish",
+     "n_sv": 1,
+     "genes": 20865,
+     "samples": 6,
+     "seconds": 0.33500000000000796,
+     "R_reordered": {
+      "projector": 1.6239787916927373e-06,
+      "p_value": 5.435915522933321e-05
+     },
+     "error": "",
+     "seconds_python": 0.42,
+     "projector": 4.3377240549480334e-08,
+     "pprob_gam": 2.696384075129288e-06,
+     "pprob_b": 1.102245181117123e-05,
+     "p_value": 1.3782925250005462e-06,
+     "p_value_same_surrogates": 7.548628389031364e-12,
+     "if_R_uses_residuals": {
+      "projector": 2.5259322411486096e-11,
+      "pprob_gam": 2.345034499917631e-09,
+      "pprob_b": 8.734980294633488e-09,
+      "p_value": 3.4835834217261663e-10,
+      "p_value_same_surrogates": 2.90878432451791e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 0,
+      "R": 0,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": false,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "zebrafish",
+     "n_sv": 2,
+     "genes": 20865,
+     "samples": 6,
+     "seconds": 0.26900000000000546,
+     "R_reordered": {
+      "projector": 1.1914414960179087e-07,
+      "p_value": 1.4296654198719949e-05
+     },
+     "error": "",
+     "seconds_python": 0.32,
+     "projector": 1.4523986457959381e-07,
+     "pprob_gam": 5.236127755825493e-07,
+     "pprob_b": 6.711933808078996e-06,
+     "p_value": 9.095582114038159e-06,
+     "p_value_same_surrogates": 5.89728821331903e-10,
+     "if_R_uses_residuals": {
+      "projector": 3.8620408954193053e-10,
+      "pprob_gam": 2.4021917788275005e-09,
+      "pprob_b": 1.085653034138545e-08,
+      "p_value": 3.255428948634176e-08,
+      "p_value_same_surrogates": 5.46229728115577e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 0,
+      "R": 0,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": false,
+      "pprob_gam": true,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": false,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "zebrafish",
+     "n_sv": 3,
+     "genes": 20865,
+     "samples": 6,
+     "seconds": 0.38800000000000523,
+     "R_reordered": {
+      "projector": 2.65908750672339e-05,
+      "p_value": 0.01963970344081234
+     },
+     "error": "",
+     "seconds_python": 0.3,
+     "projector": 1.0696038078336634e-05,
+     "pprob_gam": 0.00011078623490090589,
+     "pprob_b": 0.009441477644450913,
+     "p_value": 0.00782626826579802,
+     "p_value_same_surrogates": 4.160671807085237e-12,
+     "if_R_uses_residuals": {
+      "projector": 2.231476963340806e-05,
+      "pprob_gam": 0.00023730095199836487,
+      "pprob_b": 0.02026659214474469,
+      "p_value": 0.016582688592971184,
+      "p_value_same_surrogates": 2.4913404672588513e-13,
+      "within_limits": false
+     },
+     "calls": {
+      "python": 0,
+      "R": 0,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": false,
+      "pprob_gam": false,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "airway",
+     "n_sv": 1,
+     "genes": 18816,
+     "samples": 8,
+     "seconds": 0.40200000000001523,
+     "R_reordered": {
+      "projector": 3.614800524465167e-07,
+      "p_value": 1.2169606627199236e-05
+     },
+     "error": "",
+     "seconds_python": 0.38,
+     "projector": 4.096681622267617e-07,
+     "pprob_gam": 1.698043685083306e-05,
+     "pprob_b": 8.431338288983348e-06,
+     "p_value": 1.5717162445971766e-05,
+     "p_value_same_surrogates": 1.3526735287427982e-11,
+     "if_R_uses_residuals": {
+      "projector": 1.2914516678286247e-11,
+      "pprob_gam": 3.824705552268881e-09,
+      "pprob_b": 1.1348316730774854e-09,
+      "p_value": 1.9604362577752e-10,
+      "p_value_same_surrogates": 4.75175454539567e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 381,
+      "R": 381,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": false,
+      "pprob_gam": false,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "airway",
+     "n_sv": 2,
+     "genes": 18816,
+     "samples": 8,
+     "seconds": 0.2909999999999968,
+     "R_reordered": {
+      "projector": 4.9761557459233885e-06,
+      "p_value": 5.106696918044662e-05
+     },
+     "error": "",
+     "seconds_python": 0.29,
+     "projector": 4.976028194353388e-06,
+     "pprob_gam": 3.991340816322797e-05,
+     "pprob_b": 9.77664710697379e-05,
+     "p_value": 5.1065744013145675e-05,
+     "p_value_same_surrogates": 1.0668244065925592e-10,
+     "if_R_uses_residuals": {
+      "projector": 1.0568140113020874e-10,
+      "pprob_gam": 5.334006458745932e-09,
+      "pprob_b": 2.0005633816211343e-09,
+      "p_value": 1.0017044971277755e-09,
+      "p_value_same_surrogates": 7.027711745877241e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 0,
+      "R": 0,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": false,
+      "pprob_gam": false,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": false,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "airway",
+     "n_sv": 3,
+     "genes": 18816,
+     "samples": 8,
+     "seconds": 0.32200000000000273,
+     "R_reordered": {
+      "projector": 1.1189697418090283e-06,
+      "p_value": 1.4739757858039937e-05
+     },
+     "error": "",
+     "seconds_python": 0.4,
+     "projector": 7.79320427524155e-07,
+     "pprob_gam": 2.4414565983343905e-06,
+     "pprob_b": 5.9427533219968964e-05,
+     "p_value": 1.051662640660922e-05,
+     "p_value_same_surrogates": 1.418642980866025e-11,
+     "if_R_uses_residuals": {
+      "projector": 2.1635097879890708e-10,
+      "pprob_gam": 2.213544680884638e-09,
+      "pprob_b": 6.918151385093552e-09,
+      "p_value": 2.5870150466289488e-09,
+      "p_value_same_surrogates": 8.271161533457416e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 0,
+      "R": 0,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": false,
+      "pprob_gam": false,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "airway",
+     "n_sv": 4,
+     "genes": 18816,
+     "samples": 8,
+     "seconds": 0.2669999999999959,
+     "R_reordered": {
+      "projector": 7.424564175961823e-08,
+      "p_value": 1.059668229175248e-05
+     },
+     "error": "",
+     "seconds_python": 0.31,
+     "projector": 9.77170865890109e-08,
+     "pprob_gam": 6.189711606596759e-07,
+     "pprob_b": 1.9964769237823532e-05,
+     "p_value": 1.3584049182280289e-05,
+     "p_value_same_surrogates": 5.0936255213684944e-11,
+     "if_R_uses_residuals": {
+      "projector": 2.6830093702301383e-11,
+      "pprob_gam": 1.7475949576351013e-09,
+      "pprob_b": 3.015517391347089e-09,
+      "p_value": 1.5221897076145297e-09,
+      "p_value_same_surrogates": 1.8252066524837574e-13,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 6,
+      "R": 6,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "airway",
+     "n_sv": 5,
+     "genes": 18816,
+     "samples": 8,
+     "seconds": 0.37300000000001887,
+     "R_reordered": {
+      "projector": 3.045845964333438e-08,
+      "p_value": 1.0102722623250848e-05
+     },
+     "error": "",
+     "seconds_python": 0.28,
+     "projector": 6.319465439830196e-08,
+     "pprob_gam": 3.570718409950935e-06,
+     "pprob_b": 6.551921917952175e-05,
+     "p_value": 2.1460868179556947e-05,
+     "p_value_same_surrogates": 1.0685563545109744e-11,
+     "if_R_uses_residuals": {
+      "projector": 9.64877766573835e-09,
+      "pprob_gam": 5.706812595818178e-07,
+      "pprob_b": 6.458847512380572e-06,
+      "p_value": 3.7017097126446075e-06,
+      "p_value_same_surrogates": 2.201017146319373e-12,
+      "within_limits": false
+     },
+     "calls": {
+      "python": 0,
+      "R": 0,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": false,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "bottomly",
+     "n_sv": 1,
+     "genes": 10310,
+     "samples": 21,
+     "seconds": 0.3529999999999802,
+     "R_reordered": {
+      "projector": 1.3896384043476928e-12,
+      "p_value": 3.0335978173923195e-10
+     },
+     "error": "",
+     "seconds_python": 0.29,
+     "projector": 5.168060424054488e-12,
+     "pprob_gam": 9.050552529643596e-10,
+     "pprob_b": 8.188019151589288e-10,
+     "p_value": 3.73115205398733e-10,
+     "p_value_same_surrogates": 5.408928860362039e-11,
+     "if_R_uses_residuals": {
+      "projector": 5.270617275954237e-12,
+      "pprob_gam": 3.2562741392183625e-10,
+      "pprob_b": 8.108673732465377e-10,
+      "p_value": 3.7848391087891287e-10,
+      "p_value_same_surrogates": 7.671641100159832e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 1285,
+      "R": 1285,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "bottomly",
+     "n_sv": 2,
+     "genes": 10310,
+     "samples": 21,
+     "seconds": 0.3340000000000032,
+     "R_reordered": {
+      "projector": 6.464495605484899e-12,
+      "p_value": 4.805488229564503e-10
+     },
+     "error": "",
+     "seconds_python": 0.29,
+     "projector": 5.818130699442037e-12,
+     "pprob_gam": 1.9288148855878262e-10,
+     "pprob_b": 7.041535132756849e-10,
+     "p_value": 1.5719914259193501e-10,
+     "p_value_same_surrogates": 1.0563672159236148e-10,
+     "if_R_uses_residuals": {
+      "projector": 5.865960495121669e-12,
+      "pprob_gam": 1.9334367440393407e-10,
+      "pprob_b": 7.608549346116433e-10,
+      "p_value": 1.550340966716135e-10,
+      "p_value_same_surrogates": 9.447997939560082e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 2131,
+      "R": 2131,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": false,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "bottomly",
+     "n_sv": 3,
+     "genes": 10310,
+     "samples": 21,
+     "seconds": 0.2530000000000143,
+     "R_reordered": {
+      "projector": 3.999783837471682e-11,
+      "p_value": 3.4620940558838242e-09
+     },
+     "error": "",
+     "seconds_python": 0.28,
+     "projector": 5.545619519153888e-11,
+     "pprob_gam": 2.5749880006031844e-10,
+     "pprob_b": 4.141993414918943e-10,
+     "p_value": 9.884554286188063e-10,
+     "p_value_same_surrogates": 6.779494743369696e-10,
+     "if_R_uses_residuals": {
+      "projector": 4.8374304562059933e-11,
+      "pprob_gam": 2.2495427742796892e-10,
+      "pprob_b": 5.387819079771816e-10,
+      "p_value": 1.8258261569314982e-10,
+      "p_value_same_surrogates": 8.881784197001252e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 2387,
+      "R": 2387,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": false,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "bottomly",
+     "n_sv": 4,
+     "genes": 10310,
+     "samples": 21,
+     "seconds": 0.3359999999999843,
+     "R_reordered": {
+      "projector": 1.8262835688176438e-11,
+      "p_value": 2.3703194962365615e-10
+     },
+     "error": "",
+     "seconds_python": 0.27,
+     "projector": 2.1264046079494392e-11,
+     "pprob_gam": 6.905862548478581e-10,
+     "pprob_b": 6.814587782955073e-10,
+     "p_value": 4.117658436442184e-10,
+     "p_value_same_surrogates": 1.8914980692841254e-11,
+     "if_R_uses_residuals": {
+      "projector": 2.1933940774765404e-11,
+      "pprob_gam": 6.9745953457101e-10,
+      "pprob_b": 7.13188175183177e-10,
+      "p_value": 4.741057546553407e-10,
+      "p_value_same_surrogates": 9.181544413650045e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 1756,
+      "R": 1756,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "bottomly",
+     "n_sv": 5,
+     "genes": 10310,
+     "samples": 21,
+     "seconds": 0.36499999999995225,
+     "R_reordered": {
+      "projector": 9.627580399573787e-10,
+      "p_value": 1.674742455826106e-09
+     },
+     "error": "",
+     "seconds_python": 0.29,
+     "projector": 7.032727733502497e-10,
+     "pprob_gam": 4.111412321705643e-10,
+     "pprob_b": 2.1657141635600397e-09,
+     "p_value": 1.5381508289280532e-09,
+     "p_value_same_surrogates": 1.6767587318611277e-11,
+     "if_R_uses_residuals": {
+      "projector": 3.5035607748312714e-10,
+      "pprob_gam": 4.119687924131199e-10,
+      "pprob_b": 1.0583314224987816e-09,
+      "p_value": 6.108183958630775e-10,
+      "p_value_same_surrogates": 1.2956302697375577e-13,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 1786,
+      "R": 1786,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    }
+   ],
+   "num_sv": [
+    {
+     "data": "griffith",
+     "python": 1,
+     "R": 1,
+     "pvalues": [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "passed": true
+    },
+    {
+     "data": "zebrafish",
+     "python": 2,
+     "R": 2,
+     "pvalues": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "passed": true
+    },
+    {
+     "data": "airway",
+     "python": 2,
+     "R": 2,
+     "pvalues": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "passed": true
+    },
+    {
+     "data": "bottomly",
+     "python": 2,
+     "R": 2,
+     "pvalues": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "passed": true
+    }
+   ],
+   "combat": [
+    {
+     "data": "olf",
+     "option": "parametric",
+     "groups": false,
+     "features": 33297,
+     "maximum": 7.105427357601002e-15,
+     "median": 4.440892098500626e-16,
+     "R_reordered_maximum": 5.329070518200751e-15,
+     "features_beyond_R_reordered": 10131,
+     "constant_features": 0,
+     "p_value": 5.495603971894525e-14,
+     "calls": {
+      "python": 952,
+      "R": 952,
+      "different_rows": []
+     },
+     "seconds_python": 0.3,
+     "seconds_R": 7.560000000000002,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "olf",
+     "option": "mean_only",
+     "groups": false,
+     "features": 33297,
+     "maximum": 3.552713678800501e-15,
+     "median": 0.0,
+     "R_reordered_maximum": 3.552713678800501e-15,
+     "features_beyond_R_reordered": 7571,
+     "constant_features": 0,
+     "p_value": 6.505906924303417e-14,
+     "calls": {
+      "python": 401,
+      "R": 401,
+      "different_rows": []
+     },
+     "seconds_python": 0.09,
+     "seconds_R": 3.59699999999998,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "olf",
+     "option": "ref_batch",
+     "groups": false,
+     "features": 33297,
+     "maximum": 2.3092638912203256e-14,
+     "median": 2.220446049250313e-16,
+     "R_reordered_maximum": 9.059419880941277e-14,
+     "features_beyond_R_reordered": 763,
+     "constant_features": 0,
+     "p_value": 1.8662849043948881e-13,
+     "calls": {
+      "python": 1069,
+      "R": 1069,
+      "different_rows": []
+     },
+     "seconds_python": 0.25,
+     "seconds_R": 4.360000000000014,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "olf",
+     "option": "nonparametric",
+     "groups": false,
+     "features": 500,
+     "maximum": 4.440892098500626e-15,
+     "median": 4.440892098500626e-16,
+     "R_reordered_maximum": 1.0658141036401503e-14,
+     "features_beyond_R_reordered": 96,
+     "constant_features": 0,
+     "p_value": 2.653433028854124e-14,
+     "calls": {
+      "python": 12,
+      "R": 12,
+      "different_rows": []
+     },
+     "seconds_python": 0.04,
+     "seconds_R": 3.0570000000000164,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "olf",
+     "option": "parametric",
+     "groups": true,
+     "features": 33297,
+     "maximum": 1.2434497875801753e-14,
+     "median": 4.440892098500626e-16,
+     "R_reordered_maximum": 1.5987211554602254e-14,
+     "features_beyond_R_reordered": 2517,
+     "constant_features": 0,
+     "p_value": 4.96269692007445e-14,
+     "calls": {
+      "python": 1279,
+      "R": 1279,
+      "different_rows": []
+     },
+     "seconds_python": 0.34,
+     "seconds_R": 3.217999999999961,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "olf",
+     "option": "mean_only",
+     "groups": true,
+     "features": 33297,
+     "maximum": 5.329070518200751e-15,
+     "median": 0.0,
+     "R_reordered_maximum": 5.329070518200751e-15,
+     "features_beyond_R_reordered": 2722,
+     "constant_features": 0,
+     "p_value": 1.2434497875801753e-13,
+     "calls": {
+      "python": 470,
+      "R": 470,
+      "different_rows": []
+     },
+     "seconds_python": 0.13,
+     "seconds_R": 3.9049999999999727,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "olf",
+     "option": "ref_batch",
+     "groups": true,
+     "features": 33297,
+     "maximum": 4.973799150320701e-14,
+     "median": 4.440892098500626e-16,
+     "R_reordered_maximum": 1.652011860642233e-13,
+     "features_beyond_R_reordered": 336,
+     "constant_features": 0,
+     "p_value": 2.0061730054976579e-13,
+     "calls": {
+      "python": 6733,
+      "R": 6733,
+      "different_rows": []
+     },
+     "seconds_python": 0.24,
+     "seconds_R": 5.192000000000007,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "olf",
+     "option": "nonparametric",
+     "groups": true,
+     "features": 500,
+     "maximum": 1.2434497875801753e-14,
+     "median": 4.440892098500626e-16,
+     "R_reordered_maximum": 5.1514348342607263e-14,
+     "features_beyond_R_reordered": 32,
+     "constant_features": 0,
+     "p_value": 2.1538326677728037e-14,
+     "calls": {
+      "python": 30,
+      "R": 30,
+      "different_rows": []
+     },
+     "seconds_python": 0.03,
+     "seconds_R": 2.800999999999931,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "parametric",
+     "groups": false,
+     "features": 22223,
+     "maximum": 5.329070518200751e-15,
+     "median": 0.0,
+     "R_reordered_maximum": 3.552713678800501e-15,
+     "features_beyond_R_reordered": 7029,
+     "constant_features": 7,
+     "p_value": 4.618527782440651e-14,
+     "calls": {
+      "python": 2309,
+      "R": 2309,
+      "different_rows": []
+     },
+     "seconds_python": 0.13,
+     "seconds_R": 1.4049999999999727,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "mean_only",
+     "groups": false,
+     "features": 22223,
+     "maximum": 3.552713678800501e-15,
+     "median": 0.0,
+     "R_reordered_maximum": 3.552713678800501e-15,
+     "features_beyond_R_reordered": 4747,
+     "constant_features": 7,
+     "p_value": 5.573319583618286e-14,
+     "calls": {
+      "python": 931,
+      "R": 931,
+      "different_rows": []
+     },
+     "seconds_python": 0.03,
+     "seconds_R": 1.6449999999999818,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "ref_batch",
+     "groups": false,
+     "features": 22223,
+     "maximum": 1.4210854715202004e-14,
+     "median": 0.0,
+     "R_reordered_maximum": 2.1316282072803006e-14,
+     "features_beyond_R_reordered": 381,
+     "constant_features": 7,
+     "p_value": 1.8207657603852567e-13,
+     "calls": {
+      "python": 2105,
+      "R": 2105,
+      "different_rows": []
+     },
+     "seconds_python": 0.13,
+     "seconds_R": 1.8630000000000564,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "nonparametric",
+     "groups": false,
+     "features": 500,
+     "maximum": 5.329070518200751e-15,
+     "median": 0.0,
+     "R_reordered_maximum": 8.881784197001252e-15,
+     "features_beyond_R_reordered": 75,
+     "constant_features": 0,
+     "p_value": 1.7430501486614958e-14,
+     "calls": {
+      "python": 29,
+      "R": 29,
+      "different_rows": []
+     },
+     "seconds_python": 0.03,
+     "seconds_R": 1.0050000000001091,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "parametric",
+     "groups": true,
+     "features": 22223,
+     "maximum": 7.105427357601002e-15,
+     "median": 8.881784197001252e-16,
+     "R_reordered_maximum": 1.2434497875801753e-14,
+     "features_beyond_R_reordered": 2154,
+     "constant_features": 7,
+     "p_value": 6.683542608243442e-14,
+     "calls": {
+      "python": 3347,
+      "R": 3347,
+      "different_rows": []
+     },
+     "seconds_python": 0.38,
+     "seconds_R": 2.2349999999999,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "mean_only",
+     "groups": true,
+     "features": 22223,
+     "maximum": 5.329070518200751e-15,
+     "median": 0.0,
+     "R_reordered_maximum": 5.329070518200751e-15,
+     "features_beyond_R_reordered": 1849,
+     "constant_features": 7,
+     "p_value": 5.928590951498336e-14,
+     "calls": {
+      "python": 1367,
+      "R": 1367,
+      "different_rows": []
+     },
+     "seconds_python": 0.05,
+     "seconds_R": 1.5340000000001055,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "ref_batch",
+     "groups": true,
+     "features": 22223,
+     "maximum": 1.5298873279334657e-13,
+     "median": 1.7763568394002505e-15,
+     "R_reordered_maximum": 4.2454928461665986e-13,
+     "features_beyond_R_reordered": 2,
+     "constant_features": 7,
+     "p_value": 1.8662849043948881e-13,
+     "calls": {
+      "python": 11711,
+      "R": 11711,
+      "different_rows": []
+     },
+     "seconds_python": 0.24,
+     "seconds_R": 2.262000000000171,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "nonparametric",
+     "groups": true,
+     "features": 500,
+     "maximum": 8.881784197001252e-15,
+     "median": 8.881784197001252e-16,
+     "R_reordered_maximum": 1.7763568394002505e-14,
+     "features_beyond_R_reordered": 37,
+     "constant_features": 0,
+     "p_value": 4.8627768478581856e-14,
+     "calls": {
+      "python": 91,
+      "R": 91,
+      "different_rows": []
+     },
+     "seconds_python": 0.03,
+     "seconds_R": 1.4020000000000437,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    }
+   ],
+   "combatseq": [
+    {
+     "data": "bottomly",
+     "kind": "no_group",
+     "shape": [
+      36536,
+      21
+     ],
+     "adjusted_genes": 12307,
+     "cells_changed_by_correction": 197446,
+     "different_cells": 0,
+     "common_dispersion": 3.577917961905541e-10,
+     "dispersion": 6.007623987169808e-07,
+     "gamma": 3.0646263304845434e-11,
+     "R_reordered": {
+      "orders": 5,
+      "cells": 0,
+      "common_dispersion": 7.410729807588723e-10
+     },
+     "seconds_python": 4.61,
+     "seconds_R": 8.596000000000004,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": true
+     },
+     "passed": true
+    },
+    {
+     "data": "bottomly",
+     "kind": "group",
+     "shape": [
+      36536,
+      21
+     ],
+     "adjusted_genes": 12307,
+     "cells_changed_by_correction": 197037,
+     "different_cells": 0,
+     "common_dispersion": 3.2846392272745106e-10,
+     "dispersion": 1.772195589389014e-06,
+     "gamma": 7.386679407028751e-08,
+     "R_reordered": {
+      "orders": 5,
+      "cells": 0,
+      "common_dispersion": 7.840841309558755e-10
+     },
+     "seconds_python": 6.81,
+     "seconds_R": 8.409999999999854,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": true
+     },
+     "passed": true
+    },
+    {
+     "data": "bottomly",
+     "kind": "group_ignored",
+     "shape": [
+      36536,
+      21
+     ],
+     "adjusted_genes": 12307,
+     "cells_changed_by_correction": 197446,
+     "different_cells": 0,
+     "common_dispersion": 3.577917961905541e-10,
+     "dispersion": 6.007623987169808e-07,
+     "gamma": 3.0646263304845434e-11,
+     "R_reordered": {
+      "orders": 5,
+      "cells": 0,
+      "common_dispersion": 7.410729807588723e-10
+     },
+     "seconds_python": 5.28,
+     "seconds_R": 9.367999999999938,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": true
+     },
+     "passed": true
+    },
+    {
+     "data": "bottomly",
+     "kind": "shrink",
+     "shape": [
+      500,
+      21
+     ],
+     "adjusted_genes": 185,
+     "cells_changed_by_correction": 2611,
+     "different_cells": 0,
+     "common_dispersion": 1.0723018029068498e-09,
+     "dispersion": 8.899090798708542e-07,
+     "gamma": 1.9019570801637187e-07,
+     "R_reordered": {
+      "orders": 5,
+      "cells": 0,
+      "common_dispersion": 2.1894697166402466e-09
+     },
+     "seconds_python": 0.34,
+     "seconds_R": 1.8309999999999036,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": true
+     },
+     "passed": true
+    },
+    {
+     "data": "pasilla",
+     "kind": "no_group",
+     "shape": [
+      14599,
+      7
+     ],
+     "adjusted_genes": 11141,
+     "cells_changed_by_correction": 61276,
+     "different_cells": 0,
+     "common_dispersion": 1.6361667576347827e-09,
+     "dispersion": 2.567267479491875e-06,
+     "gamma": 6.909423033718554e-11,
+     "R_reordered": {
+      "orders": 5,
+      "cells": 0,
+      "common_dispersion": 1.7645891414730386e-09
+     },
+     "seconds_python": 1.64,
+     "seconds_R": 2.2899999999999636,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": true
+     },
+     "passed": true
+    },
+    {
+     "data": "pasilla",
+     "kind": "group",
+     "shape": [
+      14599,
+      7
+     ],
+     "adjusted_genes": 11141,
+     "cells_changed_by_correction": 61484,
+     "different_cells": 0,
+     "common_dispersion": 1.7222174797382195e-09,
+     "dispersion": 9.631579776070431e-06,
+     "gamma": 4.1076190734901097e-07,
+     "R_reordered": {
+      "orders": 5,
+      "cells": 0,
+      "common_dispersion": 0
+     },
+     "seconds_python": 3.11,
+     "seconds_R": 3.0550000000000637,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": true
+     },
+     "passed": true
+    },
+    {
+     "data": "pasilla",
+     "kind": "group_ignored",
+     "shape": [
+      14599,
+      7
+     ],
+     "adjusted_genes": 11141,
+     "cells_changed_by_correction": 61276,
+     "different_cells": 0,
+     "common_dispersion": 1.6361667576347827e-09,
+     "dispersion": 2.567267479491875e-06,
+     "gamma": 6.909423033718554e-11,
+     "R_reordered": {
+      "orders": 5,
+      "cells": 0,
+      "common_dispersion": 1.7645891414730386e-09
+     },
+     "seconds_python": 1.98,
+     "seconds_R": 2.7189999999998236,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": true
+     },
+     "passed": true
+    }
+   ]
+  },
+  "3.24": {
+   "packages": {
+    "sva": "3.62.1",
+    "edgeR": "5.0.1",
+    "limma": "4.0.1",
+    "genefilter": "1.96.0",
+    "mgcv": "1.9.4",
+    "jsonlite": "2.0.0"
+   },
+   "svaseq": [
+    {
+     "data": "griffith",
+     "n_sv": 1,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.5589999999999975,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.41,
+     "projector": 4.835853939511026e-13,
+     "pprob_gam": 1.3306933333012694e-10,
+     "pprob_b": 8.789002858833328e-11,
+     "p_value": 1.9593215938584763e-11,
+     "p_value_same_surrogates": 5.501377131622576e-12,
+     "if_R_uses_residuals": {
+      "projector": 3.58643670317349e-13,
+      "pprob_gam": 6.031874999479214e-11,
+      "pprob_b": 8.14296408080395e-11,
+      "p_value": 6.333822355486518e-12,
+      "p_value_same_surrogates": 4.6407322429331543e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 12764,
+      "R": 12764,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "griffith",
+     "n_sv": 2,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.5060000000000002,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.33,
+     "projector": 7.250057221241946e-10,
+     "pprob_gam": 3.6761449662137125e-08,
+     "pprob_b": 1.6301178296096452e-08,
+     "p_value": 8.627484615608694e-09,
+     "p_value_same_surrogates": 5.3939075428388605e-12,
+     "if_R_uses_residuals": {
+      "projector": 6.105338457018661e-12,
+      "pprob_gam": 2.662651210627587e-10,
+      "pprob_b": 1.3195955439471163e-10,
+      "p_value": 8.633627146537037e-11,
+      "p_value_same_surrogates": 5.051514762044462e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 13043,
+      "R": 13043,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "griffith",
+     "n_sv": 3,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.49900000000000233,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.39,
+     "projector": 9.14823772291129e-12,
+     "pprob_gam": 1.9735968415091065e-10,
+     "pprob_b": 7.763866216592419e-10,
+     "p_value": 4.76933270654456e-10,
+     "p_value_same_surrogates": 9.193645844618459e-12,
+     "if_R_uses_residuals": {
+      "projector": 9.32202925962855e-12,
+      "pprob_gam": 1.8149259872757284e-10,
+      "pprob_b": 7.524544320958171e-10,
+      "p_value": 4.66637950502502e-10,
+      "p_value_same_surrogates": 1.4266365866433262e-13,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 13951,
+      "R": 13951,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "griffith",
+     "n_sv": 4,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.4310000000000045,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.41,
+     "projector": 4.418410082251967e-12,
+     "pprob_gam": 6.950376940650926e-10,
+     "pprob_b": 1.5871748360041238e-10,
+     "p_value": 3.1954050516702637e-10,
+     "p_value_same_surrogates": 3.5729685876617623e-10,
+     "if_R_uses_residuals": {
+      "projector": 4.438116540939063e-12,
+      "pprob_gam": 6.947675768032013e-10,
+      "pprob_b": 1.58123292237633e-10,
+      "p_value": 2.040219104770813e-10,
+      "p_value_same_surrogates": 1.042499420123022e-13,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 13914,
+      "R": 13914,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": false,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "griffith",
+     "n_sv": 5,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.4750000000000014,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.37,
+     "projector": 2.690860034793019e-11,
+     "pprob_gam": 1.2749779010334805e-10,
+     "pprob_b": 3.0547098184285915e-10,
+     "p_value": 1.288482653905021e-10,
+     "p_value_same_surrogates": 3.693634287316172e-11,
+     "if_R_uses_residuals": {
+      "projector": 2.5685342741610384e-11,
+      "pprob_gam": 1.1589007531398465e-10,
+      "pprob_b": 3.0405722384330147e-10,
+      "p_value": 1.4496470690517071e-10,
+      "p_value_same_surrogates": 7.216449660063518e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 13968,
+      "R": 13968,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "griffith",
+     "n_sv": 6,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.4680000000000035,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.37,
+     "projector": 4.284650412245128e-10,
+     "pprob_gam": 4.301928813177369e-09,
+     "pprob_b": 3.119670077822434e-10,
+     "p_value": 8.214368074632716e-10,
+     "p_value_same_surrogates": 1.2603584842452165e-11,
+     "if_R_uses_residuals": {
+      "projector": 4.293683186773478e-10,
+      "pprob_gam": 4.298059019802736e-09,
+      "pprob_b": 3.0950730867118637e-10,
+      "p_value": 8.189707800809742e-10,
+      "p_value_same_surrogates": 8.948397578478762e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 13635,
+      "R": 13635,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "griffith",
+     "n_sv": 7,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.4819999999999993,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.36,
+     "projector": 3.067079923368965e-11,
+     "pprob_gam": 8.061550316185162e-10,
+     "pprob_b": 3.635617362718335e-10,
+     "p_value": 3.0195412836775404e-10,
+     "p_value_same_surrogates": 4.3225423240755845e-12,
+     "if_R_uses_residuals": {
+      "projector": 2.302791290986761e-11,
+      "pprob_gam": 7.030871440605324e-10,
+      "pprob_b": 2.300519774678378e-10,
+      "p_value": 2.4484292371340644e-10,
+      "p_value_same_surrogates": 1.7119639039719914e-13,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 13954,
+      "R": 13954,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "griffith",
+     "n_sv": 8,
+     "genes": 15918,
+     "samples": 16,
+     "seconds": 0.42799999999999727,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.38,
+     "projector": 2.2678081717207588e-09,
+     "pprob_gam": 6.792627571527987e-09,
+     "pprob_b": 1.7885104175441313e-08,
+     "p_value": 1.1789500709014078e-08,
+     "p_value_same_surrogates": 6.925571227611726e-11,
+     "if_R_uses_residuals": {
+      "projector": 1.2510344149507802e-10,
+      "pprob_gam": 7.46910200355444e-10,
+      "pprob_b": 9.393029687387866e-10,
+      "p_value": 7.27567783798122e-10,
+      "p_value_same_surrogates": 1.4432899320127035e-13,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 13982,
+      "R": 13982,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "zebrafish",
+     "n_sv": 1,
+     "genes": 20865,
+     "samples": 6,
+     "seconds": 0.46999999999999886,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.38,
+     "projector": 4.3377240549480334e-08,
+     "pprob_gam": 2.696384075129288e-06,
+     "pprob_b": 1.102245181117123e-05,
+     "p_value": 1.3782925250005462e-06,
+     "p_value_same_surrogates": 7.548628389031364e-12,
+     "if_R_uses_residuals": {
+      "projector": 2.5259322411486096e-11,
+      "pprob_gam": 2.345034499917631e-09,
+      "pprob_b": 8.734980294633488e-09,
+      "p_value": 3.4835834217261663e-10,
+      "p_value_same_surrogates": 2.90878432451791e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 0,
+      "R": 0,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": false,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "zebrafish",
+     "n_sv": 2,
+     "genes": 20865,
+     "samples": 6,
+     "seconds": 0.3719999999999999,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.28,
+     "projector": 1.4523986457959381e-07,
+     "pprob_gam": 5.236127755825493e-07,
+     "pprob_b": 6.711933808078996e-06,
+     "p_value": 9.095582114038159e-06,
+     "p_value_same_surrogates": 5.89728821331903e-10,
+     "if_R_uses_residuals": {
+      "projector": 3.8620408954193053e-10,
+      "pprob_gam": 2.4021917788275005e-09,
+      "pprob_b": 1.085653034138545e-08,
+      "p_value": 3.255428948634176e-08,
+      "p_value_same_surrogates": 5.46229728115577e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 0,
+      "R": 0,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": false,
+      "pprob_gam": true,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": false,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "zebrafish",
+     "n_sv": 3,
+     "genes": 20865,
+     "samples": 6,
+     "seconds": 0.3640000000000043,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.31,
+     "projector": 1.0696038078336634e-05,
+     "pprob_gam": 0.00011078623490090589,
+     "pprob_b": 0.009441477644450913,
+     "p_value": 0.00782626826579802,
+     "p_value_same_surrogates": 4.160671807085237e-12,
+     "if_R_uses_residuals": {
+      "projector": 2.231476963340806e-05,
+      "pprob_gam": 0.00023730095199836487,
+      "pprob_b": 0.02026659214474469,
+      "p_value": 0.016582688592971184,
+      "p_value_same_surrogates": 2.4913404672588513e-13,
+      "within_limits": false
+     },
+     "calls": {
+      "python": 0,
+      "R": 0,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": false,
+      "pprob_gam": false,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "airway",
+     "n_sv": 1,
+     "genes": 18816,
+     "samples": 8,
+     "seconds": 0.4759999999999991,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.48,
+     "projector": 4.096681622267617e-07,
+     "pprob_gam": 1.698043685083306e-05,
+     "pprob_b": 8.431338288983348e-06,
+     "p_value": 1.5717162445971766e-05,
+     "p_value_same_surrogates": 1.3526735287427982e-11,
+     "if_R_uses_residuals": {
+      "projector": 1.2914516678286247e-11,
+      "pprob_gam": 3.824705552268881e-09,
+      "pprob_b": 1.1348316730774854e-09,
+      "p_value": 1.9604362577752e-10,
+      "p_value_same_surrogates": 4.75175454539567e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 381,
+      "R": 381,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": false,
+      "pprob_gam": false,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "airway",
+     "n_sv": 2,
+     "genes": 18816,
+     "samples": 8,
+     "seconds": 0.4309999999999974,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.36,
+     "projector": 4.976028194353388e-06,
+     "pprob_gam": 3.991340816322797e-05,
+     "pprob_b": 9.77664710697379e-05,
+     "p_value": 5.1065744013145675e-05,
+     "p_value_same_surrogates": 1.0668244065925592e-10,
+     "if_R_uses_residuals": {
+      "projector": 1.0568140113020874e-10,
+      "pprob_gam": 5.334006458745932e-09,
+      "pprob_b": 2.0005633816211343e-09,
+      "p_value": 1.0017044971277755e-09,
+      "p_value_same_surrogates": 7.027711745877241e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 0,
+      "R": 0,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": false,
+      "pprob_gam": false,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": false,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "airway",
+     "n_sv": 3,
+     "genes": 18816,
+     "samples": 8,
+     "seconds": 0.40500000000000114,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.4,
+     "projector": 7.79320427524155e-07,
+     "pprob_gam": 2.4414565983343905e-06,
+     "pprob_b": 5.9427533219968964e-05,
+     "p_value": 1.051662640660922e-05,
+     "p_value_same_surrogates": 1.418642980866025e-11,
+     "if_R_uses_residuals": {
+      "projector": 2.1635097879890708e-10,
+      "pprob_gam": 2.213544680884638e-09,
+      "pprob_b": 6.918151385093552e-09,
+      "p_value": 2.5870150466289488e-09,
+      "p_value_same_surrogates": 8.271161533457416e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 0,
+      "R": 0,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": false,
+      "pprob_gam": false,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "airway",
+     "n_sv": 4,
+     "genes": 18816,
+     "samples": 8,
+     "seconds": 0.3130000000000024,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.33,
+     "projector": 9.77170865890109e-08,
+     "pprob_gam": 6.189711606596759e-07,
+     "pprob_b": 1.9964769237823532e-05,
+     "p_value": 1.3584049182280289e-05,
+     "p_value_same_surrogates": 5.0936255213684944e-11,
+     "if_R_uses_residuals": {
+      "projector": 2.6830093702301383e-11,
+      "pprob_gam": 1.7475949576351013e-09,
+      "pprob_b": 3.015517391347089e-09,
+      "p_value": 1.5221897076145297e-09,
+      "p_value_same_surrogates": 1.8252066524837574e-13,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 6,
+      "R": 6,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "airway",
+     "n_sv": 5,
+     "genes": 18816,
+     "samples": 8,
+     "seconds": 0.4440000000000026,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.27,
+     "projector": 6.319465439830196e-08,
+     "pprob_gam": 3.570718409950935e-06,
+     "pprob_b": 6.551921917952175e-05,
+     "p_value": 2.1460868179556947e-05,
+     "p_value_same_surrogates": 1.0685563545109744e-11,
+     "if_R_uses_residuals": {
+      "projector": 9.64877766573835e-09,
+      "pprob_gam": 5.706812595818178e-07,
+      "pprob_b": 6.458847512380572e-06,
+      "p_value": 3.7017097126446075e-06,
+      "p_value_same_surrogates": 2.201017146319373e-12,
+      "within_limits": false
+     },
+     "calls": {
+      "python": 0,
+      "R": 0,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": false,
+      "pprob_b": false,
+      "p_value": false,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "bottomly",
+     "n_sv": 1,
+     "genes": 10310,
+     "samples": 21,
+     "seconds": 0.3930000000000007,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.29,
+     "projector": 5.168060424054488e-12,
+     "pprob_gam": 9.050552529643596e-10,
+     "pprob_b": 8.188019151589288e-10,
+     "p_value": 3.73115205398733e-10,
+     "p_value_same_surrogates": 5.408928860362039e-11,
+     "if_R_uses_residuals": {
+      "projector": 5.270617275954237e-12,
+      "pprob_gam": 3.2562741392183625e-10,
+      "pprob_b": 8.108673732465377e-10,
+      "p_value": 3.7848391087891287e-10,
+      "p_value_same_surrogates": 7.671641100159832e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 1285,
+      "R": 1285,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "bottomly",
+     "n_sv": 2,
+     "genes": 10310,
+     "samples": 21,
+     "seconds": 0.3810000000000002,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.25,
+     "projector": 5.818130699442037e-12,
+     "pprob_gam": 1.9288148855878262e-10,
+     "pprob_b": 7.041535132756849e-10,
+     "p_value": 1.5719914259193501e-10,
+     "p_value_same_surrogates": 1.0563672159236148e-10,
+     "if_R_uses_residuals": {
+      "projector": 5.865960495121669e-12,
+      "pprob_gam": 1.9334367440393407e-10,
+      "pprob_b": 7.608549346116433e-10,
+      "p_value": 1.550340966716135e-10,
+      "p_value_same_surrogates": 9.447997939560082e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 2131,
+      "R": 2131,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": false,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "bottomly",
+     "n_sv": 3,
+     "genes": 10310,
+     "samples": 21,
+     "seconds": 0.36700000000000443,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.29,
+     "projector": 5.545619519153888e-11,
+     "pprob_gam": 2.5749880006031844e-10,
+     "pprob_b": 4.141993414918943e-10,
+     "p_value": 9.884554286188063e-10,
+     "p_value_same_surrogates": 6.779494743369696e-10,
+     "if_R_uses_residuals": {
+      "projector": 4.8374304562059933e-11,
+      "pprob_gam": 2.2495427742796892e-10,
+      "pprob_b": 5.387819079771816e-10,
+      "p_value": 1.8258261569314982e-10,
+      "p_value_same_surrogates": 8.881784197001252e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 2387,
+      "R": 2387,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": false,
+      "calls": true
+     },
+     "passed": false
+    },
+    {
+     "data": "bottomly",
+     "n_sv": 4,
+     "genes": 10310,
+     "samples": 21,
+     "seconds": 0.3739999999999952,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.25,
+     "projector": 2.1264046079494392e-11,
+     "pprob_gam": 6.905862548478581e-10,
+     "pprob_b": 6.814587782955073e-10,
+     "p_value": 4.117658436442184e-10,
+     "p_value_same_surrogates": 1.8914980692841254e-11,
+     "if_R_uses_residuals": {
+      "projector": 2.1933940774765404e-11,
+      "pprob_gam": 6.9745953457101e-10,
+      "pprob_b": 7.13188175183177e-10,
+      "p_value": 4.741057546553407e-10,
+      "p_value_same_surrogates": 9.181544413650045e-14,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 1756,
+      "R": 1756,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "bottomly",
+     "n_sv": 5,
+     "genes": 10310,
+     "samples": 21,
+     "seconds": 0.3649999999999949,
+     "R_reordered": null,
+     "error": "",
+     "seconds_python": 0.28,
+     "projector": 7.032727733502497e-10,
+     "pprob_gam": 4.111412321705643e-10,
+     "pprob_b": 2.1657141635600397e-09,
+     "p_value": 1.5381508289280532e-09,
+     "p_value_same_surrogates": 1.6767587318611277e-11,
+     "if_R_uses_residuals": {
+      "projector": 3.5035607748312714e-10,
+      "pprob_gam": 4.119687924131199e-10,
+      "pprob_b": 1.0583314224987816e-09,
+      "p_value": 6.108183958630775e-10,
+      "p_value_same_surrogates": 1.2956302697375577e-13,
+      "within_limits": true
+     },
+     "calls": {
+      "python": 1786,
+      "R": 1786,
+      "different_rows": []
+     },
+     "gates": {
+      "projector": true,
+      "pprob_gam": true,
+      "pprob_b": true,
+      "p_value": true,
+      "p_value_same_surrogates": true,
+      "calls": true
+     },
+     "passed": true
+    }
+   ],
+   "num_sv": [
+    {
+     "data": "griffith",
+     "python": 1,
+     "R": 1,
+     "pvalues": [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "passed": true
+    },
+    {
+     "data": "zebrafish",
+     "python": 2,
+     "R": 2,
+     "pvalues": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "passed": true
+    },
+    {
+     "data": "airway",
+     "python": 2,
+     "R": 2,
+     "pvalues": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "passed": true
+    },
+    {
+     "data": "bottomly",
+     "python": 2,
+     "R": 2,
+     "pvalues": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "passed": true
+    }
+   ],
+   "combat": [
+    {
+     "data": "olf",
+     "option": "parametric",
+     "groups": false,
+     "features": 33297,
+     "maximum": 7.105427357601002e-15,
+     "median": 4.440892098500626e-16,
+     "constant_features": 0,
+     "p_value": 5.495603971894525e-14,
+     "calls": {
+      "python": 952,
+      "R": 952,
+      "different_rows": []
+     },
+     "seconds_python": 0.32,
+     "seconds_R": 8.141999999999996,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "olf",
+     "option": "mean_only",
+     "groups": false,
+     "features": 33297,
+     "maximum": 3.552713678800501e-15,
+     "median": 0.0,
+     "constant_features": 0,
+     "p_value": 6.505906924303417e-14,
+     "calls": {
+      "python": 401,
+      "R": 401,
+      "different_rows": []
+     },
+     "seconds_python": 0.09,
+     "seconds_R": 3.23299999999999,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "olf",
+     "option": "ref_batch",
+     "groups": false,
+     "features": 33297,
+     "maximum": 2.3092638912203256e-14,
+     "median": 2.220446049250313e-16,
+     "constant_features": 0,
+     "p_value": 1.8662849043948881e-13,
+     "calls": {
+      "python": 1069,
+      "R": 1069,
+      "different_rows": []
+     },
+     "seconds_python": 0.25,
+     "seconds_R": 3.3569999999999993,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "olf",
+     "option": "nonparametric",
+     "groups": false,
+     "features": 500,
+     "maximum": 4.440892098500626e-15,
+     "median": 4.440892098500626e-16,
+     "constant_features": 0,
+     "p_value": 2.653433028854124e-14,
+     "calls": {
+      "python": 12,
+      "R": 12,
+      "different_rows": []
+     },
+     "seconds_python": 0.04,
+     "seconds_R": 2.859000000000009,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "olf",
+     "option": "parametric",
+     "groups": true,
+     "features": 33297,
+     "maximum": 1.2434497875801753e-14,
+     "median": 4.440892098500626e-16,
+     "constant_features": 0,
+     "p_value": 4.96269692007445e-14,
+     "calls": {
+      "python": 1279,
+      "R": 1279,
+      "different_rows": []
+     },
+     "seconds_python": 0.4,
+     "seconds_R": 4.113999999999976,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "olf",
+     "option": "mean_only",
+     "groups": true,
+     "features": 33297,
+     "maximum": 5.329070518200751e-15,
+     "median": 0.0,
+     "constant_features": 0,
+     "p_value": 1.2434497875801753e-13,
+     "calls": {
+      "python": 470,
+      "R": 470,
+      "different_rows": []
+     },
+     "seconds_python": 0.13,
+     "seconds_R": 3.549999999999983,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "olf",
+     "option": "ref_batch",
+     "groups": true,
+     "features": 33297,
+     "maximum": 4.973799150320701e-14,
+     "median": 4.440892098500626e-16,
+     "constant_features": 0,
+     "p_value": 2.0061730054976579e-13,
+     "calls": {
+      "python": 6733,
+      "R": 6733,
+      "different_rows": []
+     },
+     "seconds_python": 0.35,
+     "seconds_R": 4.15900000000002,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "olf",
+     "option": "nonparametric",
+     "groups": true,
+     "features": 500,
+     "maximum": 1.2434497875801753e-14,
+     "median": 4.440892098500626e-16,
+     "constant_features": 0,
+     "p_value": 2.1538326677728037e-14,
+     "calls": {
+      "python": 30,
+      "R": 30,
+      "different_rows": []
+     },
+     "seconds_python": 0.05,
+     "seconds_R": 3.002999999999986,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "parametric",
+     "groups": false,
+     "features": 22223,
+     "maximum": 5.329070518200751e-15,
+     "median": 0.0,
+     "constant_features": 7,
+     "p_value": 4.618527782440651e-14,
+     "calls": {
+      "python": 2309,
+      "R": 2309,
+      "different_rows": []
+     },
+     "seconds_python": 0.23,
+     "seconds_R": 2.0389999999999873,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "mean_only",
+     "groups": false,
+     "features": 22223,
+     "maximum": 3.552713678800501e-15,
+     "median": 0.0,
+     "constant_features": 7,
+     "p_value": 5.573319583618286e-14,
+     "calls": {
+      "python": 931,
+      "R": 931,
+      "different_rows": []
+     },
+     "seconds_python": 0.04,
+     "seconds_R": 1.9170000000000016,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "ref_batch",
+     "groups": false,
+     "features": 22223,
+     "maximum": 1.4210854715202004e-14,
+     "median": 0.0,
+     "constant_features": 7,
+     "p_value": 1.8207657603852567e-13,
+     "calls": {
+      "python": 2105,
+      "R": 2105,
+      "different_rows": []
+     },
+     "seconds_python": 0.16,
+     "seconds_R": 2.2869999999999777,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "nonparametric",
+     "groups": false,
+     "features": 500,
+     "maximum": 5.329070518200751e-15,
+     "median": 0.0,
+     "constant_features": 0,
+     "p_value": 1.7430501486614958e-14,
+     "calls": {
+      "python": 29,
+      "R": 29,
+      "different_rows": []
+     },
+     "seconds_python": 0.03,
+     "seconds_R": 1.995999999999981,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "parametric",
+     "groups": true,
+     "features": 22223,
+     "maximum": 7.105427357601002e-15,
+     "median": 8.881784197001252e-16,
+     "constant_features": 7,
+     "p_value": 6.683542608243442e-14,
+     "calls": {
+      "python": 3347,
+      "R": 3347,
+      "different_rows": []
+     },
+     "seconds_python": 0.46,
+     "seconds_R": 2.8940000000000055,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "mean_only",
+     "groups": true,
+     "features": 22223,
+     "maximum": 5.329070518200751e-15,
+     "median": 0.0,
+     "constant_features": 7,
+     "p_value": 5.928590951498336e-14,
+     "calls": {
+      "python": 1367,
+      "R": 1367,
+      "different_rows": []
+     },
+     "seconds_python": 0.06,
+     "seconds_R": 1.9569999999999936,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "ref_batch",
+     "groups": true,
+     "features": 22223,
+     "maximum": 1.5298873279334657e-13,
+     "median": 1.7763568394002505e-15,
+     "constant_features": 7,
+     "p_value": 1.8662849043948881e-13,
+     "calls": {
+      "python": 11711,
+      "R": 11711,
+      "different_rows": []
+     },
+     "seconds_python": 0.29,
+     "seconds_R": 2.561000000000007,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    },
+    {
+     "data": "imr90",
+     "option": "nonparametric",
+     "groups": true,
+     "features": 500,
+     "maximum": 8.881784197001252e-15,
+     "median": 8.881784197001252e-16,
+     "constant_features": 0,
+     "p_value": 4.8627768478581856e-14,
+     "calls": {
+      "python": 91,
+      "R": 91,
+      "different_rows": []
+     },
+     "seconds_python": 0.03,
+     "seconds_R": 2.15300000000002,
+     "gates": {
+      "values": true,
+      "unchanged": true,
+      "p_values": true,
+      "calls": true
+     },
+     "passed": true
+    }
+   ],
+   "combatseq": [
+    {
+     "data": "bottomly",
+     "kind": "no_group",
+     "shape": [
+      36536,
+      21
+     ],
+     "adjusted_genes": 12307,
+     "cells_changed_by_correction": 197446,
+     "different_cells": 0,
+     "common_dispersion": 3.71033093138351e-10,
+     "dispersion": 4.91105604416564e-06,
+     "gamma": 2.9300459725156713e-08,
+     "R_reordered": null,
+     "seconds_python": 5.13,
+     "seconds_R": 6.503999999999991,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": true
+     },
+     "passed": true
+    },
+    {
+     "data": "bottomly",
+     "kind": "group",
+     "shape": [
+      36536,
+      21
+     ],
+     "adjusted_genes": 12307,
+     "cells_changed_by_correction": 197037,
+     "different_cells": 0,
+     "common_dispersion": 6.341078773175468e-10,
+     "dispersion": 3.7131868683148994e-06,
+     "gamma": 1.1714072079005433e-07,
+     "R_reordered": null,
+     "seconds_python": 7.18,
+     "seconds_R": 9.27200000000002,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": true
+     },
+     "passed": true
+    },
+    {
+     "data": "bottomly",
+     "kind": "group_ignored",
+     "shape": [
+      36536,
+      21
+     ],
+     "adjusted_genes": 12307,
+     "cells_changed_by_correction": 197446,
+     "different_cells": 0,
+     "common_dispersion": 3.71033093138351e-10,
+     "dispersion": 4.91105604416564e-06,
+     "gamma": 2.9300459725156713e-08,
+     "R_reordered": null,
+     "seconds_python": 4.82,
+     "seconds_R": 8.063999999999993,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": true
+     },
+     "passed": true
+    },
+    {
+     "data": "bottomly",
+     "kind": "shrink",
+     "shape": [
+      500,
+      21
+     ],
+     "adjusted_genes": 185,
+     "cells_changed_by_correction": 2611,
+     "different_cells": 0,
+     "common_dispersion": 1.5633642158618954e-09,
+     "dispersion": 1.5330501730304036e-06,
+     "gamma": 2.995678732853335e-09,
+     "R_reordered": null,
+     "seconds_python": 0.35,
+     "seconds_R": 1.872000000000014,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": true
+     },
+     "passed": true
+    },
+    {
+     "data": "pasilla",
+     "kind": "no_group",
+     "shape": [
+      14599,
+      7
+     ],
+     "adjusted_genes": 11141,
+     "cells_changed_by_correction": 61276,
+     "different_cells": 0,
+     "common_dispersion": 3.496023470717091e-10,
+     "dispersion": 3.732147424218013e-06,
+     "gamma": 1.3629640194245951e-08,
+     "R_reordered": null,
+     "seconds_python": 1.63,
+     "seconds_R": 2.651999999999987,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": true
+     },
+     "passed": true
+    },
+    {
+     "data": "pasilla",
+     "kind": "group",
+     "shape": [
+      14599,
+      7
+     ],
+     "adjusted_genes": 11141,
+     "cells_changed_by_correction": 61484,
+     "different_cells": 11,
+     "common_dispersion": 5.854395301874149e-09,
+     "dispersion": 3.2571297689742984e-05,
+     "gamma": 0.00020369652027224863,
+     "R_reordered": null,
+     "seconds_python": 2.73,
+     "seconds_R": 3.0060000000000002,
+     "different_cells_with_R_dispersions": 11,
+     "cells": [
+      { "gene": 930, "sample": 0, "count": 3018, "R": 2747, "surva": 2748, "surva_with_R_dispersions": 2748 },
+      { "gene": 2878, "sample": 6, "count": 1521, "R": 1526, "surva": 1525, "surva_with_R_dispersions": 1525 },
+      { "gene": 3019, "sample": 6, "count": 1823, "R": 1765, "surva": 1764, "surva_with_R_dispersions": 1764 },
+      { "gene": 4282, "sample": 0, "count": 5818, "R": 5532, "surva": 5533, "surva_with_R_dispersions": 5533 },
+      { "gene": 6369, "sample": 0, "count": 13022, "R": 13102, "surva": 13105, "surva_with_R_dispersions": 13105 },
+      { "gene": 6369, "sample": 1, "count": 18236, "R": 18942, "surva": 18946, "surva_with_R_dispersions": 18946 },
+      { "gene": 6369, "sample": 2, "count": 7471, "R": 7137, "surva": 7139, "surva_with_R_dispersions": 7139 },
+      { "gene": 6369, "sample": 3, "count": 8906, "R": 8822, "surva": 8824, "surva_with_R_dispersions": 8824 },
+      { "gene": 6369, "sample": 4, "count": 14876, "R": 15658, "surva": 15661, "surva_with_R_dispersions": 15661 },
+      { "gene": 6369, "sample": 5, "count": 8539, "R": 8041, "surva": 8042, "surva_with_R_dispersions": 8042 },
+      { "gene": 6369, "sample": 6, "count": 9464, "R": 9625, "surva": 9626, "surva_with_R_dispersions": 9626 }
+     ],
+     "gates": {
+      "integers": false,
+      "unchanged_genes": true,
+      "common_dispersion": true
+     },
+     "passed": false,
+     "different_cells_with_edgeR_5_constant": 0
+    },
+    {
+     "data": "pasilla",
+     "kind": "group_ignored",
+     "shape": [
+      14599,
+      7
+     ],
+     "adjusted_genes": 11141,
+     "cells_changed_by_correction": 61276,
+     "different_cells": 0,
+     "common_dispersion": 3.496023470717091e-10,
+     "dispersion": 3.732147424218013e-06,
+     "gamma": 1.3629640194245951e-08,
+     "R_reordered": null,
+     "seconds_python": 1.64,
+     "seconds_R": 2.343999999999994,
+     "gates": {
+      "integers": true,
+      "unchanged_genes": true,
+      "common_dispersion": true
+     },
+     "passed": true
+    }
+   ]
+  }
+ },
+ "values_changed_in_R": {
+  "combatseq_pasilla_group": {
+   "values": 11,
+   "largest": 4.0
+  }
+ },
+ "passed": false
+}

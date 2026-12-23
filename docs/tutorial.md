@@ -1,8 +1,8 @@
 # From a table to a result that accounts for batches
 
 This tutorial follows the order of the guide of the R package sva, in Python and with small
-simulated data. It takes a few seconds to run and also needs pandas. `fsva` and `combat` are
-newer than version 0.1.0rc2.
+simulated data. It takes a few seconds to run and also needs pandas. `combat`, `combat_seq`
+and `fsva` need version 0.2.0rc1.
 
 If your data have batches, decide first what you know:
 
