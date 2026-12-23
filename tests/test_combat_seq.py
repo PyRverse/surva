@@ -383,6 +383,44 @@ def test_fits_far_from_the_maximum_are_named(monkeypatch):
     assert np.all(stopped[1] > 3 * finished[1])  # All counts of the gene are wrong.
 
 
+# One batch with little variation, with the outputs of reference/edger_dispersions.R.
+QUIET = np.array([[9293, 22459, 10097, 58615, 6653, 56878, 7292, 26362],
+                  [163926, 6806, 169318, 10040, 143596, 10056, 148274, 7061],
+                  [21877, 28137, 21675, 27562, 22133, 27557, 21886, 29105],
+                  [47713, 636, 59745, 14934, 15019, 13103, 21407, 1083]])
+QUIET = np.vstack([QUIET, 10**7 - QUIET.sum(axis=0)])
+QUIET_GROUP = np.tile([0, 1], 4)
+QUIET_COVARIATE = np.array([-0.6, 2.4, -0.8, -0.4, 0.4, -0.3, 0.1, 1.9])
+QUIET_DISPERSIONS = {  # The common dispersion, and those of the genes.
+    True: (1.51084851888e-05, [2.36070081075e-07, 1.24797377845e-05, 0.000149248569342,
+                               2.36070081075e-07, 3.14216200451e-06]),  # edgeR 4.10.7
+    False: (1.51657516807e-05, [2.36964870011e-07, 1.25242516165e-05, 0.000149229638679,
+                                2.36964870011e-07, 3.14183043943e-06])}  # edgeR 5.0.1
+
+
+@pytest.mark.parametrize("old", [True, False])
+def test_dispersions_use_the_chosen_constant(old):
+    options = (0.0,) if old else ()
+    common, genewise = QUIET_DISPERSIONS[old]
+    y, offset = QUIET.astype(float), np.log(QUIET.sum(axis=0))
+    design = np.column_stack([np.ones(8), QUIET_GROUP, QUIET_COVARIATE])
+    # The two constants differ by 4e-3. With the old one the difference from R is 6e-6, which
+    # fails the protocol; see docs/bioc-3.24.md.
+    assert nb.common_dispersion(y, offset, design, *options) == pytest.approx(common, rel=1e-4)
+    found = nb.genewise_dispersions(y, offset, design, common, *options)
+    # With the other constant one gene is off by 4e-5, and with the old one another 16-fold.
+    np.testing.assert_allclose(found, genewise, rtol=1e-5)
+
+    # The same batch twice, so that combat_seq has to pass the constant on to both functions.
+    fit = combat_seq(np.hstack([QUIET, QUIET]), np.repeat([0, 1], 8), np.tile(QUIET_GROUP, 2),
+                     np.tile(QUIET_COVARIATE, 2), standardize=False, edger_4_10_7=old,
+                     return_fit=True)
+    np.testing.assert_allclose(fit.common_dispersion, common, rtol=1e-4)
+    for own, dispersion in zip(fit.common_dispersion, fit.dispersion, strict=True):
+        direct = nb.genewise_dispersions(y, offset, design, own, *options)
+        np.testing.assert_allclose(dispersion, direct, rtol=1e-6)
+
+
 def test_unfinished_means_are_solved(monkeypatch):
     # In the first row Fisher scoring swings around the maximum, and edgeR gives up after 50
     # steps. It is solved by bisection. The second row is finished within a few steps.

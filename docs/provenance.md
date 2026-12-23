@@ -163,6 +163,8 @@ differences. One corrected constant was taken over from it, 2/3 in the deviance 
 limit (`src/compute_nbdev.c`), and nothing else.
 [`reference/edger_constant.R`](../reference/edger_constant.R) fits one simulated gene with either
 version and prints numbers used in `tests/test_combat_seq.py`.
+[`reference/edger_dispersions.R`](../reference/edger_dispersions.R) does the same for the dispersions
+of one simulated batch.
 
 ## Existing Python work
 
