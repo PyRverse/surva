@@ -15,9 +15,9 @@ They are the project's own rules. No independent statistician has reviewed them.
 New methods target Bioconductor 3.24. The methods Surva has now stay pinned to 3.23.
 
 **What the repeat with 3.24 showed:** the limits were the original ones. `sva`, `svaseq`, `num.sv`,
-`f.pvalue` and `fsva` pass and fail in the same cases as before, all 165 ComBat cases pass, and 14 of
-65 ComBat-seq cases fail (15 with 3.23). No call at a false discovery rate of 0.05 differs. The R
-code of sva is identical in both versions. edgeR 5.0.1 corrected a
+`f.pvalue` and `fsva` pass and fail in the same cases as before, all 165 ComBat cases pass, and
+14 of 65 ComBat-seq cases fail (15 with 3.23). No call at a false discovery rate of 0.05
+differs. The R code of sva is identical in both versions. edgeR 5.0.1 corrected a
 [constant](bioc-3.24.md#the-corrected-constant-in-edger-501) that Surva keeps as in 4.10.7. One slow
 ComBat fit was left out.
 

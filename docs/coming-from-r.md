@@ -90,8 +90,8 @@ R prints progress messages; Surva does not.
 
 ### Newer Bioconductor versions
 
-Surva is pinned to Bioconductor 3.23. Against [3.24](bioc-3.24.md) the results are the same, except for
-a few ComBat-seq counts.
+Surva is pinned to Bioconductor 3.23. Against [3.24](bioc-3.24.md) the results are the same,
+except for a few ComBat-seq counts.
 
 ## Names
 

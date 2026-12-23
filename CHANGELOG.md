@@ -46,7 +46,15 @@ the [release page](docs/release-0.2.0rc1.md).
 
 ### Evidence
 
-- @@EVIDENCE@@
+- The recorded comparisons were [repeated with Bioconductor 3.24](docs/bioc-3.24.md) (sva 3.62.1,
+  edgeR 5.0.1). No call changed; 14 of 65 ComBat-seq cases fail, 15 with 3.23. ComBat-seq keeps
+  a mistake of edgeR 4.10.7 that edgeR 5.0.1 corrected.
+- [Public data](docs/public-data.md): ComBat and ComBat-seq agree on every new set with the pinned
+  versions. 11 of 21 `svaseq` fits exceed a limit, mostly because of rounding in R.
+- [False positives with real effects](docs/real-effects.md): the usual workflow can give too many,
+  in R as well. Five iterations can be too few, and with 96 samples in which a hidden factor
+  related to the groups acts on every feature, more did not reliably help.
+- [False positives without real effects](docs/false-positives.md) were close to nominal.
 - A [tutorial](docs/tutorial.md), [how results are judged against R](docs/acceptance.md) and
   [coming from R](docs/coming-from-r.md).
 

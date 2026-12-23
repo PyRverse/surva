@@ -48,6 +48,9 @@ the observed false positive rate above nominal. The low-count construction
 scales the latent linear predictor by 0.4 before exponentiation. Differences
 in sensitivity therefore cannot be attributed to depth alone.
 
+A later study explains the high rate in the partial case: see
+[false positives with real effects](real-effects.md).
+
 ## Scope of the cases
 
 These notes qualify the prespecified design above without changing the

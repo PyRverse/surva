@@ -71,7 +71,8 @@ freedom. Followed step by step, zebrafish starts with equal surrogates. The smoo
 differs by 1e-8, as usual, and each of the five iterations enlarges this about tenfold, to 2e-5. R
 changes by 2.7e-5 when its samples are reordered, Surva by 8e-9. **Do not fit so many
 surrogates that hardly any residual degrees of freedom are left.** The p-values then depend on
-rounding: here they differ by up to 0.0078 between the tools, and by 0.020 between sample orders in R.
+rounding: here they differ by up to 0.0078 between the tools, and by 0.020 between sample
+orders in R.
 
 **Number of surrogates.** With shared permutations both tools chose 1 for griffith and 2 for
 zebrafish, airway and bottomly.

@@ -35,11 +35,12 @@ nearly repeated singular values, near-zero and mixed weights, deficient weighted
 
 ## Outside the release scope
 
-The following are not part of 0.2.0rc1: variance filtering (`vfilter`), two-step SVA,
-the Leek dimension estimator, quality SVA (`qsva`), `psva`, `sva_network`, sparse, missing-data
-or out-of-core inputs, R RNG compatibility and bitwise equality with R. Surva also has no Bioconductor object layer and makes no
-power, FDR-calibration or large-data performance claims. The [false-positive
-study](false-positives.md) and the [timings](speed.md#speed) show what was measured.
+The following are not part of 0.2.0rc1: variance filtering (`vfilter`), two-step SVA, the Leek
+dimension estimator, quality SVA (`qsva`), `psva`, `sva_network`, sparse, missing-data or
+out-of-core inputs, R RNG compatibility and bitwise equality with R. Surva also has no
+Bioconductor object layer and makes no power, FDR-calibration or large-data performance claims.
+The [false-positive study](false-positives.md) and the [timings](speed.md#speed) show what was
+measured.
 
 ## Scope decision on ComBat
 
@@ -292,17 +293,29 @@ the batch effects and dispersions.
   an unstable result. Surva now gives such a feature p = 1, which resolved the first five. The
   other two remain. Surva does not warn about a copy. Do not fit surrogates when the estimated
   number is zero.
-- **Tests with surrogates in the model can give too many false positives**, because the
-  surrogates come from the same data. The [false-positive study](false-positives.md) found
-  rates close to nominal in data without any group effect, but the [stress study](stress.md)
-  found 7.9% in place of 5% in smaller data with real effects.
-- **Real RNA-seq counts can exceed the 1e-7 gate.** In an exploratory comparison on
-  three public count data sets, 6 of 16 `svaseq` fits had larger projector differences
-  from sva 3.60.0. Five were at most 5.0e-6. The sixth was 3.7e-4, with three surrogates
-  and one residual degree of freedom, and moved adjusted p-values by up to 0.22. No call
-  at a false discovery rate of 0.05 changed, but 6 of the 16 fits had no calls in either
-  tool. This comparison is not archived here and needs a recorded rerun. It
-  was made before the smoothing constants were corrected.
+- **Tests with surrogates in the model can give too many false positives, as in R.** In
+  [simulations with real effects](real-effects.md) and a hidden factor related to the groups, 9.4%
+  of the unaffected features had p < 0.05 in place of 5%. Five iterations, the default of
+  both tools, were too few: `n_iter=50` gave 5.2%. With 96 samples the rate was about 62% in both
+  tools, and more iterations did not reliably help. Rates were close to nominal in data
+  [without any group effect](false-positives.md).
+- **Surva can stop where R returns a result.** If nearly every feature is associated with the
+  groups, `sva` often fails with "local-FDR density became nonpositive": for 11% to 58% of the
+  simulated data sets with 96 samples, and for more with 50 iterations. R's results were
+  often wrong there, but [not always](real-effects.md#where-surva-stops).
+- **Small or nearly saturated fits on real counts can exceed our limits.** In a recorded
+  [comparison on four public count sets](public-data.md), 11 of 21 `svaseq` fits failed at least
+  one limit, 5 of them the 1e-7 limit for the projection matrix. The fits with a handful of
+  samples failed most. No call at a false discovery rate of 0.05 changed, but 6 of the 11 have
+  no calls in either tool. In 9 of the 11 the cause is rounding in R's F test. Leave more than one
+  or two residual degrees of freedom: with one left, p-values differed by up to 0.0078, and R's
+  own by 0.020 when its samples were reordered. This replaces an exploratory comparison, not
+  archived, in which 6 of 16 fits exceeded 1e-7. It was made before the smoothing constants were
+  corrected.
+- **ComBat-seq follows edgeR 4.10.7, also in a mistake that edgeR 5.0.1 corrected.** This can
+  change some counts against current R, usually by a few. In one simulated gene with little
+  variation Surva gives 7,594 where edgeR 5 gives 1,670, which is the better value. See [the
+  details](bioc-3.24.md#the-corrected-constant-in-edger-501).
 - **Two smoothing constants differed from R** in 0.1.0rc2 and affected every IRW fit
   slightly. They are corrected since, and most errors against R fell. The failure at seed
   75111 below remains. See [the results](speed.md#two-smoothing-constants).

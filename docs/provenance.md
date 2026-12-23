@@ -155,7 +155,7 @@ rows and samples of differing cells are in
 | airway | Bioconductor airway 1.34.0 |
 | pasilla | Bioconductor pasilla 1.42.0 |
 | olf, imr90 | Bioconductor HarmanData 1.42.0 |
-| bottomly | count table and sample table of [ReCount](http://bowtie-bio.sourceforge.net/recount/) |
+| bottomly | count table and sample table of [ReCount](http://bowtie-bio.sourceforge.net/recount/index.shtml) |
 
 The [rerun with Bioconductor 3.24](bioc-3.24.md) used sva 3.62.1 and edgeR 5.0.1 as references.
 The C source of edgeR 5.0.1 (GPL-2.0-or-later) was compared with that of 4.10.7 to explain

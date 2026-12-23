@@ -48,8 +48,8 @@ R's F test, and one data set on which Surva stops where R returns an unstable re
 ## Changes in R itself
 
 The new fixtures differ from the committed ones by at most 5e-12, apart from those of ComBat-seq.
-There corrected counts change by up to 13, and dispersions change too. The R code of sva is the same in
-both versions, so this comes from edgeR.
+There corrected counts change by up to 13, and dispersions change too. The R code of sva is the
+same in both versions, so this comes from edgeR.
 
 ## ComBat-seq cells that differ
 
@@ -68,10 +68,10 @@ both versions, so this comes from edgeR.
 | `high_counts_dispersed`, gene 1049 | 6 | | 24, of 5.6 million | rounding in the fit of this gene |
 
 Five more cases have identical counts and fail only the 1e-6 limit for the common dispersion:
-`numeric_covariates` (with and without shrinkage), `text_covariates_only` and `nearly_poisson` in the
-first fixture, and `several` in the second. R's own common dispersion changes as much or more in all
-five when its samples are reordered, except for `nearly_poisson`, where R changes by a factor of 2.7 and
-Surva differs by a factor of 3.5.
+`numeric_covariates` (with and without shrinkage), `text_covariates_only` and `nearly_poisson`
+in the first fixture, and `several` in the second. R's own common dispersion changes as much or
+more in all five when its samples are reordered, except for `nearly_poisson`, where R changes
+by a factor of 2.7 and Surva differs by a factor of 3.5.
 
 - **Rounding in the common dispersion**: the cells are identical when Surva is given R's
   dispersions. This explains 245 of the 261.
@@ -87,18 +87,19 @@ time, but two that had only dispersion differences now have differing cells
 ## The corrected constant in edgeR 5.0.1
 
 For dispersions below 1e-4, edgeR computes the deviance with a short series. In edgeR 4.10.7 the
-C code writes one of its constants as `2/3`, which in C is a division of integers and gives 0. edgeR 5.0.1
-writes `2.0 / 3.0`. The deviance decides which fitting steps are accepted, so the fit of a gene can end
-at another point.
+C code writes one of its constants as `2/3`, which in C is a division of integers and gives 0.
+edgeR 5.0.1 writes `2.0 / 3.0`. The deviance decides which fitting steps are accepted, so the
+fit of a gene can end at another point.
 
 Surva follows the pinned 4.10.7, mistake included. When the constant was changed in Surva, the
 10 cells above and all 11 differing cells of the [pasilla data](public-data.md#combat-seq) became
 identical to R.
 
 **Usually this changes a few counts, but not always.** For one simulated gene the difference is
-large: edgeR 5 turns a count of 571 into 1,670 and Surva, like edgeR 4.10.7, into 7,594. There the old
-constant stops the fit far from the solution, so the value of edgeR 5 is the better one. This is a
-known mistake that Surva keeps for now; changing it would mean changing the pinned reference.
+large: edgeR 5 turns a count of 571 into 1,670 and Surva, like edgeR 4.10.7, into 7,594. There
+the old constant stops the fit far from the solution, so the value of edgeR 5 is the better
+one. This is a known mistake that Surva keeps for now; changing it would mean changing the
+pinned reference.
 
 ## Not done
 
