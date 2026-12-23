@@ -191,11 +191,12 @@ def sva(data, model, null_model=None, *, n_sv=None, method="irw", controls=None,
     length overrides ``n_permutations`` and it takes precedence over ``seed``.
 
     If ``data`` and a design are both pandas DataFrames, the rows of the design are
-    matched by name to the columns of ``data``. A ``controls`` Series is matched to
-    its rows. A different order is corrected; different, duplicate or missing labels
-    raise ``ValueError``, and so do default integer labels next to named ones. Plain
-    arrays are positional. Two labelled designs must agree even if ``data`` is an
-    array. Results are arrays in the order of ``data``.
+    matched by name to the columns of ``data``. A ``controls`` Series is matched to its
+    rows. A different order is corrected; different, duplicate or missing labels raise
+    ``ValueError``, and so do default integer labels (0, 1, 2, ...) next to names or
+    next to the same integers in another order. Plain arrays are positional. Two
+    labelled designs must agree even if ``data`` is an array. Results are arrays in the
+    order of ``data``.
 
     No covariates are removed from the input matrix. Include the returned
     sample covariates in a downstream model appropriate to the assay.

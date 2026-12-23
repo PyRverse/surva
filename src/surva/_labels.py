@@ -44,7 +44,11 @@ def _check(labels, name, kind):
 
 
 def _order(labels, reference, name, reference_name, kind):
-    """Return the positions that put ``labels`` in reference order; None if they already are."""
+    """Return the positions that put ``labels`` in reference order; None if they already are.
+
+    Labels 0, 1, 2, ... are what pandas assigns when none are given, so they may be row
+    numbers and not names. They are accepted only next to the same labels in the same order.
+    """
     _check(reference, reference_name, kind)
     _check(labels, name, kind)
     if labels == reference:
@@ -53,19 +57,30 @@ def _order(labels, reference, name, reference_name, kind):
     known = set(reference)
     absent = [label for label in reference if label not in position]
     unknown = [label for label in labels if label not in known]
+    default = [
+        table
+        for table, values in ((name, labels), (reference_name, reference))
+        if values == list(range(len(values)))
+    ]
     if not absent and not unknown:
+        if default:
+            raise ValueError(
+                f"{default[0]} has default integer labels, and {name} and {reference_name} have "
+                f"them in a different order, so they may be positions or {kind} names; give both "
+                "the same labels in the same order, or pass plain arrays if the order is already "
+                "the same"
+            )
         return [position[label] for label in reference]
     parts = [f"{name} and {reference_name} have different {kind} labels"]
     if absent:
         parts.append(f"only in {reference_name}: {_show(absent)}")
     if unknown:
         parts.append(f"only in {name}: {_show(unknown)}")
-    for table, values in ((name, labels), (reference_name, reference)):
-        if values == list(range(len(values))):
-            parts.append(
-                f"{table} has default integer labels; give it the {kind} labels of the other "
-                "table, or pass plain arrays if the order is already the same"
-            )
+    for table in default:
+        parts.append(
+            f"{table} has default integer labels; give it the {kind} labels of the other "
+            "table, or pass plain arrays if the order is already the same"
+        )
     raise ValueError("; ".join(parts))
 
 

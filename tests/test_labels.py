@@ -237,17 +237,64 @@ def test_unmatched_labels_are_not_checked(tables):
 
 def test_integer_labels_are_matched_as_names(tables):
     data, model, null, _ = tables
-    data, null = data.set_axis(range(20), axis=1), null.set_axis(range(20))
-    model = model.set_axis(range(20)).iloc[::-1]
+    names = range(101, 121)
+    data, null = data.set_axis(names, axis=1), null.set_axis(names)
+    model = model.set_axis(names).iloc[::-1]
     np.testing.assert_allclose(
         f_pvalues(data, model, null), f_pvalues(*tables[:3]), rtol=0, atol=1e-12
     )
+
+
+@pytest.mark.parametrize("name", [*CALLS, "estimate_n_sv"])
+def test_default_index_is_not_matched_to_reordered_integers(tables, name):
+    data, model, null, _ = tables
+    order = np.random.default_rng(8).permutation(20)
+    calls = {**CALLS, "estimate_n_sv": lambda data, model, null: estimate_n_sv(data, model)}
+    # Regrouped columns next to a new design in the same order: the index holds row numbers.
+    regrouped = data.set_axis(range(20), axis=1).iloc[:, order]
+    fresh = [table.iloc[order].reset_index(drop=True) for table in (model, null)]
+    with pytest.raises(ValueError, match="model has default integer labels.*different order"):
+        calls[name](regrouped, *fresh)
+    # The mirror case is as unclear: the data columns may be numbered in either order.
+    unnamed = data.set_axis(range(20), axis=1)
+    sorted_design = [table.reset_index(drop=True).iloc[order] for table in (model, null)]
+    with pytest.raises(ValueError, match="data has default integer labels.*different order"):
+        calls[name](unnamed, *sorted_design)
+
+
+def test_default_null_index_is_not_matched_to_reordered_integers(tables):
+    data, model, null, _ = tables
+    order = np.random.default_rng(8).permutation(20)
+    data = data.set_axis(range(20), axis=1).iloc[:, order]
+    model = model.set_axis(range(20)).iloc[order]
+    null = null.iloc[order].reset_index(drop=True)
+    for values in (data, data.to_numpy()):
+        with pytest.raises(ValueError, match="null_model has default integer labels"):
+            f_pvalues(values, model, null)
+
+
+def test_default_controls_index_is_not_matched_to_reordered_integers(tables):
+    data, model, null, controls = tables
+    data = data.set_axis(range(200)).iloc[::-1]
+    controls = controls.iloc[::-1].reset_index(drop=True)
+    for call in (sva, svaseq):
+        with pytest.raises(ValueError, match="controls has default integer labels"):
+            call(data, model, null, n_sv=1, controls=controls)
 
 
 def test_zero_dimension_controls_follow_data(tables):
     data, model, null, controls = tables
     fit = sva(data, model, null, n_sv=0, controls=controls.iloc[::-1])
     np.testing.assert_array_equal(fit.pprob_gam, controls.to_numpy())
+
+
+def test_missing_part_of_a_multiindex_label_rejected(tables):
+    data, model, null, _ = tables
+    pairs = [("donor", name) for name in model.index]
+    pairs[2] = ("donor", float("nan"))
+    model = model.set_axis(pd.MultiIndex.from_tuples(pairs))
+    with pytest.raises(ValueError, match="model has missing sample labels at positions 2"):
+        f_pvalues(data, model, null)
 
 
 def test_multiindex_samples(tables):
