@@ -121,7 +121,8 @@ corrected_counts = combat_seq(counts, batch, condition)
 ```
 
 The third argument is the biological group. Its values are always categories. Other effects to
-keep go into `covariates=`. Every batch needs two samples or more. Genes that have only zeros
+keep go into `covariates=`. Numeric ones are centred and scaled by default, because R's use of
+them as they are can give absurd counts. Every batch needs two samples or more. Genes that have only zeros
 in a batch are returned unchanged. DataFrames keep their labels.
 
 **The warning above applies to corrected counts too.** They look like raw counts and any
@@ -167,8 +168,9 @@ features before IRW. Missing values (except in `combat`), sparse inputs, unsuppo
 methods and degenerate weighted fits are rejected. Surva cannot identify confounded
 biological and nuisance effects from a design that does not distinguish them.
 
-The package has no frozen SVA, two-step SVA, Leek dimension estimation, feature filtering, or a full Bioconductor
-object/API layer. Existing Python tools already cover some related functionality; see
+The package has no frozen SVA, two-step SVA, Leek dimension estimation, feature
+filtering, or a full Bioconductor object/API layer. Existing Python tools already cover
+some related functionality; see
 [alternatives and provenance](https://github.com/PyRverse/surva/blob/main/docs/provenance.md).
 
 ## Development and attribution

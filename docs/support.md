@@ -29,7 +29,7 @@ weights, deficient weighted rank) and one public microarray cohort,
 | Feature variance filtering (`vfilter`) | No | No | Filter explicitly and preserve alignment yourself |
 | Two-step SVA / Leek dimension estimator | No | No | Rejected / absent |
 | ComBat | After 0.1.0rc2 | All options and their combinations, simulated data and [one microarray cohort](combat.md) | Log-scale data; see [ComBat](#combat) |
-| ComBat-seq | After 0.1.0rc2 | 23 simulated runs and [one public RNA-seq data set](combatseq.md) | Raw counts, two or more samples per batch; see [ComBat-seq](#combat-seq) |
+| ComBat-seq | After 0.1.0rc2 | [Simulated runs and one public RNA-seq data set](combatseq.md), and [a second set](combatseq-2.md) | Raw counts, two or more samples per batch; see [ComBat-seq](#combat-seq) |
 | fsva / qsva | No | No | Separate methods outside this release |
 | Matching samples and features by name | After 0.1.0rc2 | Not applicable | pandas objects on both sides; plain arrays are positional |
 | Sparse, missing-data or out-of-core inputs | No | No | Dense numeric arrays only. `combat` accepts missing values |
@@ -106,7 +106,7 @@ memory stays bounded, but time grows with the square of the number of features.
 ## ComBat-seq
 
 `combat_seq` follows `ComBat_seq` of sva 3.60.0, with the dispersions and model fits of edgeR
-4.10.7. The [comparison](combatseq.md) lists what was checked.
+4.10.7. The [first](combatseq.md) and [second](combatseq-2.md) comparisons list what was checked.
 
 **Do not treat corrected counts as raw data.** They are whole numbers and look like raw
 counts, so tools such as DESeq2 and edgeR accept them without a message. Those tools do not
@@ -134,18 +134,36 @@ Behaviour of R that Surva keeps:
 - `group` is a set of categories, also if it holds numbers.
 - A batch with too few samples for the group and covariates, or in which they cannot be
   separated, gets one dispersion for all genes, estimated without them. With two samples per
-  batch this is always so.
+  batch this is always so if a group or covariate is used.
 - Counts of 0 and 1 are never changed, and neither are counts in the upper 0.01% of the
-  distribution fitted to them. Large outliers therefore keep their value.
+  distribution fitted to them.
+- **Outliers are not protected.** A single very large count usually inflates the dispersion
+  fitted to its batch. It is then not in the upper 0.01% and can change a lot, and small counts
+  of the same gene can rise in all batches. In one test with eight samples, the gene
+  1, 2, 0, 3, 1, 0, 2, 289188 became 1, 46, 0, 162, 1, 0, 2, 2608 in both tools.
 - Designs without residual degrees of freedom are accepted.
 - With `shrink=True` a gene keeps its own estimates if the likelihood under every other gene is
-  too small for double precision. With many samples per batch this is the usual case, so the
-  option then does nothing.
+  too small for double precision. In simulations this started at about a hundred samples per
+  batch, earlier for higher counts. Those genes are then not shrunk.
 - `shrink=True` compares every gene with every other. Time grows with the square of the number
   of genes.
 
 What differs from R:
 
+- **Numeric covariates are centred and scaled by default.** ComBat-seq estimates the batch
+  effects at the point where all covariates are zero, and adds prior counts there. For height,
+  age or a calendar year that point is far from the data, and some genes with few reads then get
+  absurd counts. In one simulation with height in centimetres, R turned a count of 4 into
+  78,508,579,638,878 without a warning, although no input count was above 8,178.
+  Standardising leaves the model itself unchanged. `standardize=False` uses the values as they
+  are, as R does. Columns that hold only 0 and 1, and expanded categories, are never changed.
+  To get the default in R, pass covariates through `scale()` first.
+- A gene is returned unchanged, with a warning that names it, if a corrected count would be too
+  large to be an exact whole number (2^53). This happens when a few extreme counts decide the
+  fit. In our tests R did not finish on such data within a minute. The gene is False in
+  `adjusted` of the fit.
+- A warning names genes that have a corrected count more than 100 times their largest count.
+  The result is still returned, as R does without a warning. Leave such genes out.
 - `gene_subset_n` draws random genes with NumPy and `seed`. **R's random genes cannot be
   reproduced.** Without this argument nothing is random. `gene_subset_n` and `shrink_disp`
   raise an error without `shrink=True`, where R ignores them.
@@ -194,8 +212,8 @@ order is right.
 
 Everything else is positional, including one labelled input next to plain arrays. The
 indices in `permutations` are sample positions in `data`. Result arrays follow the order
-of `data`; `combat` and `combat_seq` return a DataFrame if they were given one. Labels are recognised on
-pandas objects only; pandas is not required.
+of `data`; `combat` and `combat_seq` return a DataFrame if they were given one. Labels are
+recognised on pandas objects only; pandas is not required.
 
 ## API return values
 
@@ -246,8 +264,9 @@ the batch effects and dispersions.
    `pprob_gam`. R's `sva` returns zeros, while its `ssva` returns the controls.
 9. `combat` gives clear errors or a safe result where R fails or returns rounding errors.
    The cases are listed under [ComBat](#combat).
-10. `combat_seq` rejects input that R accepts or fails on without a clear message, and draws
-    other random genes. The cases are listed under [ComBat-seq](#combat-seq).
+10. `combat_seq` standardises numeric covariates by default, leaves genes unchanged that it
+    cannot correct, rejects input that R accepts or fails on without a clear message, and
+    draws other random genes. The cases are listed under [ComBat-seq](#combat-seq).
 
 ## Known limitations
 

@@ -61,8 +61,9 @@ upstream notices and both upstream license texts are included.
 `ComBat_seq` calls edgeR for dispersions and model fits. Surva's version is in
 `src/surva/_edger`. It was copied from the `_edger` folder of
 [PyRverse/csawpy](https://github.com/PyRverse/csawpy) at revision
-`6a6c4eaececec80ae462db141624e28bf20069b8`, whose files are derived only from edgeR, limma, locfit and R and are offered under GPL-3.0-or-later by the same
-maintainer. Unused parts were removed. No other csawpy file was used.
+`6a6c4eaececec80ae462db141624e28bf20069b8`, whose files are derived only from edgeR, limma,
+locfit and R and are offered under GPL-3.0-or-later by the same maintainer. Unused parts were
+removed. No other csawpy file was used.
 
 - Package: **edgeR 4.10.7**, Bioconductor 3.23, revision
   `27ba7b39d819e68df2ecdea9f32a4b6039b2a0b5`, **GPL-2.0-or-later**.
@@ -122,8 +123,12 @@ record the estimates that `ComBat_seq` does not return.
 [`reference/combatseq_griffith.R`](../reference/combatseq_griffith.R) runs it on public counts:
 the [Griffith Lab RNA-seq course](https://rnabio.org/) subset of GEO series
 [GSE48035](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE48035). The course
-site is CC BY-SA 4.0, but the count file has no license statement of its own, so neither the counts nor the corrected counts are bundled. Only
-aggregate numbers are in [`combatseq-results.json`](combatseq-results.json).
+site is CC BY-SA 4.0, but the count file has no license statement of its own, so neither the
+counts nor the corrected counts are bundled. Only aggregate numbers are in
+[`combatseq-results.json`](combatseq-results.json) and
+[`combatseq-results-2.json`](combatseq-results-2.json).
+[`reference/combatseq_second.R`](../reference/combatseq_second.R) writes the simulated references
+of the [second comparison](combatseq-2.md), with `tests/fixtures/combatseq_second.json`.
 
 ## Existing Python work
 

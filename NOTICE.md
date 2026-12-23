@@ -20,18 +20,20 @@ Modifications include translation to Python, a new input-validation contract,
 NumPy/SciPy linear algebra, dataclass results, fixed-shape zero-variable output,
 integer-rank dimension estimation, explicit permutation schedules, a rewritten
 ComBat (per-batch sums, blocked non-parametric averages on the log scale), a rewritten
-ComBat-seq (all genes at once, in blocks), tests and documentation. Original terms and attribution are retained. GPL distribution of
-the modified version follows the alternative-license provision in Artistic-2.0
-section 4(c)(ii).
+ComBat-seq (all genes at once, in blocks, with numeric covariates standardised by
+default), tests and documentation. Original terms and attribution are retained. GPL
+distribution of the modified version follows the alternative-license provision in
+Artistic-2.0 section 4(c)(ii).
 
 ## edgeR, through csawpy
 
 The files in `src/surva/_edger` were copied from the folder `src/csawpy/_edger` of
 [PyRverse/csawpy](https://github.com/PyRverse/csawpy), revision
-`6a6c4eaececec80ae462db141624e28bf20069b8`, and reduced to what ComBat-seq needs. They are Copyright 2026 PyRverse
-contributors. csawpy as a whole is GPL-3.0-only, but the files in that folder are derived only
-from edgeR, limma, locfit and R, and their author offers them under **GPL-3.0-or-later**, as
-each file states. No other csawpy file and nothing from csaw was used.
+`6a6c4eaececec80ae462db141624e28bf20069b8`, and reduced to what ComBat-seq needs. They
+are Copyright 2026 PyRverse contributors. csawpy as a whole is GPL-3.0-only, but the files
+in that folder are derived only from edgeR, limma, locfit and R, and their author offers
+them under **GPL-3.0-or-later**, as each file states. No other csawpy file and nothing from
+csaw was used.
 
 They are adapted from edgeR 4.10.7 (revision `27ba7b39d819e68df2ecdea9f32a4b6039b2a0b5`) by
 Mark Robinson, Davis McCarthy, Yunshun Chen, Aaron Lun, Lizhong Chen, Gordon Smyth and the

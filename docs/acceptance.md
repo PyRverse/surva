@@ -14,8 +14,8 @@ They are the project's own rules. No independent statistician has reviewed them.
 
 New methods target Bioconductor 3.24. ComBat-seq is an exception: its limits
 [were set](combatseq-protocol.md) against sva 3.60.0 with edgeR 4.10.7 (3.23), and edgeR 5.0.1
-was run beside it to show how much R changes. ComBat was [compared](combat.md) with sva 3.60.0 only, because its R
-code is identical in 3.62.1. The R code, compiled code and exported
+was run beside it to show how much R changes. ComBat was [compared](combat.md) with sva
+3.60.0 only, because its R code is identical in 3.62.1. The R code, compiled code and exported
 functions of sva 3.62.1 and 3.60.0 are identical, so no change is expected for
 the methods Surva already has. That is a reading of the source: the recorded
 comparisons have not been rerun with 3.24. The other packages that sva uses are

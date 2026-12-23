@@ -19,7 +19,10 @@
   4.10.7 that it needs: group, covariates, `full_mod`, shrinkage of batch effects and
   dispersions, and random subsets of genes with a seed. It takes raw counts and returns whole
   numbers. `return_fit=True` also returns the estimates. Labels work as in `combat`.
-  See the [comparison with R](docs/combatseq.md) and [its limits](docs/support.md#combat-seq).
+  Unlike R, it centres and scales numeric covariates (`standardize=False` turns this off), and
+  returns genes unchanged, with a warning, if a corrected count would be too large to be exact.
+  See the comparisons with R ([first](docs/combatseq.md), [second](docs/combatseq-2.md)) and
+  [its limits](docs/support.md#combat-seq).
 - Scope: ComBat and ComBat-seq now belong in Surva.
 
 ## 0.1.0rc2
