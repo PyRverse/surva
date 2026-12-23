@@ -102,3 +102,12 @@ def test_text_covariates_are_expanded_as_in_r():
         covariates["site"] == "north", covariates["site"] == "west", covariates["age"]]))
     np.testing.assert_array_equal(
         combat_seq(counts, data["batch"], covariates=covariates), expected)
+
+
+@pytest.mark.filterwarnings("ignore:.*only zeros in others")
+def test_warnings_name_genes_by_label(tables):
+    counts, batch, group, _ = tables
+    height = pd.Series(np.random.default_rng(3).normal(300, 10, 12), index=counts.columns)
+    counts = counts // 50
+    with pytest.warns(UserWarning, match="100 times the largest count of the gene .'g[0-9]+'"):
+        combat_seq(counts, batch, group, height, standardize=False)

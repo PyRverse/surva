@@ -1,6 +1,6 @@
 """ComBat-seq against sva 3.60.0 on simulated counts, and the behaviour that differs from R.
 
-The limits are those of docs/combatseq-protocol.md.
+The limits are those of docs/combatseq-protocol.md and docs/combatseq-protocol-2.md.
 """
 
 import json
@@ -17,7 +17,9 @@ from surva import _combat_seq as module
 from surva._edger import nb
 from surva._edger.numerics import brent_minimum
 
-REFERENCE = json.loads((Path(__file__).parent / "fixtures/combatseq.json").read_text())
+FIXTURES = Path(__file__).parent / "fixtures"
+REFERENCE = json.loads((FIXTURES / "combatseq.json").read_text())
+SECOND = json.loads((FIXTURES / "combatseq_second.json").read_text())
 # With numeric covariates edgeR's fits stop at a point that depends on rounding, so R's own
 # common dispersions change by about 1e-4 of their value when the samples are reordered. These
 # comparisons fail the limit of 1e-6; see docs/combatseq.md.
@@ -50,11 +52,12 @@ def inputs(case):
     data = REFERENCE["datasets"][case["data"]]
     options = {key: case.get(key) for key in ("full_mod", "shrink", "shrink_disp",
                                               "gene_subset_n")}
+    options["standardize"] = False  # R used the covariates as they are.
     return (np.array(data["counts"]), data["batch"], data.get("group"),
             columns(data.get("covariates"))), options
 
 
-@pytest.mark.filterwarnings("ignore:.*only zeros in others")
+@pytest.mark.filterwarnings("ignore:.*only zeros in others", "ignore:.*more than 100 times")
 @pytest.mark.parametrize("case", REFERENCE["cases"], ids=case_name)
 def test_matches_r(case, monkeypatch):
     (counts, *design), options = inputs(case)
@@ -76,6 +79,29 @@ def test_matches_r(case, monkeypatch):
         np.testing.assert_allclose(fit.common_dispersion, case["common_dispersion"], atol=1e-7)
     elif case["data"] not in NOISY:
         np.testing.assert_allclose(fit.common_dispersion, case["common_dispersion"], rtol=1e-6)
+
+
+def second_name(case):
+    return "-".join([case["data"], *["as_in_R"] * (not case["standardize"]),
+                     *["shrink"] * case["shrink"]])
+
+
+@pytest.mark.filterwarnings("ignore:.*only zeros in others")
+@pytest.mark.parametrize("case", SECOND["cases"], ids=second_name)
+def test_matches_r_with_standardized_covariates_and_high_counts(case, monkeypatch):
+    # R was given standardised covariates, and Surva gets the original values.
+    data = SECOND["datasets"][case["data"]]
+    design = data["batch"], data.get("group"), columns(data.get("covariates"))
+    options = {key: case[key] for key in ("standardize", "shrink", "shrink_disp")}
+    counts, corrected = np.array(data["counts"]), np.array(case["corrected"])
+    free = combat_seq(counts, *design, **options)
+    # Five high counts differ by one, which fails the protocol; see docs/combatseq-2.md. Which
+    # cells do can depend on the machine, so allow for the 19 cells in which R itself changes.
+    assert np.sum(free != corrected) <= (19 if "high" in case["data"] else 5)
+    np.testing.assert_allclose(free, corrected, rtol=1e-4, atol=1)
+    given = iter(zip(case["common_dispersion"], np.transpose(case["dispersion"]), strict=True))
+    monkeypatch.setattr(module, "_batch_dispersions", lambda *_: next(given))
+    np.testing.assert_array_equal(combat_seq(counts, *design, **options), corrected)
 
 
 @pytest.fixture
@@ -132,6 +158,72 @@ def test_group_is_always_a_category(example):
     assert (combat_seq(counts, batch, covariates=group) != expected).any()
 
 
+@pytest.mark.filterwarnings("ignore:.*only zeros in others", "ignore:.*returned unchanged")
+def test_covariates_far_from_zero():
+    # R uses covariates as they are, and extrapolates each batch effect to a covariate of zero.
+    rng = np.random.default_rng(0)
+    batch, group = np.repeat([0, 1], 8), np.tile([0, 1], 8)
+    mean = np.exp(rng.normal(3, 2, (300, 1)) + rng.normal(0, 0.6, (300, 2))[:, batch])
+    counts = rng.negative_binomial(2, 1 / (1 + 0.5 * mean))
+    height = rng.normal(300, 10, 16)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        expected = combat_seq(counts, batch, group, (height - height.mean()) / height.std(ddof=1))
+        year = np.tile([2015.0, 2016, 2017, 2018, 2019], 4)[:16]
+        for covariate in (height, year):
+            corrected = combat_seq(counts, batch, group, covariate)
+            assert corrected.max() < 2 * counts.max()
+            if covariate is height:
+                assert np.sum(corrected != expected) <= 5
+        with pytest.raises(ValueError, match="use standardize=True"):
+            combat_seq(counts, batch, group, year, standardize=False)
+    with pytest.warns(UserWarning, match="more than 100 times .*row positions [0-9]"):
+        corrected = combat_seq(counts, batch, group, height, standardize=False)
+    assert corrected.max() > 1e8
+
+
+def test_only_numeric_covariates_are_standardized():
+    values = np.column_stack(([0.0, 1, 1, 0], [170.0, 180, 190, 160], [1.0, 2, 1, 2]))
+    out = module._standardized(values)
+    np.testing.assert_array_equal(out[:, 0], values[:, 0])
+    np.testing.assert_allclose(out[:, 1:].mean(axis=0), 0, atol=1e-15)
+    np.testing.assert_allclose(out[:, 1:].std(axis=0, ddof=1), 1)
+    assert values[0, 1] == 170
+
+
+def test_overflow_gives_advice(example, monkeypatch):
+    counts, batch, group = example
+
+    def overflow(*_):
+        raise FloatingPointError("negative-binomial fit overflowed")
+
+    monkeypatch.setattr(nb, "fit", overflow)
+    with pytest.raises(ValueError, match="overflowed; remove genes with extreme counts"):
+        combat_seq(counts, batch, group)
+    with pytest.raises(ValueError, match="overflowed; use standardize=True"):
+        combat_seq(counts, batch, None, np.arange(12) % 5, standardize=False)
+
+
+def test_genes_that_cannot_be_corrected_are_named():
+    # Gene 12 has one count of 117,391 and six below 5. Its fitted batch effects are so large
+    # that a corrected mean would be 1e52. R does not finish.
+    rng = np.random.default_rng(10)
+    mean = np.exp(rng.normal(1, 1, (60, 1)))
+    counts = rng.negative_binomial(1, 1 / (1 + mean), (60, 7))
+    for i in range(20):
+        counts[i, rng.integers(7)] = rng.integers(1e4, 3e5)
+    batch, group = [0, 0, 0, 1, 1, 1, 1], [0, 1, 1, 1, 0, 0, 1]
+    with pytest.warns(UserWarning) as caught:
+        fit = combat_seq(counts, batch, group, return_fit=True)
+    messages = [str(warning.message) for warning in caught]
+    assert any("1 gene returned unchanged" in m and "(row positions 12)" in m for m in messages)
+    empty = ~(counts[:, :3].any(axis=1) & counts[:, 3:].any(axis=1))
+    np.testing.assert_array_equal(np.flatnonzero(~fit.adjusted & ~empty), [12])
+    np.testing.assert_array_equal(fit.corrected[12], counts[12])
+    assert np.isnan(fit.gamma_hat[:, 12]).all()
+    assert np.isfinite(fit.gamma_hat[:, fit.adjusted]).all()
+
+
 def test_group_can_be_ignored(example):
     counts, batch, group = example
     expected = combat_seq(counts, batch)
@@ -153,11 +245,13 @@ def test_random_subsets_follow_the_seed(example):
 
 def test_subsets_and_blocks_agree_with_the_full_average(example, monkeypatch):
     counts, batch, group = example
-    counts[5, (batch == 1) & (group == 1)] = 0  # A group of zeros has a mean of zero.
+    group = np.where(batch == 2, 0, group)  # The groups can then be fitted on their own,
+    counts[5, (batch == 1) & (group == 1)] = 0  # and one without counts has a mean of zero.
     kept = []
     monkeypatch.setattr(module, "_shrink", lambda *parts: kept.append(parts) or parts[:1:-1])
     combat_seq(counts, batch, group, shrink=True)
     monkeypatch.undo()
+    assert (kept[0][1] == 0).any()
     for y, mean, dispersion, gamma in kept:
         likelihood = np.array([[np.prod(stats.nbinom.pmf(x, 1 / d, 1 / (1 + d * m)))
                                 for m, d in zip(mean, dispersion, strict=True)] for x in y])
@@ -212,6 +306,10 @@ def test_quantiles_are_the_smallest_that_reach_the_probability():
     below = module._cumulative(count[positive] - 1, mean[positive], size[positive])
     assert (below < p[positive]).all()
     assert module._quantile(np.array([0.0]), np.array([5.0]), np.array([2.0])) == 0
+    # R's qnbinom gives 1.0187e17 for the first. Such numbers are not exact.
+    mean, size = np.array([9.8e16, np.inf, 1e300, 3e15]), np.array([0.0853, 1, 1, 0.05])
+    count = module._quantile(np.array([0.8437, 0.5, 0.5, 0.9]), mean, size)
+    np.testing.assert_array_equal(np.isinf(count), [True, True, True, False])
 
 
 def test_probabilities():
@@ -236,13 +334,16 @@ def test_optimizer_stops_where_r_does():
         0.69555577374627864, rel=1e-9)
 
 
-def test_unfinished_means_are_solved():
-    # Fisher scoring swings around the maximum here. edgeR gives up after 50 steps.
-    y = np.array([[0.0, 0, 0, 0, 900], [1, 0, 0, 0, 0]])
-    offset, phi = np.log(np.array([1e-3, 40, 2e3, 1e6, 3])), np.full((2, 5), 200.0)
-    beta = module.nb._bisect_mean(y, np.broadcast_to(np.exp(offset), y.shape), phi)
-    np.testing.assert_allclose(nb._fit_mean(y, np.broadcast_to(offset, y.shape), phi), beta,
-                               atol=1e-8)
+def test_unfinished_means_are_solved(monkeypatch):
+    # In the first row Fisher scoring swings around the maximum, and edgeR gives up after 50
+    # steps. It is solved by bisection. The second row is finished within a few steps.
+    y, phi = np.array([[2.0, 1], [2, 1]]), np.ones((2, 2))
+    offset = np.array([[11.43562153, 5.37852438], [1, 1]])
+    solved, bisect = [], nb._bisect_mean
+    monkeypatch.setattr(nb, "_bisect_mean",
+                        lambda *parts: solved.append(len(parts[0])) or bisect(*parts))
+    beta = nb._fit_mean(y, offset, phi)
+    assert solved == [1]
     mean = np.exp(beta[:, None] + offset)
     np.testing.assert_allclose(np.sum((y - mean) / (1 + phi * mean), axis=1), 0, atol=1e-10)
 
@@ -264,7 +365,9 @@ def test_unfinished_means_are_solved():
     ({"covariates": np.ones((5, 1))}, "covariates must have one row per sample"),
     ({"covariates": np.r_[np.nan, np.ones(11)]}, "covariates has missing values"),
     ({"covariates": ["a", "b"] * 6}, "put text and other categories in a DataFrame"),
-    ({"covariates": np.random.default_rng(1).normal(size=(12, 1)) * [[1e-9]]}, "very different"),
+    ({"covariates": np.random.default_rng(1).normal(size=(12, 1)) * [[1e-9]],
+      "standardize": False}, "scales are too different"),
+    ({"standardize": 1}, "standardize must be True or False"),
     ({"shrink": 1}, "shrink must be True or False"),
     ({"shrink_disp": True}, "no effect without shrink=True"),
     ({"gene_subset_n": 10}, "no effect without shrink=True"),
