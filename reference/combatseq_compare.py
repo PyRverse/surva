@@ -1,17 +1,18 @@
 """Compare ComBat-seq in Surva with the outputs of combatseq.R and combatseq_griffith.R.
 
 Usage: python reference/combatseq_compare.py <large> <large-edgeR-5> <counts.tsv> <griffith>
-       <griffith-edgeR-5> <new-directory>
+       <griffith-edgeR-5> <large-second> <new-directory>
 
 The first five are the output directories of the two R scripts, for edgeR 4.10.7 and 5.0.1,
-and the downloaded counts. Aggregate numbers and every differing cell are written to
-<new-directory>/combatseq-results.json. Exits 1 if any limit in docs/combatseq-protocol.md
-fails. Needs pandas.
+and the downloaded counts. The sixth is the output of combatseq_second.R. Aggregate numbers and
+every differing cell are written to <new-directory>/combatseq-results-2.json. Exits 1 if any
+limit in docs/combatseq-protocol.md or docs/combatseq-protocol-2.md fails. Needs pandas.
 """
 
 import hashlib
 import json
 import platform
+import re
 import sys
 import time
 import warnings
@@ -82,6 +83,8 @@ def simulated(path, newer=None):
                   covariates and pd.DataFrame(covariates))
         options = {key: case.get(key) for key in ("full_mod", "shrink", "shrink_disp",
                                                   "gene_subset_n")}
+        # The first references used the covariates as they are.
+        options["standardize"] = case.get("standardize", False)
         result = {"data": case["data"], **options, **compare(inputs, options, case, corrected)}
         if other:
             result["R_cells_changed_by_edgeR_5"] = int(
@@ -112,29 +115,37 @@ def griffith(table, folder, newer):
 
 
 if __name__ == "__main__":
-    large, large_newer, table, public, public_newer, output = map(Path, sys.argv[1:])
+    large, large_newer, table, public, public_newer, second, output = map(Path, sys.argv[1:])
     output.mkdir(parents=True, exist_ok=True)
     warnings.simplefilter("ignore", UserWarning)
-    fixture = ROOT / "tests/fixtures/combatseq.json"
-    packages, small = simulated(fixture)
+    fixtures = [ROOT / "tests/fixtures" / name for name in ("combatseq.json",
+                                                            "combatseq_second.json")]
+    packages, small = simulated(fixtures[0])
     groups = {"simulated_fixture": small,
               "simulated_large": simulated(large / "simulated.json",
                                            large_newer / "simulated.json")[1],
-              "griffith": griffith(table, public, public_newer)}
+              "griffith": griffith(table, public, public_newer),
+              "second_fixture": simulated(fixtures[1])[1],
+              "second_large": simulated(second / "simulated.json")[1]}
     sources = [ROOT / "reference" / name for name in (
-        "combatseq.R", "combatseq_record.R", "combatseq_griffith.R", "combatseq_compare.py")]
+        "combatseq.R", "combatseq_record.R", "combatseq_griffith.R", "combatseq_second.R",
+        "combatseq_compare.py")]
     sources += [ROOT / "src/surva/_combat_seq.py", *sorted((ROOT / "src/surva/_edger").glob("*.py"))]
     report = {
-        "protocol": "docs/combatseq-protocol.md", "common_dispersion_limit": DISPERSION_LIMIT,
+        "protocols": ["docs/combatseq-protocol.md", "docs/combatseq-protocol-2.md"],
+        "common_dispersion_limit": DISPERSION_LIMIT,
         "python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__,
         "surva": surva.__version__, "reference": {"R": "4.6.1", "packages": packages},
         "input_sha256": hashlib.sha256(table.read_bytes()).hexdigest(),
         "script_sha256": {path.relative_to(ROOT).as_posix():
                           hashlib.sha256(path.read_bytes()).hexdigest() for path in sources},
-        "fixture_sha256": {fixture.name: hashlib.sha256(fixture.read_bytes()).hexdigest()},
+        "fixture_sha256": {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+                           for path in fixtures},
         **groups, "passed": all(case["passed"] for group in groups.values() for case in group)}
-    with (output / "combatseq-results.json").open("x") as stream:
-        stream.write(json.dumps(report, indent=1) + "\n")
+    text = json.dumps(report, indent=1)
+    text = re.sub(r"{\s+\"gene\"[^}]*}", lambda cell: " ".join(cell[0].split()), text)
+    with (output / "combatseq-results-2.json").open("x") as stream:
+        stream.write(text + "\n")
     for name, group in groups.items():
         for case in group:
             print(f"{name:18} {case['data']:29} {case.get('shrink', '')!s:5} "
