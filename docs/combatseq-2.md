@@ -41,6 +41,9 @@ sizes when its samples are reordered (6.8e-5 and 1.1e-4).
 The last row shows why the default differs from R. The largest corrected count was 24,819,748 in
 R and 24,819,747 in Surva. With height standardised it was 130,757 in both.
 
+Numeric covariates remain slow in Surva: 9 to 17 s for 2,000 genes by 18 samples on one thread of
+a busy machine, against 2 to 3 s in R.
+
 ## High counts
 
 These cases have a log mean of 10, so a typical count is about 20,000. They were expected to
