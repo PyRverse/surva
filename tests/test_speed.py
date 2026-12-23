@@ -65,6 +65,47 @@ def test_dimension_estimate_is_the_direct_calculation(data, model):
         np.testing.assert_allclose(shares, values / values.sum(), rtol=0, atol=1e-12)
 
 
+def test_dimension_estimate_with_one_dominant_feature(data):
+    # Rounding of the squared values of the first feature is larger than all other features.
+    data[0] = np.random.default_rng(5).normal(0, 1e9, N)
+    schedule = np.argsort(np.random.default_rng(4).random((3, 300, N)), axis=-1)
+    estimate = estimate_n_sv(data, MODEL, permutations=schedule)
+    keep = np.eye(N) - MODEL @ linalg.pinv(MODEL)
+    residual = data @ keep
+    matrices = [residual] + [np.take_along_axis(residual, s, axis=1) @ keep for s in schedule]
+    for matrix, shares in zip(matrices, [estimate.observed, *estimate.permuted], strict=True):
+        values = linalg.svdvals(matrix)[: N - 2] ** 2
+        np.testing.assert_allclose(shares[1:], (values / values.sum())[1:], rtol=1e-4)
+
+
+def test_both_decompositions_use_the_same_permutations(data, monkeypatch):
+    fast = estimate_n_sv(data, MODEL, seed=3)
+    monkeypatch.setattr(core, "_SEPARATE", np.inf)
+    full = estimate_n_sv(data, MODEL, seed=3)
+    np.testing.assert_allclose(fast.observed, full.observed, rtol=0, atol=1e-12)
+    np.testing.assert_allclose(fast.permuted, full.permuted, rtol=0, atol=1e-12)
+
+
+@pytest.mark.parametrize("unit", [1e-7, 1e-3, 1e5])
+def test_f_test_does_not_depend_on_the_units_of_the_design(data, unit):
+    large = np.arange(N) ** 2 % 17 / 17
+    expected = f_pvalues(data, np.column_stack((MODEL, large)),
+                         np.column_stack((NULL, large)))
+    found = f_pvalues(data, np.column_stack((NULL, MODEL[:, 1] * unit, large * 1e6)),
+                      np.column_stack((NULL, large * 1e6)))
+    np.testing.assert_allclose(found, expected, rtol=0, atol=1e-12)
+
+
+def test_nothing_left_to_test_gives_one(data):
+    # The null model has a copy of the first feature. Its ratio would be made of rounding.
+    copy = data[0] - data[0].mean()
+    pvalues = f_pvalues(data, np.column_stack((MODEL, copy)), np.column_stack((NULL, copy)))
+    assert pvalues[0] == 1 and np.all(pvalues[1:] < 1)
+    # A feature that only the full model explains is still a clear result.
+    data[1] = 3 + MODEL[:, 1] + 1e-15 * data[1]
+    assert f_pvalues(data, MODEL, NULL)[1] < 1e-12
+
+
 def test_input_is_not_changed(data):
     before = data.copy()
     sva(data, MODEL)

@@ -16,6 +16,7 @@ from ._numerics import local_fdr
 
 _ROWS = 2048  # Features handled at a time, which bounds the size of temporary arrays.
 _SEPARATE = 1e-6  # Smallest ratio of eigenvalues for which the cross-product is accurate enough.
+_ROUNDING = 1e-13  # A residual this small next to its feature has no reliable digits.
 
 
 @dataclass(frozen=True)
@@ -126,19 +127,26 @@ def _f_pvalues(data, model, null):
     # The squared projection on the added directions is the drop in residual sum of
     # squares. Subtracting two sums instead loses all accuracy when a feature is tied.
     basis = _basis(null)
-    added = model - basis @ (basis.T @ model)
+    added = model / np.linalg.norm(model, axis=0)  # The units of a column do not matter.
+    for _ in range(2):  # The second round removes the rounding left by the first.
+        added = added - basis @ (basis.T @ added)
     added = linalg.svd(added, full_matrices=False)[0][:, :numerator_df]
     basis = np.column_stack((basis, added))
-    rss, gain = np.empty(len(data)), np.empty(len(data))
+    rss, gain, total = np.empty(len(data)), np.empty(len(data)), np.empty(len(data))
     for rows, block in _blocks(data):
         residual = _centred(block)
+        total[rows] = np.einsum("ij,ij->i", residual, residual)
         coefficients = residual @ basis
         residual -= coefficients @ basis.T
         rss[rows] = np.einsum("ij,ij->i", residual, residual)
         gain[rows] = np.sum(coefficients[:, null.shape[1]:] ** 2, axis=1)
-    if np.any(rss <= np.finfo(float).tiny):
+    # The null model can explain a feature completely, for example if a surrogate copies it.
+    # Then nothing is left to test, and the ratio of two rounding errors would be random.
+    explained = (rss + gain <= _ROUNDING**2 * total) & (total > np.finfo(float).tiny)
+    if np.any((rss <= np.finfo(float).tiny) & ~explained):
         raise ValueError("a feature has zero residual variance; remove degenerate features")
-    f_stat = gain / numerator_df / (rss / denominator_df)
+    f_stat = np.zeros(len(data))
+    np.divide(gain / numerator_df, rss / denominator_df, out=f_stat, where=~explained)
     # R reference uses 1-pf, including cancellation at extreme upper tails.
     return 1 - stats.f.cdf(f_stat, numerator_df, denominator_df)
 
@@ -148,6 +156,7 @@ def f_pvalues(data, model, null_model):
 
     Both designs must be full rank, nested, and leave residual degrees of
     freedom. The null must contain an intercept. Constant features are rejected.
+    The p-value is 1 if the null model explains a feature up to rounding.
     Labelled designs are matched to labelled data as in :func:`sva`. The p-values
     are an array in the feature order of ``data``.
     """
@@ -185,6 +194,8 @@ def estimate_n_sv(data, model, *, n_permutations=20, seed=0, permutations=None):
         residual[rows] = block
         gram += block.T @ block
     observed = _squared_singular_values(gram, ndf)
+    if observed is None:
+        observed = linalg.svdvals(residual)[:ndf] ** 2
     if observed.sum() <= np.finfo(float).eps * np.einsum("ij,ij->", data, data):
         raise ValueError("data have no residual variation after the model")
     observed /= observed.sum()
@@ -202,17 +213,25 @@ def estimate_n_sv(data, model, *, n_permutations=20, seed=0, permutations=None):
         schedule = None
     rng = np.random.default_rng(seed)
     permuted = np.empty((n_permutations, ndf))
-    for b in range(n_permutations):
-        gram = np.zeros((n, n))
+
+    def shuffled(b):
         for rows, block in _blocks(residual):
             indices = (schedule[b, rows] if schedule is not None
                        else np.argsort(rng.random(block.shape), axis=1))
-            shuffled = np.take_along_axis(block, indices, axis=1)
-            gram += shuffled.T @ shuffled
+            yield np.take_along_axis(block, indices, axis=1)
+
+    for b in range(n_permutations):
+        state = rng.bit_generator.state
+        gram = np.zeros((n, n))
+        for block in shuffled(b):
+            gram += block.T @ block
         # Removing the model from the cross-product is the same as removing it from the data.
         gram -= basis @ (basis.T @ gram)
         gram -= (gram @ basis) @ basis.T
         values = _squared_singular_values(gram, ndf)
+        if values is None:
+            rng.bit_generator.state = state  # Draw the same permutations again.
+            values = linalg.svdvals(_residual(np.concatenate(list(shuffled(b))), model))[:ndf] ** 2
         permuted[b] = values / values.sum()
     pvalues = np.maximum.accumulate(np.mean(permuted >= observed, axis=0))
     return DimensionEstimate(int(np.sum(pvalues <= 0.1)), pvalues, observed, permuted,
@@ -220,8 +239,12 @@ def estimate_n_sv(data, model, *, n_permutations=20, seed=0, permutations=None):
 
 
 def _squared_singular_values(gram, count):
-    """Largest squared singular values of a matrix from its cross-product."""
-    return np.maximum(linalg.eigvalsh(gram)[::-1][:count], 0)
+    """Largest squared singular values of a matrix from its cross-product.
+
+    None if rounding could affect the smallest of them, as in :func:`_gram_vectors`.
+    """
+    values = linalg.eigvalsh(gram)[::-1][:count]
+    return values if values[-1] > _SEPARATE * values[0] else None
 
 
 def _right_vectors(data, n_sv):

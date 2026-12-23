@@ -45,6 +45,18 @@ def test_a_forced_surrogate_can_be_a_copy_of_one_feature(study):
     assert np.sum(correlation > 1 - 1e-9) == 1
 
 
+@pytest.mark.parametrize(("scenario", "i"), [("small_none", 6), ("moderate_none", 46)])
+def test_a_copied_feature_does_not_make_the_fit_depend_on_sample_order(study, scenario, i):
+    # Within the iterations the surrogate copies one feature, whose group test is undefined.
+    data, model, _ = study.simulate(scenario, i)
+    fit = sva(data, model, n_sv=1)
+    for seed in range(3):
+        order = np.random.default_rng(seed).permutation(len(model))
+        again = sva(data[:, order], model[order], n_sv=1)
+        np.testing.assert_allclose(
+            again.sv @ again.sv.T, (fit.sv @ fit.sv.T)[np.ix_(order, order)], rtol=0, atol=1e-9)
+
+
 def test_archived_results_and_failures_are_retained():
     assert all(RESULTS["scenarios"][name]["automatic"]["data_sets"] == 1000
                for name in RESULTS["scenarios"])
