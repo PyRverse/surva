@@ -87,9 +87,14 @@ What differs from R:
 - R stops with unclear messages, or returns values made of rounding errors, for a single
   batch, missing batch labels, too few values in a batch, a reference batch of one sample,
   features that batch and covariates explain completely, no residual degrees of freedom,
-  and infinite values. Surva raises an error that says what is wrong.
-- In non-parametric mode R's likelihood underflows for large batches, and R returned only
-  missing values for batches of 700 samples. Surva works with logarithms and gives a result.
+  and infinite or extremely large values. Surva raises an error that says what is wrong.
+- Text and categories in `model` raise an error, also if they look like numbers, such as
+  "1", "2" and "3". R rejects text too, but reads the codes of a factor as numbers.
+- In non-parametric mode R's likelihood can underflow, and R then returns `NaN`. With 700
+  samples per batch this happened to every value. In small batches it happens to single
+  features whose batch effect or variance is far from that of all others: R gives `NaN` for
+  that feature in that batch. A [small example](../reference/combat_underflow.R) has batches
+  of 9 and 6 samples. Surva works with logarithms and gives a value, without a message.
 - If the variance estimates of a batch are the same for all features, R stops. Surva uses
   that shared value.
 - Covariates on very different scales make R stop; Surva accepts them.

@@ -52,7 +52,7 @@ given by name.
 | --- | --- | --- |
 | `dat` | `data` | A matrix or DataFrame. NaN marks missing values, as `NA` does in R |
 | `batch` | `batch` | Text, numbers, a list or a Series. Unused categories are ignored; in R they cause an error |
-| `mod` | `model` | A numeric matrix or one covariate. An intercept is dropped, as in R. Turn categories into 0/1 columns first, leaving out one category |
+| `mod` | `model` | A numeric matrix or one covariate. An intercept is dropped, as in R. Text and categories raise an error: turn them into 0/1 columns first, leaving out one category |
 | `par.prior` | `par_prior` | Default `True`, as in R |
 | `mean.only` | `mean_only` | Default `False`, as in R. A batch of one sample switches it on, in Surva with a warning |
 | `ref.batch` | `ref_batch` | Must have the type of the labels: `2` and `"2"` are different |

@@ -63,6 +63,19 @@ def _numbers(value, name, hint=""):
     return np.where(missing, np.nan, result) if missing.any() else result
 
 
+def _is_categorical(value):
+    """Tell text and pandas categories, whose codes could pass as numbers, from numbers."""
+    dtypes = value.dtypes if hasattr(value, "columns") else [getattr(value, "dtype", None)]
+    if any(hasattr(dtype, "categories") for dtype in dtypes):
+        return True
+    try:
+        array = np.asarray(value)
+    except ValueError:  # Rows of different lengths. The conversion to numbers reports them.
+        return False
+    return array.dtype.kind in "US" or array.dtype.kind == "O" and any(
+        isinstance(item, (str, bytes)) for item in array.flat)
+
+
 def _batches(batch, n):
     """Return the sorted batch labels and the sample positions of each batch."""
     if isinstance(batch, (str, bytes)) or getattr(batch, "ndim", 1) != 1:
@@ -100,10 +113,10 @@ def _covariates(model, samples):
     n = sum(len(index) for index in samples)
     if model is None:
         return np.empty((n, 0)), np.empty((n, 0))
-    values = _numbers(
-        model, "model",
-        "; turn categories into 0/1 columns first, leaving out one category",
-    )
+    hint = "; turn categories into 0/1 columns first, leaving out one category"
+    if _is_categorical(model):  # Text such as "1" and "2" would otherwise be read as numbers.
+        raise ValueError(f"model must be numeric{hint}")
+    values = _numbers(model, "model", hint)
     names = _labels(model, "columns")
     if values.ndim == 1:
         values = values[:, None]
@@ -148,6 +161,7 @@ def _redundant(columns, original):
     return redundant
 
 
+@np.errstate(over="ignore", invalid="ignore")  # The caller checks for overflow.
 def _moments(values, missing):
     """Return the count, mean and centred sum of squares of each row."""
     if not missing:
@@ -220,7 +234,8 @@ def _nonparametric(count, total, gamma_hat, delta_hat):
     """Average the estimates of all other features, weighted by their likelihood.
 
     Works on blocks of features to bound memory, and with logarithms because the likelihood
-    itself underflows for batches of several hundred samples.
+    itself underflows for large batches, and in small ones for a feature whose batch effect or
+    variance is far from that of all others. The reference returns NaN there.
     """
     m = len(gamma_hat)
     gamma, delta = np.empty(m), np.empty(m)
@@ -335,6 +350,9 @@ def combat(data, batch, model=None, *, par_prior=True, mean_only=False, ref_batc
         residual = values[np.ix_(rows, index)]
         residual -= effects @ basis[index].T
         count[k], mean[k], squares[k] = _moments(residual, missing)
+    if not np.isfinite(squares.sum(axis=0)).all():
+        raise ValueError("data has values too large to compute variances; ComBat expects values "
+                         "on a log-like scale")
     if ref is None:
         grand_mean = sizes / sizes.sum() @ mean
         variance, divisor = squares.sum(axis=0), count.sum(axis=0)

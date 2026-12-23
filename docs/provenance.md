@@ -83,7 +83,9 @@ project code that ports the input rules of
 
 [`reference/combat.R`](../reference/combat.R) simulates data, calls `ComBat` of sva 3.60.0
 and writes `tests/fixtures/combat.json`. It also repeats the simulated data of the upstream
-tests. [`reference/combat_bladder.R`](../reference/combat_bladder.R) runs the same function
+tests. [`reference/combat_underflow.R`](../reference/combat_underflow.R) writes
+`tests/fixtures/combat_underflow.json`, a small case in which R returns `NaN`.
+[`reference/combat_bladder.R`](../reference/combat_bladder.R) runs the same function
 on bladderbatch. As above, that data and its corrected values are not bundled; only
 aggregate numbers are in [`combat-results.json`](combat-results.json).
 

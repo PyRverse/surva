@@ -89,3 +89,23 @@ def test_repeated_feature_names_are_kept(tables):
     data, batch, _ = tables
     data.index = ["same"] * 30
     assert combat(data, batch).index.tolist() == ["same"] * 30
+
+
+@pytest.mark.parametrize("dtype", [object, "string", "category", "int category"])
+def test_categories_coded_as_digits_are_rejected(tables, dtype):
+    # Read as numbers, three groups would become one straight line without a message.
+    data, batch, _ = tables
+    group = pd.Series(np.tile([1, 2, 3], 6), index=batch.index)
+    group = group.astype("category") if dtype == "int category" else group.astype(str).astype(dtype)
+    for model in (group, group.to_frame("group").assign(intercept=1.0)):
+        with pytest.raises(ValueError, match="turn categories into 0/1 columns"):
+            combat(data, batch, model)
+    dummies = pd.get_dummies(group, drop_first=True)
+    assert np.isfinite(combat(data, batch, dummies)).all(axis=None)
+
+
+@pytest.mark.parametrize("dtype", ["Int64", "boolean", object])
+def test_other_numeric_types_are_accepted(tables, dtype):
+    data, batch, model = tables
+    group = model["group"].astype(dtype)
+    pd.testing.assert_frame_equal(combat(data, batch, group), combat(data, batch, model["group"]))

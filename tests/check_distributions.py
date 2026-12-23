@@ -80,6 +80,8 @@ def expected_files(wheel: bool) -> dict[str, Path | None]:
         "reference/combat_bladder.py",
         "reference/combat_speed.R",
         "reference/combat_speed.py",
+        "reference/combat_underflow.R",
+        "tests/fixtures/combat_underflow.json",
         "docs/combat-results.json",
     }
     automatic = json.loads((ROOT / "docs/automatic-results.json").read_text())

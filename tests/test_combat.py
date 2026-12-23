@@ -4,6 +4,7 @@ The limits are those of docs/combat-protocol.md.
 """
 
 import json
+import tracemalloc
 import warnings
 from pathlib import Path
 
@@ -13,7 +14,8 @@ import pytest
 from surva import ComBatFit, combat
 from surva import _combat as module
 
-REFERENCE = json.loads((Path(__file__).parent / "fixtures" / "combat.json").read_text())
+FIXTURES = Path(__file__).parent / "fixtures"
+REFERENCE = json.loads((FIXTURES / "combat.json").read_text())
 LIMIT = 1e-10
 
 
@@ -165,14 +167,44 @@ def test_nonparametric_blocks_agree(example, monkeypatch, mean_only):
                                rtol=0, atol=1e-13)
 
 
-def test_nonparametric_works_for_large_batches():
-    # R returns only missing values here because its likelihood underflows.
+def test_nonparametric_memory_is_bounded(monkeypatch):
+    # One full feature-by-feature matrix of 1,000 features takes 8 MB.
+    monkeypatch.setattr(module, "_BLOCK", 2**15)
+    data = np.random.default_rng(10).normal(8, 1, size=(1000, 6))
+    tracemalloc.start()
+    try:
+        combat(data, [1, 1, 1, 2, 2, 2], par_prior=False)
+        peak = tracemalloc.get_traced_memory()[1]
+    finally:
+        tracemalloc.stop()
+    assert peak < 4e6
+
+
+@pytest.mark.parametrize("size", [800, 2000])
+def test_nonparametric_works_for_large_batches(size):
+    # R returns only missing values here because its likelihood underflows. With 2,000 samples
+    # the logarithms must also be shifted before they are turned back into weights.
     rng = np.random.default_rng(8)
-    data = rng.normal(8, 1, size=(10, 1600))
-    data[:, 800:] += rng.normal(1, 0.2, size=(10, 1))
-    corrected = combat(data, np.repeat([1, 2], 800), par_prior=False)
-    gap = corrected[:, 800:].mean(axis=1) - corrected[:, :800].mean(axis=1)
+    data = rng.normal(8, 1, size=(10, 2 * size))
+    data[:, size:] += rng.normal(1, 0.2, size=(10, 1))
+    corrected = combat(data, np.repeat([1, 2], size), par_prior=False)
+    gap = corrected[:, size:].mean(axis=1) - corrected[:, :size].mean(axis=1)
     assert np.isfinite(corrected).all() and np.max(np.abs(gap)) < 0.3
+
+
+def test_nonparametric_gives_values_where_r_underflows_in_small_batches():
+    case = json.loads((FIXTURES / "combat_underflow.json").read_text())
+    data, expected = (np.array(case[key], dtype=float) for key in ("data", "corrected"))
+    corrected = combat(data, case["batch"], par_prior=False)
+    np.testing.assert_array_equal(np.flatnonzero(np.isnan(expected).all(axis=1)), [0])
+    np.testing.assert_allclose(corrected[1:], expected[1:], rtol=0, atol=LIMIT)
+    assert np.isfinite(corrected).all()
+
+
+def test_parametric_iterations_have_a_guard(example, monkeypatch):
+    monkeypatch.setattr(module, "_MAX_ITERATIONS", 1)
+    with pytest.raises(RuntimeError, match="did not converge"):
+        combat(*example)
 
 
 def test_identical_batches_are_left_as_they_are():
@@ -257,6 +289,10 @@ def test_bad_batches(example, batch, message):
     ({"ref_batch": "yellow"}, "'yellow' is not a batch; found 1, 2, 3"),
     ({"ref_batch": np.nan}, "is not a batch"),
     ({"model": ["a", "b"] * 9}, "0/1 columns"),
+    ({"model": ["1", "2", "3"] * 6}, "0/1 columns"),
+    ({"model": np.array([1, "2", 3] * 6, dtype=object)}, "0/1 columns"),
+    ({"model": np.array([b"1", b"2", b"3"] * 6)}, "0/1 columns"),
+    ({"model": [[1, 2]] * 17 + [[1]]}, "model must be numeric"),
     ({"model": [np.nan] + [1.0] * 17}, "missing values at sample positions 0"),
     ({"model": [np.inf] + [1.0] * 17}, "infinite"),
     ({"model": np.ones((17, 1))}, r"one row per sample \(18\)"),
@@ -281,6 +317,19 @@ def test_bad_data(example):
     data[5] = 2.0 * batch + group
     with pytest.raises(ValueError, match=r"explain 1 feature \(5\) completely"):
         combat(data, batch, group)
+    data[5, 3] = np.nan
+    with pytest.raises(ValueError, match=r"explain 1 feature \(5\) completely"):
+        combat(data, batch, group)
+
+
+@pytest.mark.parametrize("factor", [1e160, 1e200])
+@pytest.mark.parametrize("options", [{}, {"mean_only": True}, {"ref_batch": 1}])
+def test_huge_values_are_rejected(example, factor, options):
+    data, batch, group = example
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        with pytest.raises(ValueError, match="too large"):
+            combat(data * factor, batch, group, **options)
 
 
 def test_single_sample_reference_is_rejected(example):
