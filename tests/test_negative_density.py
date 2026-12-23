@@ -6,8 +6,9 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from scipy import special
 
-from surva import _numerics
+from surva import _numerics, core, sva
 
 ROOT = Path(__file__).parents[1]
 sys.path.append(str(ROOT / "reference"))
@@ -29,17 +30,41 @@ def test_fits_that_used_to_stop_agree_with_r(case):
         np.testing.assert_allclose(values, case[name], rtol=0, atol=limit)
 
 
-@pytest.mark.parametrize("case", REFERENCE["constructed"])
-def test_negative_density_at_the_smallest_p_value(case):
-    local_fdr = _numerics.local_fdr(case["pvalues"])
-    assert local_fdr.min() > 0 and local_fdr.max() <= 1
-    if case["smallest"] > 0:  # The density is positive there, so nothing differs from R.
-        assert local_fdr.min() == pytest.approx(case["smallest"], abs=1e-5)
-    else:
-        assert case["smallest"] < -1e-3 and local_fdr.min() < 0.1
+@pytest.mark.parametrize("name", REFERENCE["constructed"])
+def test_every_local_fdr_of_constructed_p_values_agrees_with_r(name):
+    # R returns negative values at the smallest p-values, and nowhere else. The limit only serves
+    # to notice another rule. docs/real-effects.md has the comparison with the limit of 1e-7.
+    reference = np.array(REFERENCE["constructed"][name])
+    local_fdr = _numerics.local_fdr(negative_density.constructed()[name])
+    np.testing.assert_allclose(local_fdr, np.clip(reference, 0, 1), rtol=0, atol=1e-3)
+    assert local_fdr.min() >= 0
+
+
+def test_constructed_p_values_cover_both_rules():
+    lowest = [min(values) for values in REFERENCE["constructed"].values()]
+    assert sum(low < -1e-3 for low in lowest) > 5
+    inside = 0
+    for name, p in negative_density.constructed().items():
+        x = special.ndtri(p)
+        fitted = _numerics._smooth_density(*_numerics._density(x), x)
+        inside += bool((fitted[p > np.median(p)] < 0).any())
+    assert inside > 5  # Beside the peak, where a smaller p-value has a positive density.
 
 
 def test_density_that_cannot_be_computed(monkeypatch):
     monkeypatch.setattr(_numerics, "_smooth_density", lambda *_: np.full(100, np.nan))
     with pytest.raises(ValueError, match="density of the p-values could not be estimated"):
         _numerics.local_fdr(np.linspace(0, 1, 100))
+
+
+@pytest.mark.parametrize("bad", ["group", "hidden"])
+def test_the_error_says_why_every_weight_is_zero(bad, monkeypatch):
+    # The first call of each iteration is for the group and the second for the surrogates.
+    results = iter([np.zeros(100), np.zeros(100)] if bad == "group"
+                   else [np.ones(100), np.ones(100)])
+    monkeypatch.setattr(core, "local_fdr", lambda p: next(results))
+    data = np.random.default_rng(1).normal(size=(100, 12))
+    model = np.column_stack((np.ones(12), np.repeat([0, 1], 6)))
+    message = "no p-value of the group is 0.8 or more" if bad == "group" else "no hidden factor"
+    with pytest.raises(ValueError, match=f"fewer surrogate directions than n_sv; .*{message}"):
+        sva(data, model, n_sv=1)

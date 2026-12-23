@@ -104,7 +104,8 @@ def local_fdr(pvalues):
     which makes the values nondecreasing in p, replaces the negative ratio by the value of the
     next smaller p-value, and so does this function. That fails if the density is negative at
     the smallest p-values, where R returns a negative local FDR and thus a weight above 1.
-    There the density before smoothing is used instead.
+    There the local FDR is set to 0, which is R's value limited to the range from 0 to 1. The
+    other features keep R's values.
     """
     pvalues = np.asarray(pvalues, dtype=float)
     if len(pvalues) < 2 or not np.isfinite(pvalues).all():
@@ -114,18 +115,14 @@ def local_fdr(pvalues):
     x = special.ndtri(p)
     grid, density = _density(x)
     fitted = _smooth_density(grid, density, x)
-    order = np.argsort(p, kind="stable")
-    positive = np.logical_or.accumulate(fitted[order] > 0)
-    first = order[~positive]  # No smaller p-value has a usable density.
-    direct = np.interp(x[first], grid, density)
-    if not np.isfinite(fitted).all() or np.any(direct <= 0):
+    if not np.isfinite(fitted).all() or not (fitted > 0).any():
         raise ValueError("the density of the p-values could not be estimated, so there is no "
                          "local FDR; look for extreme or repeated values in the data")
-    fitted[first] = direct
+    # A zero stands for a negative ratio. The running maximum below replaces it.
     lfdr = np.zeros(len(p))
     np.divide(pi0 * stats.norm.pdf(x), fitted, out=lfdr, where=fitted > 0)
     lfdr = np.minimum(lfdr, 1)
-    ordered = np.maximum.accumulate(lfdr[order])
+    ordered = np.maximum.accumulate(lfdr[np.argsort(p, kind="stable")])
     ranks = stats.rankdata(p, method="average").astype(int) - 1
     return ordered[ranks]
 

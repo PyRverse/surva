@@ -1,12 +1,15 @@
 """Fits in which the smoothed density of the p-values is negative, against sva 3.60.0.
 
 Usage: python reference/negative_density.py <new-file.json> [archived data sets] [new data sets]
+       python reference/negative_density.py constructed <new-file.json>
        python reference/negative_density.py fixture
 
 Follows docs/corrections-protocol.md, with all archived data sets and 200 new ones per scenario
 unless told otherwise. Rscript with sva 3.60.0 must be on PATH. Takes hours. Exits 1 if Surva and
-R disagree on a data set. The rates of false positives do not affect the exit. "fixture" writes
-tests/fixtures/negative_density.json with the results of R for two data sets.
+R disagree on a data set. The rates of false positives do not affect the exit. "constructed" runs
+only the comparison on constructed p-values, and also exits 1 if a limit is broken. "fixture"
+writes tests/fixtures/negative_density.json with the results of R for two data sets and for the
+constructed p-values.
 """
 
 import json
@@ -144,8 +147,8 @@ def compare(tasks, results, wanted):
             "R_probabilities_outside_0_1": dict(outside), "problems": problems}, r_rates
 
 
-def compare_local_fdr(pvalues):
-    """Compare the local FDR from the same p-values. Return differences and R's extremes."""
+def r_local_fdr(pvalues):
+    """Return R's local FDR for each set of p-values."""
     with TemporaryDirectory() as folder:
         folder = Path(folder)
         for number, p in enumerate(pvalues):
@@ -153,19 +156,38 @@ def compare_local_fdr(pvalues):
         (folder / "pvalues.txt").write_text("".join(
             f"{number} {len(p)} 0\n" for number, p in enumerate(pvalues)))
         run_r(folder, ["pvalues.txt"])
-        reference = [np.fromfile(folder / f"{number}.out") for number in range(len(pvalues))]
+        return [np.fromfile(folder / f"{number}.out") for number in range(len(pvalues))]
+
+
+def compare_local_fdr(pvalues):
+    """Compare the local FDR from the same p-values. Return differences and R's extremes."""
     return [(float(np.max(np.abs(core.local_fdr(p) - r))), float(r.min()), float(r.max()))
-            for p, r in zip(pvalues, reference, strict=True)]
+            for p, r in zip(pvalues, r_local_fdr(pvalues), strict=True)]
 
 
 def constructed():
-    """P-values with a sharp peak and one smaller value just beside it."""
-    cases = []
-    for gap in (3, 3.5, 4, 4.5):
-        rng = np.random.default_rng(1)
-        x = np.r_[rng.normal(-2, 0.01, 270), -2 - gap * 0.01, rng.uniform(-1.9, 3, 29)]
-        cases.append(ndtr(x))
+    """P-values with a sharp peak, as they are and with one smaller value beside the peak."""
+    cases = {}
+    for center in (-1, -1.5, -2):
+        for gap in (None, 3, 3.5, 4, 4.5, 10):
+            rng = np.random.default_rng(1)
+            x = np.r_[rng.normal(center, 0.01, 270), rng.uniform(center + 0.1, 3, 30)]
+            if gap is not None:
+                x[-1] = center - gap * 0.01
+            cases[f"{center}, {gap}"] = np.round(ndtr(x), 12)
     return cases
+
+
+def compare_constructed():
+    """Compare every local FDR of the constructed p-values with that of R, limited to 0 to 1."""
+    cases, rows = constructed(), {}
+    for (name, p), r in zip(cases.items(), r_local_fdr(cases.values()), strict=True):
+        own = core.local_fdr(p)
+        difference = float(np.max(np.abs(own - np.clip(r, 0, 1))))
+        rows[name] = {"passed": difference <= LOCAL_FDR_LIMIT, "largest_difference": difference,
+                      "R_negative": int(np.sum(r < 0)), "R_smallest": float(r.min()),
+                      "R_median": float(np.median(r)), "surva_median": float(np.median(own))}
+    return rows
 
 
 def summarize(tasks, results, r_rates, new):
@@ -213,10 +235,21 @@ def write_fixture():
         "fits": [{"scenario": scenario, "data_set": i,
                   **dict(zip(LIMITS, table[0].tolist(), strict=True))}
                  for (scenario, i), table in zip(tasks, tables, strict=True)],
-        "constructed": [{"pvalues": p.tolist(), "smallest": low} for p, (_, low, _) in zip(
-            constructed(), compare_local_fdr(constructed()), strict=True)]}
+        "constructed": {name: r.tolist() for name, r in zip(
+            constructed(), r_local_fdr(constructed().values()), strict=True)}}
     path = Path(__file__).resolve().parents[1] / "tests/fixtures/negative_density.json"
     path.write_text(json.dumps(content) + "\n")
+
+
+def write_constructed(output):
+    """Write only the comparison on constructed p-values."""
+    rows = compare_constructed()
+    with Path(output).open("x") as stream:
+        stream.write(json.dumps({
+            "protocol": "docs/corrections-protocol.md", "python": platform.python_version(),
+            "numpy": np.__version__, "scipy": scipy.__version__, "R": "4.6.1", "sva": "3.60.0",
+            "limit": LOCAL_FDR_LIMIT, "cases": rows}, indent=1) + "\n")
+    return int(not all(row["passed"] for row in rows.values()))
 
 
 def main(output, archived=None, new=200):
@@ -242,10 +275,7 @@ def main(output, archived=None, new=200):
             "problems": [{"scenario": tasks[k][0], "data_set": tasks[k][1], "difference": row[0]}
                          for k, row in zip(stopped, alone, strict=True)
                          if row[0] > LOCAL_FDR_LIMIT]},
-        "constructed": [{"R_smallest": low, "surva_smallest": float(core.local_fdr(p).min()),
-                         "surva_largest": float(core.local_fdr(p).max())}
-                        for p, (_, low, _) in zip(constructed(), compare_local_fdr(constructed()),
-                                                  strict=True)],
+        "constructed": compare_constructed(),
         "archived_data": summarize(tasks, results, r_rates, False),
         "new_data": summarize(tasks, results, r_rates, True)}
     with Path(output).open("x") as stream:
@@ -256,4 +286,6 @@ def main(output, archived=None, new=200):
 if __name__ == "__main__":
     if sys.argv[1:] == ["fixture"]:
         raise SystemExit(write_fixture())
+    if sys.argv[1:2] == ["constructed"]:
+        raise SystemExit(write_constructed(sys.argv[2]))
     raise SystemExit(main(sys.argv[1], *map(int, sys.argv[2:])))

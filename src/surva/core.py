@@ -282,6 +282,18 @@ def _weighted_vectors(data, weights, n_sv):
     return _right_vectors(weighted, n_sv)
 
 
+def _zero_weights(pprob_gam, pprob_b):
+    """Say why every weight is zero, if that is the reason for too few directions."""
+    if not pprob_gam.any():
+        return ("; every feature has a weight of zero, because none seems to depend on the "
+                "surrogates; there may be no hidden factor")
+    if (pprob_b == 1).all():
+        return ("; every feature has a weight of zero, because no p-value of the group is 0.8 or "
+                "more, and every feature then counts as affected by the group; this happens by "
+                "chance with a strong hidden factor and few features")
+    return ""
+
+
 def _residual_vectors(data, model, n_sv):
     """Leading right singular vectors of the data after removing the model."""
     m, n = data.shape
@@ -377,7 +389,8 @@ def sva(data, model, null_model=None, *, n_sv=None, method="irw", controls=None,
         pprob_gam = 1 - local_fdr(_f_pvalues(data, augmented_null, null))
         vectors = _weighted_vectors(data, pprob_gam * (1 - pprob_b), n_sv)
         if vectors is None:
-            raise ValueError("posterior weights support fewer surrogate directions than n_sv")
+            raise ValueError("posterior weights support fewer surrogate directions than n_sv"
+                             + _zero_weights(pprob_gam, pprob_b))
     return SVAResult(vectors, pprob_gam, pprob_b, n_sv, method, n_iter)
 
 
