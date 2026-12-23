@@ -54,8 +54,8 @@ only `tests/fixtures/`; the measurement script writes the JSON report.
 ## What this evidence does not establish
 
 There are no power or FDR calibration studies, large-data performance claims
-or complete R API parity claims. The only public-cohort comparison is one
-microarray cohort ([bladder.md](bladder.md)). The initial IRW fixtures use one
+or complete R API parity claims. Public data sets were compared for
+SVA ([bladderbatch](bladder.md), [counts](public-data.md)), ComBat and ComBat-seq; they are few. The initial IRW fixtures use one
 well-conditioned design and limited synthetic signal regimes. The
 [stress study](stress.md) covers partial confounding, nearly repeated singular
 values, low counts, near-zero and mixed weights and deficient weighted rank in
@@ -105,6 +105,10 @@ The [bladderbatch comparison](bladder.md) follows the merged
 [protocol](bladder-protocol.md) and writes its own
 [metrics](bladder-results.json). It needs the public archive and R, so it is
 not part of the normal test suite.
+
+The [public data study](public-data.md) covers seven more sets, for `svaseq`, ComBat and
+ComBat-seq. The [rerun with Bioconductor 3.24](bioc-3.24.md) repeats the main recorded comparisons with
+newer R packages.
 
 ## Smoothing constants, speed and frozen SVA
 

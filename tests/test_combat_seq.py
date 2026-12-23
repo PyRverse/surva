@@ -334,6 +334,55 @@ def test_optimizer_stops_where_r_does():
         0.69555577374627864, rel=1e-9)
 
 
+@pytest.mark.parametrize("constant", [0, 2 / 3])
+def test_deviance_near_the_poisson_limit(constant, monkeypatch):
+    # edgeR 4.10.7 has 0 where edgeR 5.0.1 has 2/3. Surva follows 4.10.7 unless told otherwise.
+    if constant:
+        monkeypatch.setattr(nb, "_CUBIC", constant)
+    y, mean, phi = 1000, 900, 5e-5
+    expected = 2 * (y * np.log(y / mean) - 100
+                    - 0.5 * 100**2 * phi * (1 + phi * (constant * 100 - y)))
+    found = nb._deviance(np.array([[float(y)]]), np.array([[float(mean)]]), np.array([[phi]]))
+    # The two constants differ by 1.7e-3, or 1.6e-4 of the value.
+    np.testing.assert_allclose(found, expected, rtol=1e-8)
+
+
+# A gene for which the constant matters, with the outputs of reference/edger_constant.R.
+STOPPED = np.array([2158, 3037, 3834, 2596, 3152, 213, 571, 217, 359, 155])
+LIBRARY = np.array([438047, 652006, 928481, 623441, 764979, 367903, 1181282, 392792, 757535,
+                    277816])
+STOPPED_BATCH, STOPPED_GROUP = np.repeat([0, 1], 5), np.array([0, 0, 1, 1, 1, 0, 1, 0, 1, 0])
+STOPPED_DISPERSION = np.array([8.5e-5, 3.6e-12])
+
+
+@pytest.mark.parametrize("constant, expected", [
+    (0, [-2.5613653051, -7.2438909316, -0.5833045351]),  # edgeR 4.10.7
+    (2 / 3, [-5.3439725719, -7.4915031999, -0.1447825765])])  # edgeR 5.0.1
+def test_fit_stops_where_edger_does(constant, expected, monkeypatch):
+    if constant:
+        monkeypatch.setattr(nb, "_CUBIC", constant)
+    y, offset = nb.add_prior(STOPPED[None].astype(float), np.log(LIBRARY), 1e-4)
+    design = np.column_stack([STOPPED_BATCH == 0, STOPPED_BATCH == 1, STOPPED_GROUP]).astype(float)
+    phi = STOPPED_DISPERSION[STOPPED_BATCH][None]
+    coefficients, mean = nb.fit(y, offset, phi, design)
+    np.testing.assert_allclose(coefficients[0], expected, rtol=0, atol=1e-6)
+    distance = nb.distance_from_maximum(y, mean, phi, design)[0]
+    assert distance < 0.01 if constant else distance > 100
+
+
+def test_fits_far_from_the_maximum_are_named(monkeypatch):
+    counts = np.array([LIBRARY - STOPPED, STOPPED])  # The library sizes are as above.
+    monkeypatch.setattr(module, "_batch_dispersions", lambda y, offset, model, level: (
+        STOPPED_DISPERSION[level], np.full(2, STOPPED_DISPERSION[level])))
+    with pytest.warns(UserWarning, match=r"1 gene whose model fit stopped far .*positions 1\)"):
+        stopped = combat_seq(counts, STOPPED_BATCH, STOPPED_GROUP)
+    monkeypatch.setattr(nb, "_CUBIC", 2 / 3)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        finished = combat_seq(counts, STOPPED_BATCH, STOPPED_GROUP)
+    assert np.all(stopped[1] > 3 * finished[1])  # All counts of the gene are wrong.
+
+
 def test_unfinished_means_are_solved(monkeypatch):
     # In the first row Fisher scoring swings around the maximum, and edgeR gives up after 50
     # steps. It is solved by bisection. The second row is finished within a few steps.

@@ -159,6 +159,9 @@ effect in 40 features. We have not tested which of these matters. Real effects c
 the surrogates, which cannot happen in data without any. So the good rates above hold for data
 like those simulated here, and not in general.
 
+**Answered later the same day:** the cause is the real effects, together with too few iterations.
+R gives the same rates. See [the study with real effects](real-effects.md).
+
 ## Limits
 
 Only null data, normal noise, two equal groups, one two-level batch of one strength, and

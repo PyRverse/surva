@@ -1,8 +1,8 @@
 # From a table to a result that accounts for batches
 
 This tutorial follows the order of the guide of the R package sva, in Python and with small
-simulated data. It takes a few seconds to run and also needs pandas. `fsva` and `combat` are
-newer than version 0.1.0rc2.
+simulated data. It takes a few seconds to run and also needs pandas. `combat`, `combat_seq`
+and `fsva` need version 0.2.0rc1.
 
 If your data have batches, decide first what you know:
 
@@ -107,9 +107,11 @@ or 3 false ones.
 **The p-values can be too small.** The surrogates come from the same data as the test, which
 the test does not know. In simulated data without any group effect this did little harm:
 with 12 or 40 samples, 5.0 to 5.1% of the genes had p < 0.05
-([false-positive study](false-positives.md)). In a smaller simulation with real effects and
-hidden effects related to the groups, 7.9% of the unaffected genes did
-([stress study](stress.md)).
+([false-positive study](false-positives.md)). In simulations with real effects and a hidden
+effect related to the groups, 9.4% of the unaffected genes did, in R too. With `n_iter=50` in
+place of 5 it was 5.2%, so compare both settings. With 96 samples and the same relation, more
+iterations did not reliably help, and Surva often stopped with an error. Two settings that agree
+can both be wrong ([study with real effects](real-effects.md)).
 
 ## 5. Known batches
 

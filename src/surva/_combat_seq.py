@@ -21,6 +21,7 @@ _PRIOR = 1e-4  # Prior count of the reference implementation.
 _BLOCK = 2**21  # Largest number of elements in a temporary gene-by-gene block.
 _LARGEST = 2.0**53  # Larger whole numbers are not exact in double precision.
 _SUSPICIOUS = 100  # Warn if a corrected count is this many times the largest count of its gene.
+_UNFINISHED = 1  # Warn if a fit ends this far from the maximum, in standard errors of the score.
 
 
 @dataclass(frozen=True)
@@ -356,7 +357,8 @@ def combat_seq(counts, batch, group=None, covariates=None, *, standardize=True, 
     every count is moved to the same quantile of the distribution without the batch effect. The
     result is again whole numbers. Genes with only zeros in a batch are returned unchanged, and
     so are genes for which a corrected count would be too large to be a whole number. Warnings
-    name the latter, and genes with a corrected count far above all their counts.
+    name the latter, genes with a corrected count far above all their counts, and genes whose
+    model fit stopped far from the best one.
 
     ``shrink=True`` replaces the batch effects of each gene by an average over the other genes,
     weighted by their likelihood, and ``shrink_disp=True`` does the same with the dispersions.
@@ -425,6 +427,13 @@ def combat_seq(counts, batch, group=None, covariates=None, *, standardize=True, 
 
     shape = (len(levels), len(rows))
     common, dispersion, gamma = np.empty(len(levels)), np.empty(shape), np.empty(shape)
+    unfinished = np.zeros(len(rows), dtype=bool)
+
+    def fit(block, y, offset, phi):
+        coefficients, mean = nb.fit(y, offset, phi, design)
+        unfinished[block] |= nb.distance_from_maximum(y, mean, phi, design) > _UNFINISHED
+        return coefficients, mean
+
     try:
         for k, index in enumerate(samples):
             common[k], dispersion[k] = _batch_dispersions(
@@ -432,11 +441,11 @@ def combat_seq(counts, batch, group=None, covariates=None, *, standardize=True, 
         mean = np.empty(y.shape)
         for block in nb.blocks(*y.shape):
             part, phi = y[block], dispersion[:, block].T[:, member]
-            coefficients = nb.fit(*nb.add_prior(part, offset, _PRIOR), phi, design)[0]
+            coefficients = fit(block, *nb.add_prior(part, offset, _PRIOR), phi)[0]
             level = coefficients[:, :len(levels)] @ (sizes / n)
             shifted = offset + level[:, None]
-            mean[block] = nb.fit(part, shifted, phi, design)[1]
-            coefficients = nb.fit(*nb.add_prior(part, shifted, _PRIOR), phi, design)[0]
+            mean[block] = fit(block, part, shifted, phi)[1]
+            coefficients = fit(block, *nb.add_prior(part, shifted, _PRIOR), phi)[0]
             gamma[:, block] = coefficients[:, :len(levels)].T
     except FloatingPointError as error:
         advice = ("remove genes with extreme counts" if standardize or not others.size else
@@ -478,6 +487,9 @@ def combat_seq(counts, batch, group=None, covariates=None, *, standardize=True, 
                       "only zeros in others: returned unchanged", UserWarning, stacklevel=2)
     _warn_genes(counts, unusable, "returned unchanged because a corrected count would be too "
                 "large to be exact", "Look for extreme counts in such genes")
+    _warn_genes(counts, rows[usable & unfinished], "whose model fit stopped far from the best "
+                "one, as it can in edgeR 4.10.7", "All corrected counts of such genes can be "
+                "wrong; leave them out")
     _warn_genes(counts, suspicious, f"with a corrected count more than {_SUSPICIOUS} times the "
                 "largest count of the gene", "The model does not fit such genes; leave them out")
     if hasattr(counts, "columns") and hasattr(counts, "iloc"):

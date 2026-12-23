@@ -35,6 +35,12 @@ def _dispersions(dispersion, shape):
     return np.broadcast_to(dispersion, shape)
 
 
+# The expansion in _deviance has a cubic term with 2/3. edgeR 4.10.7 writes 2/3 in integers, which
+# is 0. edgeR 5.0.1 corrected this. The value follows the pinned reference, edgeR 4.10.7. A fit can
+# then stop far from the maximum, which combat_seq checks with distance_from_maximum.
+_CUBIC = 0.0
+
+
 def _deviance(y, mean, phi):
     """Return the deviance of each row.
 
@@ -55,8 +61,8 @@ def _deviance(y, mean, phi):
         if poisson.any():
             a, m, f = y[poisson], mean[poisson], phi[poisson]
             r = a - m
-            # The C source writes 2/3 in integers, so its cubic term is zero.
-            out[poisson] = 2 * (a * ratio[poisson] - r - 0.5 * r * r * f * (1 - f * a))
+            out[poisson] = 2 * (a * ratio[poisson] - r
+                                - 0.5 * r * r * f * (1 + f * (_CUBIC * r - a)))
         return np.maximum(out, 0).sum(axis=1)
 
 
@@ -250,6 +256,18 @@ def fit(y, offset, dispersion, design):
     levels = np.maximum(levels, -1e8)
     coefficients = np.linalg.solve(design[first], levels.T).T
     return coefficients, np.exp(offset + levels[:, group])
+
+
+def distance_from_maximum(y, mean, dispersion, design):
+    """Return the largest score of each fit in units of its standard error.
+
+    The score is zero at the maximum of the likelihood. A finished fit stays far below 1.
+    """
+    with np.errstate(over="ignore", invalid="ignore"):  # Means that overflow give NaN.
+        variance = 1 + mean * _dispersions(dispersion, y.shape)
+        score = np.abs(((y - mean) / variance) @ design)
+        information = (mean / variance) @ design**2
+        return np.max(score / np.sqrt(np.where(information > 0, information, 1)), axis=1)
 
 
 def _log_gamma(y, size):
