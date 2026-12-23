@@ -7,7 +7,7 @@ notice identify it as a modified work; upstream authors do not endorse it.
 ## Bioconductor sva
 
 The algorithms adapted in `src/surva/core.py`, `src/surva/_combat.py`,
-`src/surva/_combat_seq.py` and `src/surva/_numerics.py` come from
+`src/surva/_combat_seq.py`, `src/surva/_fsva.py` and `src/surva/_numerics.py` come from
 sva 3.60.0, revision `87a4798db8134fd0952a516489dd555545a92d36`.
 Upstream authors are Jeffrey T. Leek, W. Evan Johnson, Hilary S. Parker,
 Elana J. Fertig, Andrew E. Jaffe, Yuqing Zhang, John D. Storey,
@@ -21,7 +21,8 @@ NumPy/SciPy linear algebra, dataclass results, fixed-shape zero-variable output,
 integer-rank dimension estimation, explicit permutation schedules, a rewritten
 ComBat (per-batch sums, blocked non-parametric averages on the log scale), a rewritten
 ComBat-seq (all genes at once, in blocks, with numeric covariates standardised by
-default), tests and documentation. Original terms and attribution are retained. GPL
+default), fits computed from blocks of features, frozen SVA with input checks, tests and
+documentation. Original terms and attribution are retained. GPL
 distribution of the modified version follows the alternative-license provision in
 Artistic-2.0 section 4(c)(ii).
 
@@ -61,7 +62,7 @@ Copyright (C) The R Core Team, GPL version 2 or later): the starting value and t
 for rounding.
 
 Changes replace R's runtime routines with NumPy binning/FFT, SciPy cubic B-splines,
-exact interval quadrature, generalized eigenvalue decomposition and bounded GCV
+interval quadrature with R's constant 0.3330, generalized eigenvalue decomposition and bounded GCV
 optimization. No R runtime or compiled R code is bundled.
 
 ## Reference data

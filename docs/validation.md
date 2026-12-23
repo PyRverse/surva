@@ -106,6 +106,17 @@ The [bladderbatch comparison](bladder.md) follows the merged
 [metrics](bladder-results.json). It needs the public archive and R, so it is
 not part of the normal test suite.
 
+## Smoothing constants, speed and frozen SVA
+
+The [rerun of 2026-12-23](speed.md) repeats the comparisons above after two smoothing constants
+were corrected and the calculations became faster. The numbers above are the older ones.
+[Frozen SVA](fsva.md) has its own comparison.
+
+## False positives
+
+The [false-positive study](false-positives.md) uses simulated data without any difference
+between groups.
+
 ## ComBat
 
 The [ComBat comparison](combat.md) follows its own [protocol](combat-protocol.md) and

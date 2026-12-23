@@ -1,8 +1,9 @@
 # Coming from R
 
-This page is for users of the Bioconductor package sva. It lists all 17 functions
-exported by sva 3.60.0; sva 3.62.1 exports the same ones. Surva is an independent
-port and covers only part of the package.
+This page is for users of the Bioconductor package sva. It lists all 17
+functions exported by sva 3.60.0; sva 3.62.1 exports the same ones. Surva is an independent
+port and covers only part of the package. The [tutorial](tutorial.md) shows a whole analysis
+in Python.
 
 - **supported**: does the same job; agreement with R has been checked on the
   [recorded comparisons](validation.md).
@@ -22,7 +23,7 @@ port and covers only part of the package.
 | `fstats` | none | missing | `f_pvalues` returns p-values only |
 | `ComBat` | `combat` | supported | After 0.1.0rc2. All numerical options; no prior plots and no parallel backend |
 | `ComBat_seq` | `combat_seq` | supported | After 0.1.0rc2. All options; the random genes of `gene.subset.n` differ from R. Numeric covariates are standardised by default. A few counts can [differ](support.md#combat-seq) in some designs |
-| `fsva` | none | missing | |
+| `fsva` | `fsva` | supported | After 0.1.0rc2. `method="fast"` and `"exact"`; see [frozen SVA](fsva.md) |
 | `psva` | none | missing | |
 | `qsva` | none | missing | |
 | `read.degradation.matrix` | none | missing | |
@@ -35,13 +36,19 @@ port and covers only part of the package.
 | R | Python | Difference |
 | --- | --- | --- |
 | `dat` | `data` | Features in rows and samples in columns, as in R |
-| `mod`, `mod0` | `model`, `null_model` | Numeric matrices; there are no formulas. By default the null is the first model column, as in R |
+| `mod`, `mod0` | `model`, `null_model` | Numeric matrices; there are no formulas. Text and categories raise an error, also if they look like numbers (after 0.1.0rc2). By default the null is the first model column, as in R |
 | `n.sv` | `n_sv` | Estimated when omitted, as in R |
 | `B` in `sva`, `svaseq` | `n_iter` | Default 5 in both |
 | `B` in `num.sv` | `n_permutations` | Default 20 in both. It can also be set in `sva` and `svaseq` |
 | `seed` in `num.sv` | `seed` | Python uses 0 unless told otherwise. The same seed gives different permutations in R and Python; pass `permutations` to share them |
 | `controls` | `controls` | The same probabilities from 0 to 1. Both tools switch to supervised SVA |
 | `constant` | `constant` | Default 1 in both |
+
+### fsva
+
+`fsva(dbdat, mod, sv, newdat)` becomes `fsva(data, model, fit, new_data)`, with the same
+`method`. In the result, `db`, `new` and `newsv` are `corrected`, `new` and `new_sv`. One new
+sample with "fast" is an error in Surva and gives only missing values in R.
 
 ### ComBat
 
@@ -100,8 +107,9 @@ Surva does when both are pandas DataFrames. **This is new after version 0.1.0rc2
 - For `combat`, a `batch` Series and a `model` DataFrame or Series are matched to the
   columns of `data` by the same rules. For `combat_seq`, so are `batch`, `group` and
   `covariates`.
-- `combat` and `combat_seq` return a DataFrame with the labels of the data if it is one. Other results
-  are plain arrays in the order of `data`. To label them, use
+- `combat`, `combat_seq` and `fsva` return DataFrames with the labels of the input if it was
+  one. `fsva` matches the rows of `new_data` to those of `data`. Other results are plain
+  arrays in the order of `data`. To label them, use
   `pd.DataFrame(fit.sv, index=data.columns)` or
   `pd.Series(fit.pprob_gam, index=data.index)`.
 

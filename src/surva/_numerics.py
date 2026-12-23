@@ -40,7 +40,7 @@ def _density(x):
 
 @lru_cache(maxsize=1)
 def _spline_setup():
-    """Reduced cubic spline basis and exact second-derivative penalty on [0, 1]."""
+    """Reduced cubic spline basis and second-derivative penalty on [0, 1]."""
     n = 512
     nknots = int(2 ** (np.log2(100) + (np.log2(140) - np.log2(100)) * (n - 200) / 600))
     x = np.linspace(0, 1, n)
@@ -49,14 +49,15 @@ def _spline_setup():
     knots = np.r_[np.zeros(3), knot_points, np.ones(3)]
     basis = BSpline.design_matrix(x, knots, 3).toarray()
     n_basis = basis.shape[1]
-    # Two-point Gaussian quadrature integrates the product of two linear
-    # second derivatives exactly within each knot interval.
-    left, right = knot_points[:-1], knot_points[1:]
-    mid, half = (left + right) / 2, (right - left) / 2
-    nodes = np.r_[mid - half / np.sqrt(3), mid + half / np.sqrt(3)]
-    weights = np.r_[half, half]
-    second = BSpline(knots, np.eye(n_basis), 3).derivative(2)(nodes)
-    penalty = second.T @ (weights[:, None] * second)
+    # Second derivatives are linear between knots. R integrates the product of two such
+    # lines, but writes 0.3330 for 1/3 (sgram.f). This changes the smoothing slightly, so
+    # the same constant is used here.
+    width = np.diff(knot_points)[:, None]
+    at_knots = BSpline(knots, np.eye(n_basis), 3).derivative(2)(knot_points)
+    start, change = at_knots[:-1], np.diff(at_knots, axis=0)
+    cross = start.T @ (width * change)
+    penalty = (start.T @ (width * start) + (cross + cross.T) / 2
+               + 0.3330 * change.T @ (width * change))
     gram = basis.T @ basis
     # Diagonalize once to make the scalar GCV optimization inexpensive.
     values, vectors = linalg.eigh(penalty, gram)
@@ -64,7 +65,8 @@ def _spline_setup():
     # The penalty null space is the two-dimensional space of linear functions.
     values[:2] = 0
     design = basis @ vectors
-    ratio = np.trace(gram[2:-1, 2:-1]) / np.trace(penalty[2:-1, 2:-1])
+    # The traces leave out two terms at the start and three at the end, as sbart.c does.
+    ratio = np.trace(gram[2:-3, 2:-3]) / np.trace(penalty[2:-3, 2:-3])
     return knots, design, values, vectors, ratio
 
 

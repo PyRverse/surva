@@ -10,8 +10,13 @@ from dataclasses import dataclass
 import numpy as np
 from scipy import linalg, stats
 
+from ._combat import _is_categorical
 from ._labels import align
 from ._numerics import local_fdr
+
+_ROWS = 2048  # Features handled at a time, which bounds the size of temporary arrays.
+_SEPARATE = 1e-6  # Smallest ratio of eigenvalues for which the cross-product is accurate enough.
+_ROUNDING = 1e-13  # A residual this small next to its feature has no reliable digits.
 
 
 @dataclass(frozen=True)
@@ -62,6 +67,9 @@ def _integer(value, name, minimum=0):
 
 
 def _design(value, n, name):
+    if _is_categorical(value):  # Text such as "1" and "2" would otherwise be read as numbers.
+        raise ValueError(f"{name} must be numeric; turn categories into 0/1 columns first, "
+                         "leaving out one category")
     result = _matrix(value, name)
     if result.shape[0] != n:
         raise ValueError(f"{name} must have one row per sample ({n})")
@@ -88,22 +96,57 @@ def _models(data, model, null_model):
     return model, null
 
 
+def _basis(model):
+    return linalg.qr(model, mode="economic")[0]
+
+
 def _residual(data, model):
-    q = linalg.qr(model, mode="economic")[0]
+    q = _basis(model)
     return data - (data @ q) @ q.T
 
 
+def _blocks(data):
+    """Yield a few thousand rows at a time. Do not change them; they can be a view of the input.
+
+    They are always in row order in memory, so tables and arrays round in the same way.
+    """
+    for start in range(0, len(data), _ROWS):
+        rows = slice(start, start + _ROWS)
+        yield rows, np.ascontiguousarray(data[rows])
+
+
+def _centred(block):
+    return block - block.mean(axis=1, keepdims=True)
+
+
 def _f_pvalues(data, model, null):
-    residual = _residual(data, model)
-    rss = np.sum(residual ** 2, axis=1)
-    # Designs are nested, so this equals the drop in residual sum of squares.
-    # Subtracting the two sums instead loses all accuracy when a feature is tied.
-    gain = np.sum((_residual(data, null) - residual) ** 2, axis=1)
-    denominator_df = data.shape[1] - model.shape[1]
+    """F test of nested designs whose null contains an intercept."""
     numerator_df = model.shape[1] - null.shape[1]
-    if np.any(rss <= np.finfo(float).tiny):
+    denominator_df = data.shape[1] - model.shape[1]
+    # A basis of the null space, followed by the directions that the model adds to it.
+    # The squared projection on the added directions is the drop in residual sum of
+    # squares. Subtracting two sums instead loses all accuracy when a feature is tied.
+    basis = _basis(null)
+    added = model / np.linalg.norm(model, axis=0)  # The units of a column do not matter.
+    for _ in range(2):  # The second round removes the rounding left by the first.
+        added = added - basis @ (basis.T @ added)
+    added = linalg.svd(added, full_matrices=False)[0][:, :numerator_df]
+    basis = np.column_stack((basis, added))
+    rss, gain, total = np.empty(len(data)), np.empty(len(data)), np.empty(len(data))
+    for rows, block in _blocks(data):
+        residual = _centred(block)
+        total[rows] = np.einsum("ij,ij->i", residual, residual)
+        coefficients = residual @ basis
+        residual -= coefficients @ basis.T
+        rss[rows] = np.einsum("ij,ij->i", residual, residual)
+        gain[rows] = np.sum(coefficients[:, null.shape[1]:] ** 2, axis=1)
+    # The null model can explain a feature completely, for example if a surrogate copies it.
+    # Then nothing is left to test, and the ratio of two rounding errors would be random.
+    explained = (rss + gain <= _ROUNDING**2 * total) & (total > np.finfo(float).tiny)
+    if np.any((rss <= np.finfo(float).tiny) & ~explained):
         raise ValueError("a feature has zero residual variance; remove degenerate features")
-    f_stat = gain / numerator_df / (rss / denominator_df)
+    f_stat = np.zeros(len(data))
+    np.divide(gain / numerator_df, rss / denominator_df, out=f_stat, where=~explained)
     # R reference uses 1-pf, including cancellation at extreme upper tails.
     return 1 - stats.f.cdf(f_stat, numerator_df, denominator_df)
 
@@ -113,6 +156,7 @@ def f_pvalues(data, model, null_model):
 
     Both designs must be full rank, nested, and leave residual degrees of
     freedom. The null must contain an intercept. Constant features are rejected.
+    The p-value is 1 if the null model explains a feature up to rounding.
     Labelled designs are matched to labelled data as in :func:`sva`. The p-values
     are an array in the feature order of ``data``.
     """
@@ -143,9 +187,16 @@ def estimate_n_sv(data, model, *, n_permutations=20, seed=0, permutations=None):
     ndf = min(m, n) - model.shape[1]
     if ndf < 1:
         raise ValueError("insufficient dimensions after accounting for the model")
-    residual = _residual(data, model)
-    observed = linalg.svdvals(residual)[:ndf] ** 2
-    if observed.sum() <= np.finfo(float).eps * np.sum(data**2):
+    basis = _basis(model)
+    residual, gram = np.empty((m, n)), np.zeros((n, n))
+    for rows, block in _blocks(data):
+        block = block - (block @ basis) @ basis.T
+        residual[rows] = block
+        gram += block.T @ block
+    observed = _squared_singular_values(gram, ndf)
+    if observed is None:
+        observed = linalg.svdvals(residual)[:ndf] ** 2
+    if observed.sum() <= np.finfo(float).eps * np.einsum("ij,ij->", data, data):
         raise ValueError("data have no residual variation after the model")
     observed /= observed.sum()
     if permutations is not None:
@@ -154,7 +205,7 @@ def estimate_n_sv(data, model, *, n_permutations=20, seed=0, permutations=None):
             raise ValueError("permutations must have shape (replicates, features, samples)")
         if not np.issubdtype(schedule.dtype, np.integer):
             raise ValueError("permutations must contain integer indices")
-        if not np.all(np.sort(schedule, axis=-1) == np.arange(n)):
+        if not all(np.all(np.sort(replicate, axis=-1) == np.arange(n)) for replicate in schedule):
             raise ValueError("each permutation must contain every sample index exactly once")
         n_permutations = schedule.shape[0]
     else:
@@ -162,18 +213,88 @@ def estimate_n_sv(data, model, *, n_permutations=20, seed=0, permutations=None):
         schedule = None
     rng = np.random.default_rng(seed)
     permuted = np.empty((n_permutations, ndf))
+
+    def shuffled(b):
+        for rows, block in _blocks(residual):
+            indices = (schedule[b, rows] if schedule is not None
+                       else np.argsort(rng.random(block.shape), axis=1))
+            yield np.take_along_axis(block, indices, axis=1)
+
     for b in range(n_permutations):
-        indices = schedule[b] if schedule is not None else np.argsort(rng.random((m, n)), axis=1)
-        shuffled = np.take_along_axis(residual, indices, axis=1)
-        singular = linalg.svdvals(_residual(shuffled, model))[:ndf] ** 2
-        permuted[b] = singular / singular.sum()
+        state = rng.bit_generator.state
+        gram = np.zeros((n, n))
+        for block in shuffled(b):
+            gram += block.T @ block
+        # Removing the model from the cross-product is the same as removing it from the data.
+        gram -= basis @ (basis.T @ gram)
+        gram -= (gram @ basis) @ basis.T
+        values = _squared_singular_values(gram, ndf)
+        if values is None:
+            rng.bit_generator.state = state  # Draw the same permutations again.
+            values = linalg.svdvals(_residual(np.concatenate(list(shuffled(b))), model))[:ndf] ** 2
+        permuted[b] = values / values.sum()
     pvalues = np.maximum.accumulate(np.mean(permuted >= observed, axis=0))
     return DimensionEstimate(int(np.sum(pvalues <= 0.1)), pvalues, observed, permuted,
                              n_permutations)
 
 
+def _squared_singular_values(gram, count):
+    """Largest squared singular values of a matrix from its cross-product.
+
+    None if rounding could affect the smallest of them, as in :func:`_gram_vectors`.
+    """
+    values = linalg.eigvalsh(gram)[::-1][:count]
+    return values if values[-1] > _SEPARATE * values[0] else None
+
+
 def _right_vectors(data, n_sv):
     return linalg.svd(data, full_matrices=False, check_finite=False)[2][:n_sv].T
+
+
+def _gram_vectors(gram, n_sv):
+    """Leading eigenvectors of a cross-product, or None if rounding could affect them.
+
+    Squaring the data also squares the ratio of its singular values. If the last one that is
+    needed is small, the caller has to decompose the data itself.
+    """
+    n = len(gram)
+    values, vectors = linalg.eigh(gram, subset_by_index=[n - n_sv, n - 1])
+    return vectors[:, ::-1] if values[0] > _SEPARATE * values[-1] else None
+
+
+def _weighted_vectors(data, weights, n_sv):
+    """Leading right singular vectors of the centred, weighted data, or None if too few exist.
+
+    ``irwsva.build`` uses the eigenvectors of the samples x samples cross-product as well.
+    """
+    m, n = data.shape
+    if m >= n:
+        gram = np.zeros((n, n))
+        for rows, block in _blocks(data):
+            block = _centred(block) * weights[rows, None]
+            gram += block.T @ block
+        vectors = _gram_vectors(gram, n_sv)
+        if vectors is not None:
+            return vectors
+    weighted = _centred(data * weights[:, None])
+    if np.linalg.matrix_rank(weighted) < n_sv:
+        return None
+    return _right_vectors(weighted, n_sv)
+
+
+def _residual_vectors(data, model, n_sv):
+    """Leading right singular vectors of the data after removing the model."""
+    m, n = data.shape
+    if m >= n:
+        basis, gram = _basis(model), np.zeros((n, n))
+        for _, block in _blocks(data):
+            block = _centred(block)
+            block -= (block @ basis) @ basis.T
+            gram += block.T @ block
+        vectors = _gram_vectors(gram, n_sv)
+        if vectors is not None:
+            return vectors
+    return _right_vectors(_residual(data, model), n_sv)
 
 
 def sva(data, model, null_model=None, *, n_sv=None, method="irw", controls=None,
@@ -234,17 +355,19 @@ def sva(data, model, null_model=None, *, n_sv=None, method="irw", controls=None,
     if n_sv > maximum:
         raise ValueError(f"n_sv must be <= {maximum} to retain residual degrees of freedom")
     if method == "supervised":
-        weighted = data * weights[:, None]
-        weighted = weighted[~np.all(weighted == 0, axis=1)]
-        weighted = weighted - weighted.mean(axis=1, keepdims=True)
-        if weighted.shape[0] < n_sv or np.linalg.matrix_rank(weighted) < n_sv:
+        used = (weights != 0) & np.any(data != 0, axis=1)
+        vectors = None
+        if used.all():  # Do not copy the data.
+            vectors = _weighted_vectors(data, weights, n_sv)
+        elif used.sum() >= n_sv:
+            vectors = _weighted_vectors(data[used], weights[used], n_sv)
+        if vectors is None:
             raise ValueError("controls provide fewer independent surrogate directions than n_sv")
-        return SVAResult(_right_vectors(weighted, n_sv), weights.copy(), None,
-                         n_sv, method, 0)
+        return SVAResult(vectors, weights.copy(), None, n_sv, method, 0)
     if data.shape[0] < 100:
         warnings.warn("local-FDR density estimation is unstable with fewer than 100 features",
                       RuntimeWarning, stacklevel=2)
-    vectors = _right_vectors(_residual(data, model), n_sv)
+    vectors = _residual_vectors(data, model, n_sv)
     for _ in range(n_iter):
         augmented_full = np.column_stack((model, vectors))
         augmented_null = np.column_stack((null, vectors))
@@ -252,12 +375,9 @@ def sva(data, model, null_model=None, *, n_sv=None, method="irw", controls=None,
             raise ValueError("surrogates are confounded with model; augmented design is rank deficient")
         pprob_b = 1 - local_fdr(_f_pvalues(data, augmented_full, augmented_null))
         pprob_gam = 1 - local_fdr(_f_pvalues(data, augmented_null, null))
-        weights = pprob_gam * (1 - pprob_b)
-        weighted = data * weights[:, None]
-        weighted -= weighted.mean(axis=1, keepdims=True)
-        if np.linalg.matrix_rank(weighted) < n_sv:
+        vectors = _weighted_vectors(data, pprob_gam * (1 - pprob_b), n_sv)
+        if vectors is None:
             raise ValueError("posterior weights support fewer surrogate directions than n_sv")
-        vectors = _right_vectors(weighted, n_sv)
     return SVAResult(vectors, pprob_gam, pprob_b, n_sv, method, n_iter)
 
 

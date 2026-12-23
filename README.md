@@ -4,7 +4,10 @@
 covariates while protecting effects specified in a biological model. It implements
 the iterative reweighted SVA algorithm, supervised SVA, the `svaseq` moderated-log
 path, and Buja–Eyuboglu permutation dimension estimation. After 0.1.0rc2 (on GitHub,
-not yet released) it also has ComBat and ComBat-seq, which remove known batch effects.
+not yet released) it also has ComBat and ComBat-seq, which remove known batch effects, and
+frozen SVA, which removes hidden effects from new samples. The
+[tutorial](https://github.com/PyRverse/surva/blob/main/docs/tutorial.md) goes from a table
+to a result that accounts for batches.
 
 Version **0.1.0rc2** is a release candidate of a bounded research implementation
 adapted from [Bioconductor sva 3.60.0](https://bioconductor.org/packages/sva/).
@@ -21,16 +24,18 @@ package. It follows sva 3.60.0 from Bioconductor 3.23.
 
 **Works:** `sva` with its default iterative method, supervised SVA, `svaseq`, the
 default estimate of the number of surrogates (`num.sv`), the F test (`f.pvalue`) and,
-after 0.1.0rc2, `ComBat` and `ComBat_seq`.
+after 0.1.0rc2, `ComBat`, `ComBat_seq` and `fsva`.
 
 **Missing or limited:**
 
-- Frozen SVA, two-step SVA and the Leek estimate are missing. Surva does not replace the
-  whole R package.
+- Two-step SVA and the Leek estimate are missing. Surva does not replace the whole R
+  package.
 - On real RNA-seq counts, differences from R can exceed our 1e-7 limit. They grow when
   few residual degrees of freedom are left.
-- False positives have not been studied for Surva. Agreement with R does not show that
-  they are controlled, least of all in small studies. In a small pilot, three other
+- False positives have been studied only in simple simulated data. Without any group effect
+  the workflow kept its error rates close to nominal ([study](https://github.com/PyRverse/surva/blob/main/docs/false-positives.md)). In a smaller
+  study with real effects 7.9% of the unaffected features had p < 0.05, not 5%. Agreement
+  with R does not show that false positives are controlled. In a small pilot, three other
   PyRverse ports, run with settings that match R, largely repeated the false positives
   of their R packages. The pilot did not include sva.
 - Comparisons with R were made on Linux only, and no independent statistician has
@@ -169,7 +174,7 @@ features before IRW. Missing values (except in `combat`), sparse inputs, unsuppo
 methods and degenerate weighted fits are rejected. Surva cannot identify confounded
 biological and nuisance effects from a design that does not distinguish them.
 
-The package has no frozen SVA, two-step SVA, Leek dimension estimation, feature
+The package has no two-step SVA, Leek dimension estimation, feature
 filtering, or a full Bioconductor object/API layer. Existing Python tools already cover
 some related functionality; see
 [alternatives and provenance](https://github.com/PyRverse/surva/blob/main/docs/provenance.md).
