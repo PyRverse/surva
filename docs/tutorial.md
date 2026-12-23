@@ -105,8 +105,11 @@ Without the surrogate the test finds 75 of the 100 real differences, with it 86.
 or 3 false ones.
 
 **The p-values can be too small.** The surrogates come from the same data as the test, which
-the test does not know. This matters most with few samples. The
-[false-positive study](false-positives.md) shows by how much in simulated data.
+the test does not know. In simulated data without any group effect this did little harm:
+with 12 or 40 samples, 5.0 to 5.1% of the genes had p < 0.05
+([false-positive study](false-positives.md)). In a smaller simulation with real effects and
+hidden effects related to the groups, 7.9% of the unaffected genes did
+([stress study](stress.md)).
 
 ## 5. Known batches
 

@@ -1,9 +1,9 @@
 # Coming from R
 
-This page is for users of the Bioconductor package sva. The [tutorial](tutorial.md) shows a
-whole analysis in Python. It lists all 17 functions
-exported by sva 3.60.0; sva 3.62.1 exports the same ones. Surva is an independent
-port and covers only part of the package.
+This page is for users of the Bioconductor package sva. It lists all 17
+functions exported by sva 3.60.0; sva 3.62.1 exports the same ones. Surva is an independent
+port and covers only part of the package. The [tutorial](tutorial.md) shows a whole analysis
+in Python.
 
 - **supported**: does the same job; agreement with R has been checked on the
   [recorded comparisons](validation.md).
