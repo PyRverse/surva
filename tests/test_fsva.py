@@ -90,7 +90,10 @@ def test_tables_are_matched_by_feature_name(fit):
     new = pd.DataFrame(NEW, features, [f"n{i}" for i in range(10)])
     model = pd.DataFrame(MODEL, train.columns)
     expected = fsva(TRAIN, MODEL, fit, NEW)
-    result = fsva(train, model.iloc[::-1], fit, new.iloc[::-1])
+    # Reversed rows would span the same space as the ordered ones here and prove nothing.
+    order = np.random.default_rng(0).permutation(24)
+    assert np.max(np.abs(fsva(TRAIN, MODEL[order], fit, NEW).new - expected.new)) > 0.1
+    result = fsva(train, model.iloc[order], fit, new.iloc[::-1])
     assert list(result.new.index) == features and list(result.new.columns) == list(new.columns)
     assert list(result.corrected.columns) == list(train.columns)
     np.testing.assert_allclose(result.new, expected.new, rtol=0, atol=1e-10)
