@@ -29,7 +29,8 @@ default estimate of the number of surrogates (`num.sv`) and the F test (`f.pvalu
   few residual degrees of freedom are left.
 - False positives have not been studied for Surva. Agreement with R does not show that
   they are controlled, least of all in small studies. In a small pilot, three other
-  PyRverse ports largely repeated the false positives of their R packages; sva was not included.
+  PyRverse ports, run with settings that match R, largely repeated the false positives
+  of their R packages. The pilot did not include sva.
 - Comparisons with R were made on Linux only, and no independent statistician has
   reviewed the package.
 
@@ -72,11 +73,15 @@ augmented_model = np.column_stack([model, fit.sv])
 model appropriate to the assay. Surva does not return a “batch-corrected” matrix.
 Surrogate signs are arbitrary; compare subspaces, not signed vectors.
 
-Plain arrays are read by position. If the data and the design are both pandas
-DataFrames, the rows of the design are matched by name to the columns of the data, and
-a `controls` Series to its rows. A different order is corrected. Names that differ,
-repeat or are missing raise an error, and so does a default 0, 1, 2, ... index next to
-named samples. Results are always arrays in the order of the data.
+**In version 0.1.0rc2, samples and features are read by position, also in pandas
+tables. Align them first, for example with `model = model.loc[data.columns]`.**
+
+After 0.1.0rc2 (on GitHub, not yet released), plain arrays are still read by position.
+If the data and the design are both pandas DataFrames, the rows of the design are
+matched by name to the columns of the data, and a `controls` Series to its rows. A
+different order is corrected. Names that differ, repeat or are missing raise an error,
+and so does a default 0, 1, 2, ... index next to named samples or next to the same
+numbers in another order. Results are always arrays in the order of the data.
 
 Run [the complete synthetic example](https://github.com/PyRverse/surva/blob/main/examples/quickstart.py):
 

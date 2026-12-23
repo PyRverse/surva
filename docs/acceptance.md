@@ -25,11 +25,12 @@ pinned when a reference is generated, as in
 Each data set gets three answers. A good answer to one does not replace another.
 
 **1. Same inputs, same calculation.** Each step is started from the same numbers in
-both tools: the same data, design, permutation schedule and, for a later step, R's
-own output of the step before. The results must agree tightly. Limits in use are
-1e-7 for the projection matrix of the surrogates, 1e-6 for the posterior
-probabilities and 1e-10 for F test p-values on shared designs. A new method states
-its own limits in its protocol.
+both tools: the same data, design, permutation schedule and, for a later step, R's own
+output of the step before. The results must agree tightly. Limits in use are 1e-7 for
+the projection matrix of the surrogates in iterative fits, 1e-10 for the same matrix in
+supervised fits, 1e-6 for the posterior probabilities and 1e-10 for F test p-values on
+shared designs; the [validation page](validation.md) has the full list. A new method
+states its own limits in its protocol.
 
 **2. The whole run.** Each tool runs from the input to the final table without help
 from the other. Both must

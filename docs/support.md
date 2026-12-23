@@ -65,9 +65,12 @@ with the first few names.
 
 A default index (0, 1, 2, ...) next to named samples raises an error too. Reading it by
 position would hide the mistake that matching is meant to catch. Set
-`model.index = data.columns` if the order is right, or pass arrays. Integer labels on
-both sides are matched as names. If `data` is an array, two labelled designs must have
-the same labels in the same order, since the data cannot say which order is right.
+`model.index = data.columns` if the order is right, or pass arrays. The same error is
+raised when one side has the labels 0, 1, 2, ... in that order and the other has the same integers in
+another order, because the first may be plain row numbers. Other integer labels, such as
+sample numbers 101 to 120, are matched as names. If `data` is an array, two labelled
+designs must have the same labels in the same order, since the data cannot say which
+order is right.
 
 Everything else is positional, including one labelled input next to plain arrays. The
 indices in `permutations` are sample positions in `data`. Result arrays follow the
