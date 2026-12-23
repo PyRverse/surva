@@ -105,7 +105,8 @@ memory stays bounded, but time grows with the square of the number of features.
 ## ComBat-seq
 
 `combat_seq` follows `ComBat_seq` of sva 3.60.0, with the dispersions and model fits of edgeR
-4.10.7. The [first](combatseq.md) and [second](combatseq-2.md) comparisons list what was checked.
+4.10.7 and one constant corrected as in edgeR 5.0.1. The [first](combatseq.md) and
+[second](combatseq-2.md) comparisons list what was checked.
 
 **Do not treat corrected counts as raw data.** They are whole numbers and look like raw
 counts, so tools such as DESeq2 and edgeR accept them without a message. Those tools do not
@@ -163,8 +164,13 @@ What differs from R:
   `adjusted` of the fit.
 - A warning names genes that have a corrected count more than 100 times their largest count.
   The result is still returned, as R does without a warning. Leave such genes out.
+- **One constant in the model fits is that of edgeR 5.0.1.** edgeR 4.10.7 has 0 where 2/3 is
+  right, by a mistake. This affects dispersions below 1e-4. Usually a few counts change a little,
+  but in one simulated gene all were about 4.5 times too high. `edger_4_10_7=True` gives the old
+  value. See [the details](bioc-3.24.md#the-corrected-constant-in-edger-501).
 - A warning names genes whose model fit stopped far from the best one, that is, more than one
-  standard error of the score away from the maximum of the likelihood. R says nothing.
+  standard error of the score away from the maximum of the likelihood. R says nothing. With the
+  corrected constant no fit in our comparisons has been that far off.
 - `gene_subset_n` draws random genes with NumPy and `seed`. **R's random genes cannot be
   reproduced.** Without this argument nothing is random. `gene_subset_n` and `shrink_disp`
   raise an error without `shrink=True`, where R ignores them.
@@ -200,10 +206,8 @@ it. The exception is behaviour that would silently mislead the user. There Surva
 safe by default and offers R's behaviour as an option. The rule applies to new work.
 The differences listed below came before it and are kept.
 
-One mistake of edgeR 4.10.7 is an exception for now: ComBat-seq
-[keeps it](bioc-3.24.md#the-corrected-constant-in-edger-501), because it is part of the pinned
-reference, and there is no option for the corrected value. It is not silent: `combat_seq` names the
-genes whose fit went wrong.
+An example is [one wrong constant](bioc-3.24.md#the-corrected-constant-in-edger-501) in edgeR
+4.10.7, which `combat_seq` repeats only with `edger_4_10_7=True`.
 
 ## Labels
 
@@ -267,8 +271,8 @@ the batch effects and dispersions.
    next rank. Surva avoids that observed off-by-one behavior. A balanced design
    without this issue is used for the direct BE comparison.
 4. Surva validates inputs and fails on constant features, invalid controls,
-   deficient designs, nonpositive local-FDR densities and insufficient weighted
-   rank. It does not preserve upstream warnings, errors or arbitrary zero-weight
+   deficient designs and insufficient weighted rank. It does not preserve upstream warnings,
+   errors or arbitrary zero-weight
    eigenvectors as compatibility behavior.
 5. Surva standardizes a zero-variable result to a samples-by-0 matrix. Upstream
    `svaseq` uses a different zero case. Surva's default random seed is 0; R's RNG
@@ -288,7 +292,15 @@ the batch effects and dispersions.
     unchanged with a warning, where R stops.
 12. `combat_seq` standardises numeric covariates by default, leaves genes unchanged that it
     cannot correct, rejects input that R accepts or fails on without a clear message, and
-    draws other random genes. The cases are listed under [ComBat-seq](#combat-seq).
+    draws other random genes. It uses the constant that edgeR 5.0.1 corrected, unless
+    `edger_4_10_7=True`. The cases are listed under [ComBat-seq](#combat-seq).
+13. If the smoothed density of the p-values is negative at the smallest of them, R's `sva` returns
+    a probability above 1. Surva then uses the density before smoothing. This was seen only in
+    constructed p-values. Everywhere else a negative density is handled as in R. See
+    [negative densities](real-effects.md#negative-densities).
+14. If every feature gets a weight of zero, no surrogate can be estimated and `sva` raises an
+    error. R continues with arbitrary directions. See
+    [where Surva stops](real-effects.md#where-surva-stops).
 
 ## Known limitations
 
@@ -307,11 +319,18 @@ the batch effects and dispersions.
   rate was about 62% in both tools, and more iterations did not reliably help. Without the
   relation it was [5%](real-effects.md#96-samples-with-a-weaker-relation-or-none). Rates were
   close to nominal in data [without any group effect](false-positives.md).
-- **Surva can stop where R returns a result.** If nearly every feature depends on the hidden
-  factor, `sva` can fail with "local-FDR density became nonpositive". The groups need not be
-  related to it. In simulations with 96 samples this happened for 2% to 11% of the data sets
-  without such a relation, where R's results were good, and for 11% to 58% with a strong one,
-  where R's were often wrong. See [where Surva stops](real-effects.md#where-surva-stops).
+- **`sva` stops if every feature gets a weight of zero**, with "posterior weights support fewer
+  surrogate directions than n_sv". No feature is then left to learn the surrogates from. In
+  simulations this happened with 96 samples and a hidden factor strongly related to the groups, in
+  less than 1% of the data sets. R returns a result there, which was often badly wrong. The same
+  error stopped 3 of 1000 [small data sets](false-positives.md) without a hidden effect, on which
+  one surrogate was forced. An earlier error, "local-FDR density became nonpositive", also stopped
+  good fits and [is gone](real-effects.md#negative-densities).
+- **Posterior probabilities can differ from R by up to about 2e-4 if nearly every feature depends on
+  the hidden factor.** This broke the limit of 1e-6 in about 2% of such fits. One fit that had not
+  settled after 50 iterations differed by 0.015. No call changed. The
+  [main cause](real-effects.md#agreement-with-r) is known: R smooths with the last strength that it
+  tried and Surva with the best one.
 - **Small or nearly saturated fits on real counts can exceed our limits.** In a recorded
   [comparison on four public count sets](public-data.md), 11 of 21 `svaseq` fits failed at least
   one limit, 5 of them the 1e-7 limit for the projection matrix. The fits with a handful of
@@ -321,11 +340,6 @@ the batch effects and dispersions.
   own by 0.020 when its samples were reordered. This replaces an exploratory comparison, not
   archived, in which 6 of 16 fits exceeded 1e-7. It was made before the smoothing constants were
   corrected.
-- **ComBat-seq follows edgeR 4.10.7, also in a mistake that edgeR 5.0.1 corrected.** This can
-  change some counts against current R, usually by a few. In one simulated gene with little
-  variation all ten corrected counts were about 4.5 times those of edgeR 5, which are the better
-  ones. `combat_seq` warns and names genes whose fit stops far from the best one; leave them
-  out. See [the details](bioc-3.24.md#the-corrected-constant-in-edger-501).
 - **Two smoothing constants differed from R** in 0.1.0rc2 and affected every IRW fit
   slightly. They are corrected since, and most errors against R fell. The failure at seed
   75111 below remains. See [the results](speed.md#two-smoothing-constants).

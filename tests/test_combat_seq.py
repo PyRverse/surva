@@ -417,6 +417,7 @@ def test_unfinished_means_are_solved(monkeypatch):
     ({"covariates": np.random.default_rng(1).normal(size=(12, 1)) * [[1e-9]],
       "standardize": False}, "scales are too different"),
     ({"standardize": 1}, "standardize must be True or False"),
+    ({"edger_4_10_7": "yes"}, "edger_4_10_7 must be True or False"),
     ({"shrink": 1}, "shrink must be True or False"),
     ({"shrink_disp": True}, "no effect without shrink=True"),
     ({"gene_subset_n": 10}, "no effect without shrink=True"),

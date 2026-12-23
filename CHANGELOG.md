@@ -19,6 +19,10 @@ the [release page](docs/release-0.2.0rc1.md).
 - `fsva`, a port of `fsva` from sva 3.60.0, removes hidden effects from new samples
   (`method="fast"` or `"exact"`). See the [description and comparison](docs/fsva.md).
 - `combat_seq` names genes whose model fit stopped far from the best one, which R does not.
+- `combat_seq` uses a constant that edgeR 5.0.1 corrected. In rare genes with very little
+  variation the old one made all corrected counts several times too high. `edger_4_10_7=True`
+  gives the calculation of edgeR 4.10.7. See [the
+  details](docs/bioc-3.24.md#the-corrected-constant-in-edger-501).
 - `return_fit=True` of `combat` and `combat_seq` also returns the estimates. Both functions and
   `fsva` keep the labels of DataFrames.
 
@@ -35,6 +39,10 @@ the [release page](docs/release-0.2.0rc1.md).
 - Two constants in the smoothing of the local false discovery rate now have R's values. All
   results of the iterative method change slightly. Most differences from R became smaller; the
   known failure at seed 75111 remains. See [the results](docs/speed.md).
+- **`sva` no longer stops with "local-FDR density became nonpositive".** With 96 samples this
+  happened on 2% to 58% of the simulated data sets where R returned a result. Surva now handles
+  such a density as R does. A safe rule covers one rare case in which R's probabilities are above
+  one. See [negative densities](docs/real-effects.md#negative-densities).
 - `sva` is about 6 times faster and `estimate_n_sv` about 2.7 times at 20,000 features by 100
   samples, with less memory. Results agree with the slower code within 1e-10 for the space of
   the surrogates, and a seed gives the same number of surrogates.
@@ -48,15 +56,15 @@ the [release page](docs/release-0.2.0rc1.md).
 ### Evidence
 
 - The recorded comparisons were [repeated with Bioconductor 3.24](docs/bioc-3.24.md) (sva 3.62.1,
-  edgeR 5.0.1). No call changed; 14 of 65 ComBat-seq cases fail, 15 with 3.23. ComBat-seq keeps
-  a mistake of edgeR 4.10.7 that edgeR 5.0.1 corrected, and warns about genes whose fit goes
-  wrong.
+  edgeR 5.0.1). No call changed. 14 of 65 ComBat-seq cases fail because of rounding; it is 15 with
+  3.23 and `edger_4_10_7=True`.
 - [Public data](docs/public-data.md): ComBat and ComBat-seq agree on every new set with the pinned
-  versions. 11 of 21 `svaseq` fits exceed a limit, mostly because of rounding in R.
+  versions and with Bioconductor 3.24. 11 of 21 `svaseq` fits exceed a limit, mostly because of
+  rounding in R.
 - [False positives with real effects](docs/real-effects.md): the usual workflow can give too many,
   in R as well. Five iterations can be too few, and with 96 samples in which a hidden factor
-  strongly related to the groups acts on every feature, more did not reliably help. Surva can
-  stop where R returns a result, also a good one.
+  strongly related to the groups acts on every feature, more did not reliably help. The fits
+  that used to stop have nominal rates if that relation is weak or absent, and not if it is strong.
 - [False positives without real effects](docs/false-positives.md) were close to nominal.
 - A [tutorial](docs/tutorial.md), [how results are judged against R](docs/acceptance.md) and
   [coming from R](docs/coming-from-r.md).

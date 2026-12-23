@@ -34,8 +34,8 @@ hidden factor that acts on every feature and is strongly related to the groups (
 relation to the groups the rate was 5%. Where a batch is recorded, use it in the model instead. A
 result that matches R is not proof that it is right.
 
-If nearly every feature depends on the hidden factor, Surva can stop with an error where R returns
-a result, [also a good one](https://github.com/PyRverse/surva/blob/main/docs/real-effects.md#where-surva-stops).
+If every feature seems to depend on the groups, `sva` can stop with an error where R returns a
+result that is [often badly wrong](https://github.com/PyRverse/surva/blob/main/docs/real-effects.md#where-surva-stops).
 
 ## Install
 
