@@ -75,9 +75,18 @@ def expected_files(wheel: bool) -> dict[str, Path | None]:
         "reference/bladder.R",
         "reference/bladder.py",
         "docs/bladder-results.json",
+        "reference/combat.R",
+        "reference/combat_bladder.R",
+        "reference/combat_bladder.py",
+        "reference/combat_speed.R",
+        "reference/combat_speed.py",
+        "docs/combat-results.json",
     }
     automatic = json.loads((ROOT / "docs/automatic-results.json").read_text())
-    digests = {**report["fixture_sha256"], **automatic["fixture_sha256"]}
+    combat = json.loads((ROOT / "docs/combat-results.json").read_text())
+    digests = {
+        **report["fixture_sha256"], **automatic["fixture_sha256"], **combat["fixture_sha256"]
+    }
     for name, digest in digests.items():
         fixture = f"tests/fixtures/{name}"
         if hashlib.sha256((ROOT / fixture).read_bytes()).hexdigest() != digest:

@@ -20,8 +20,8 @@ port and covers only part of the package.
 | `ssva` | `sva(..., controls=c, n_sv=k)` | supported | |
 | `empirical.controls` | `sva(..., n_sv=k).pprob_gam` | different | No function of its own. Use `svaseq` for `type="counts"`. R ignores the `mod0` and `B` you pass; Surva uses them |
 | `fstats` | none | missing | `f_pvalues` returns p-values only |
-| `ComBat` | none | missing | Planned next |
-| `ComBat_seq` | none | missing | Planned after ComBat |
+| `ComBat` | `combat` | supported | After 0.1.0rc2. All numerical options; no prior plots and no parallel backend |
+| `ComBat_seq` | none | missing | Planned next |
 | `fsva` | none | missing | |
 | `psva` | none | missing | |
 | `qsva` | none | missing | |
@@ -43,6 +43,26 @@ port and covers only part of the package.
 | `controls` | `controls` | The same probabilities from 0 to 1. Both tools switch to supervised SVA |
 | `constant` | `constant` | Default 1 in both |
 
+### ComBat
+
+`ComBat(dat, batch, mod)` becomes `combat(data, batch, model)`. The other arguments must be
+given by name.
+
+| R | Python | Difference |
+| --- | --- | --- |
+| `dat` | `data` | A matrix or DataFrame. NaN marks missing values, as `NA` does in R |
+| `batch` | `batch` | Text, numbers, a list or a Series. Unused categories are ignored; in R they cause an error |
+| `mod` | `model` | A numeric matrix or one covariate. An intercept is dropped, as in R. Turn categories into 0/1 columns first, leaving out one category |
+| `par.prior` | `par_prior` | Default `True`, as in R |
+| `mean.only` | `mean_only` | Default `False`, as in R. A batch of one sample switches it on, in Surva with a warning |
+| `ref.batch` | `ref_batch` | Must have the type of the labels: `2` and `"2"` are different |
+| `prior.plots` | none | Use `return_fit=True` and plot the estimates and priors yourself |
+| `BPPARAM` | none | Runs in one process |
+
+With `return_fit=True` the result is a `ComBatFit`. `corrected` is the matrix. In R's
+names, `gamma_hat`, `delta_hat`, `gamma_star`, `delta_star`, `gamma_bar`, `t2`, `a_prior`
+and `b_prior` are the variables inside `ComBat`, which R does not return.
+
 ## Names
 
 R's sva does not compare the column names of `dat` with the row names of `mod`.
@@ -59,7 +79,10 @@ Surva does when both are pandas DataFrames. **This is new after version 0.1.0rc2
   labels 0, 1, 2, ... and the other has the same integers in another order.
 - Two labelled designs must agree with each other even if `data` is a plain array.
 - A labelled table next to a plain array is read by position. So are plain arrays.
-- Results are plain arrays in the order of `data`. To label them, use
+- For `combat`, a `batch` Series and a `model` DataFrame or Series are matched to the
+  columns of `data` by the same rules.
+- `combat` returns a DataFrame with the labels of `data` if `data` is one. Other results
+  are plain arrays in the order of `data`. To label them, use
   `pd.DataFrame(fit.sv, index=data.columns)` or
   `pd.Series(fit.pprob_gam, index=data.index)`.
 
