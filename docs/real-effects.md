@@ -2,8 +2,10 @@
 
 Run on 2026-12-23 under the [protocol](real-effects-protocol.md), which was committed before the
 runs. [`real-effects-results.json`](real-effects-results.json) and
-[`real-effects-iterations.json`](real-effects-iterations.json) have all numbers. Python 3.14.5,
-NumPy 2.5.5, SciPy 1.18.1; R 4.6.1 with sva 3.60.0.
+[`real-effects-iterations.json`](real-effects-iterations.json) have all numbers. A
+[later run](#96-samples-with-a-weaker-relation-or-none), in
+[`real-effects-96.json`](real-effects-96.json), was added after a review of this report. Python
+3.14.5, NumPy 2.5.5, SciPy 1.18.1; R 4.6.1 with sva 3.60.0.
 
 ## Answer
 
@@ -22,7 +24,11 @@ in place of 20 the rate is **9.4%**.
 
 **A more serious finding:** with 96 samples, about 62% of the unaffected features had p < 0.05, in
 both tools. In these data the hidden factor acts on every feature and is related to the groups,
-and `sva` hardly corrected for it. Surva often stops with an error on such data; R does not.
+and `sva` hardly corrected for it. The relation is what matters: without it the rate with 96
+samples was 5%.
+
+**Surva also stops with an error on some data sets with 96 samples; R does not.** This happens
+without any relation to the groups too, where R's results are good.
 
 ## Rates
 
@@ -59,7 +65,8 @@ one is counted as a group difference in every feature that depends on the factor
 
 The size of this missing part was measured in each data set. The rate it predicts agrees with the
 one observed: 9.3% and 9.4% in `base`, 8.3% and 8.3% in `more_features`, 62.0% and 63.0% in
-`more_samples`.
+`more_samples`. It is only an approximation: without surrogates it is too low, 27.4% against 29.9%
+in `base` and 58.7% against 64.0% in `more_samples`. We have not looked into the reason.
 
 So leakage, as the protocol defines it, is the whole explanation in `base`. More exactly, it is
 slow convergence caused by the real effects.
@@ -93,6 +100,27 @@ data sets that Surva could fit, if not all.
 - The last two rows are the null data of the [earlier study](false-positives.md) (12 and 40
   samples). More iterations did no harm there.
 
+## 96 samples with a weaker relation or none
+
+The runs above had 96 samples only with a correlation of 0.6 between the hidden factor and the
+groups. This run has other strengths, with 400 data sets each. It was planned after the results
+above and some trials in a review were known; see the
+[protocol](real-effects-protocol.md#second-addition-96-samples-without-or-with-a-weaker-relation). Percentage of unaffected features with p < 0.05; in brackets the data sets on which
+Surva stopped, of 400. Standard errors are at most 0.1, unless given.
+
+| Scenario | Correlation | No surrogates | True factors | `sva`, 5 iterations | `sva`, 50 iterations |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `unrelated` | 0 | 0.9 | 5.1 | 4.9 [45] | 4.9 [45] |
+| `unrelated_no_effect` | 0 | 1.0 | 5.0 | 5.1 [19] | 5.1 [19] |
+| `unrelated_more_features`: 2000 | 0 | 1.0 | 5.1 | 5.1 [6] | 5.1 [6] |
+| `weakly_related` | 0.2 | **9.4** | 5.0 | 4.9 [90] | 4.9 [92] |
+| `more_related` | 0.4 | **46.0** ± 0.2 | 4.9 | **16.9** ± 1.0 [158] | 5.8 ± 0.5 [192] |
+| `more_samples` | 0.6 | **64.0** ± 0.2 | 5.1 | **62.3** ± 0.6 [42] | **21.6** ± 2.1 [203] |
+
+**Two settings that agree can both be wrong.** In `more_samples` both numbers of iterations gave a
+fit on 197 data sets. In 48 of them more than 30% of the unaffected features had p < 0.05 even
+with 50 iterations, and in 46 of these 48 the rate with 5 was within 5 percentage points.
+
 ## Where Surva stops
 
 With 96 samples Surva raised an error for many data sets, mostly "local-FDR density became
@@ -100,16 +128,30 @@ nonpositive": for 106 of 1000 in `more_samples` and 577 of 1000 in `more_of_both
 iterations, and for 498 and 986 with 50. R carries on with a negative density. This is a
 [deliberate difference](support.md#deliberate-differences-and-numerical-choices).
 
-It protects only sometimes. In the subset analysed in R, the data sets on which Surva stopped had
-these average rates in R:
+**The cause is not the group.** Every iteration tests each feature for the group and then for the
+surrogates. In the run with other strengths the density that failed always belonged to the test of
+the surrogates, in every data set. It fails when nearly every feature depends on the hidden
+factor, so that most p-values are extremely small. This needs neither a relation to the groups nor
+real effects: Surva stopped on 45 of 400 data sets (11%) of `unrelated` and on 19 (5%) of
+`unrelated_no_effect`.
+
+The error protects only sometimes. In the subset analysed in R, the data sets on which Surva
+stopped had these average rates in R:
 
 | Scenario | 5 iterations | 50 iterations |
 | --- | ---: | ---: |
 | `more_samples` | 61.7% (7 data sets) | 12.7% (24) |
 | `more_of_both` | 61.0% (32) | **5.0%** (47) |
+| `unrelated` (b) | **5.3%** (13) | **5.3%** (13) |
+| `unrelated_no_effect` (b) | **4.4%** (9) | **4.4%** (9) |
+| `unrelated_more_features` (b) | **4.4%** (2) | **4.4%** (2) |
+| `weakly_related` (b) | **4.9%** (23) | **5.0%** (24) |
+| `more_related` (b) | 15.0% (44) | **4.6%** (54) |
 
-With 50 iterations on 2000 features, R thus gave good results where Surva gives none. The averages
-of Surva in the tables above cover only the fits that worked and may not hold for the others.
+(b) From the later run, first 100 data sets of each scenario.
+
+So R gave good results on many ordinary data sets where Surva gives none. The averages of Surva in
+the tables above cover only the fits that worked and may not hold for the others.
 
 ## Comparison with R
 
@@ -125,13 +167,19 @@ The first 50 data sets of each scenario, five analyses each: 2250 comparisons.
   samples are reordered, R's own p-values change by 2.6e-4 and Surva's by 4e-9.
 - `base`, the case that raised the question, has no failure.
 
+In the later run, 100 data sets per scenario and 3000 comparisons, 2638 passed and 362 did not. In
+341 of these Surva stops. In the other 21, one or two p-values above 0.9999 exceed the 1e-10
+limit, by at most 5.2e-9, as in the 8 above. No call differed.
+
 The checks with exact arithmetic and with reordered samples were made after the results were seen
 and are not in the committed scripts.
 
 ## What to do
 
 - If you expect real effects and a hidden factor that may be related to the groups, compare the
-  default with `n_iter=50`. If the results differ much, do not trust the default.
+  default with `n_iter=50`. If the results differ much, do not trust the default. If they agree,
+  that **does not show that either is right**: with 96 samples both were often
+  [wrong together](#96-samples-with-a-weaker-relation-or-none). Use the checks below too.
 - If you know features that the groups cannot affect, pass them as `controls`. With true controls
   the rate was 5% in every scenario, also with 96 samples.
 - Measure and record batches. With the true factors in the model every rate was 5%.
@@ -142,17 +190,18 @@ The default stays at 5 iterations, as in R.
 
 ## Limits
 
-One kind of simulated data: normal noise, two groups, one strength of confounding (0.6), hidden
-factors that act on **every** feature, and a true number of factors that is easy to find. Real
-data often have features that a batch does not touch, which should make the task easier. The
-[study without real effects](false-positives.md) had such features and rates near 5% for 40
-samples. The controls were the true ones, which nobody has in practice.
+One kind of simulated data: normal noise, two groups, one strength of confounding (0.6) except
+with 96 samples, hidden factors that act on **every** feature, and a true number of factors that
+is easy to find. Real data often have features that a batch does not touch, which should make the
+task easier. The [study without real effects](false-positives.md) had such features and rates near
+5% for 40 samples. The controls were the true ones, which nobody has in practice.
 
 ## Reproduce
 
 ```sh
 python reference/real_effects.py new-results.json        # about an hour; exits 1, see above
 python reference/real_effects_iterations.py new-file.json # no R needed
+python reference/real_effects_96.py new-96.json           # about 20 minutes; exits 1, see above
 ```
 
-The first needs Rscript with sva 3.60.0 on PATH.
+The first and the last need Rscript with sva 3.60.0 on PATH.

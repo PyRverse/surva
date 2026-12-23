@@ -1,0 +1,4287 @@
+{
+ "protocol": "docs/real-effects-protocol.md",
+ "python": "3.14.5",
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "data_sets": 400,
+ "scenarios": {
+  "unrelated": {
+   "numbers_chosen": {
+    "2": 400
+   },
+   "none": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.009281250000000001,
+     "standard_error": 0.00036553090251781545,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 9.010846231684788e-17,
+     "standard_error": 2.687465057435866e-18
+    },
+    "predicted": {
+     "mean": 0.0008378193928693528,
+     "standard_error": 1.0267297143327506e-19
+    },
+    "effects_below_0.05": {
+     "mean": 0.992875,
+     "standard_error": 0.0006841096055318571
+    },
+    "false_share_of_calls": {
+     "mean": 0.004882841749960228,
+     "standard_error": 0.0005411152725120362
+    }
+   },
+   "known": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.050890624999999995,
+     "standard_error": 0.0008618549032953709,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 2.676993816753733e-16,
+     "standard_error": 7.297626716583338e-18
+    },
+    "predicted": {
+     "mean": 0.05000000000000004,
+     "standard_error": 1.0421375727412951e-18
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.041523110549412066,
+     "standard_error": 0.0014653965866932312
+    }
+   },
+   "sva": {
+    "data_sets": 355,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 45
+    },
+    "below_0.05": {
+     "mean": 0.049366197183098585,
+     "standard_error": 0.0009018038224637389,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.02208024128142975,
+     "standard_error": 0.0006123404937690862
+    },
+    "predicted": {
+     "mean": 0.05019743324805424,
+     "standard_error": 8.360819188213697e-05
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.04188830707738974,
+     "standard_error": 0.0016172484580342804
+    }
+   },
+   "sva_50": {
+    "data_sets": 355,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 45
+    },
+    "below_0.05": {
+     "mean": 0.049383802816901405,
+     "standard_error": 0.0009040758497427003,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.022134852058495195,
+     "standard_error": 0.0006141309052289916
+    },
+    "predicted": {
+     "mean": 0.05020621902955407,
+     "standard_error": 8.395843272450452e-05
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.04188830707738974,
+     "standard_error": 0.0016172484580342804
+    }
+   },
+   "automatic": {
+    "data_sets": 355,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 45
+    },
+    "below_0.05": {
+     "mean": 0.049366197183098585,
+     "standard_error": 0.0009018038224637389,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.02208024128142975,
+     "standard_error": 0.0006123404937690862
+    },
+    "predicted": {
+     "mean": 0.05019743324805424,
+     "standard_error": 8.360819188213697e-05
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.04188830707738974,
+     "standard_error": 0.0016172484580342804
+    }
+   },
+   "no_leak": {
+    "data_sets": 386,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 14
+    },
+    "below_0.05": {
+     "mean": 0.05035621761658031,
+     "standard_error": 0.0008662430146042842,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.019129066781147883,
+     "standard_error": 0.0005114137309827908
+    },
+    "predicted": {
+     "mean": 0.05008560805831718,
+     "standard_error": 6.076875459831733e-05
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.04145002628772729,
+     "standard_error": 0.0014962535536120214
+    }
+   },
+   "oracle_controls": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.05018750000000001,
+     "standard_error": 0.0008467802149649817,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.021097082621842053,
+     "standard_error": 0.0005523153341845517
+    },
+    "predicted": {
+     "mean": 0.050091015399168874,
+     "standard_error": 7.578381315900059e-05
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.041509008465591864,
+     "standard_error": 0.0014792462823680472
+    }
+   },
+   "sva_minus_no_leak": {
+    "mean": -0.0006396198830409357,
+    "standard_error": 0.00028318372540377936
+   },
+   "failing_test": {
+    "sva": {
+     "surrogates": 45
+    },
+    "sva_50": {
+     "surrogates": 45
+    }
+   },
+   "agreement": {
+    "both_fitted": 355,
+    "above_0.3_with_50": 0,
+    "of_these_within_0.05": 0
+   }
+  },
+  "unrelated_no_effect": {
+   "numbers_chosen": {
+    "2": 400
+   },
+   "none": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.009593750000000002,
+     "standard_error": 0.0003943889770986155,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 9.696772474263362e-17,
+     "standard_error": 2.831396708823667e-18
+    },
+    "predicted": {
+     "mean": 0.000837819392869353,
+     "standard_error": 1.0357040053230871e-19
+    }
+   },
+   "known": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.050093750000000006,
+     "standard_error": 0.000886083524491166,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 2.7265281290556827e-16,
+     "standard_error": 7.831759740977318e-18
+    },
+    "predicted": {
+     "mean": 0.05000000000000004,
+     "standard_error": 1.0421375727412951e-18
+    }
+   },
+   "sva": {
+    "data_sets": 381,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 19
+    },
+    "below_0.05": {
+     "mean": 0.050656167979002624,
+     "standard_error": 0.0008915124219178475,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.01874124549739781,
+     "standard_error": 0.0005340799837672382
+    },
+    "predicted": {
+     "mean": 0.050090927456265984,
+     "standard_error": 6.737602228979265e-05
+    }
+   },
+   "sva_50": {
+    "data_sets": 381,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 19
+    },
+    "below_0.05": {
+     "mean": 0.050656167979002624,
+     "standard_error": 0.0008915124219178475,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.018762139102659385,
+     "standard_error": 0.0005344405562599717
+    },
+    "predicted": {
+     "mean": 0.05009345856070187,
+     "standard_error": 6.747996297900448e-05
+    }
+   },
+   "automatic": {
+    "data_sets": 381,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 19
+    },
+    "below_0.05": {
+     "mean": 0.050656167979002624,
+     "standard_error": 0.0008915124219178475,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.01874124549739781,
+     "standard_error": 0.0005340799837672382
+    },
+    "predicted": {
+     "mean": 0.050090927456265984,
+     "standard_error": 6.737602228979265e-05
+    }
+   },
+   "no_leak": {
+    "data_sets": 381,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 19
+    },
+    "below_0.05": {
+     "mean": 0.050656167979002624,
+     "standard_error": 0.0008915124219178475,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.01874124549739781,
+     "standard_error": 0.0005340799837672382
+    },
+    "predicted": {
+     "mean": 0.050090927456265984,
+     "standard_error": 6.737602228979265e-05
+    }
+   },
+   "oracle_controls": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.05040625000000001,
+     "standard_error": 0.000856932548147131,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.020552543132748156,
+     "standard_error": 0.0005605396009632252
+    },
+    "predicted": {
+     "mean": 0.05005577229940321,
+     "standard_error": 8.360376053650784e-05
+    }
+   },
+   "sva_minus_no_leak": {
+    "mean": 0.0,
+    "standard_error": 0.0
+   },
+   "failing_test": {
+    "sva": {
+     "surrogates": 19
+    },
+    "sva_50": {
+     "surrogates": 19
+    }
+   },
+   "agreement": {
+    "both_fitted": 381,
+    "above_0.3_with_50": 0,
+    "of_these_within_0.05": 0
+   }
+  },
+  "unrelated_more_features": {
+   "numbers_chosen": {
+    "2": 400
+   },
+   "none": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.0095109375,
+     "standard_error": 0.0001304993067765391,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 9.280339849165156e-17,
+     "standard_error": 2.698163341991246e-18
+    },
+    "predicted": {
+     "mean": 0.0008378193928693526,
+     "standard_error": 1.0072189057371405e-19
+    },
+    "effects_below_0.05": {
+     "mean": 0.99321875,
+     "standard_error": 0.00020829612763014673
+    },
+    "false_share_of_calls": {
+     "mean": 0.00499054224239932,
+     "standard_error": 0.00017655403819065915
+    }
+   },
+   "known": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.050639062500000005,
+     "standard_error": 0.00026228246474414765,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 2.564524443297095e-16,
+     "standard_error": 7.089138737756071e-18
+    },
+    "predicted": {
+     "mean": 0.05000000000000004,
+     "standard_error": 1.0421375727412951e-18
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.04064433573385843,
+     "standard_error": 0.0004757530805871677
+    }
+   },
+   "sva": {
+    "data_sets": 394,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 6
+    },
+    "below_0.05": {
+     "mean": 0.05059486040609137,
+     "standard_error": 0.00026248056201458276,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.00667832411579114,
+     "standard_error": 0.0001798652220010373
+    },
+    "predicted": {
+     "mean": 0.05001083409419825,
+     "standard_error": 8.034475224062158e-06
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.04074907472065451,
+     "standard_error": 0.0004945546031624632
+    }
+   },
+   "sva_50": {
+    "data_sets": 394,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 6
+    },
+    "below_0.05": {
+     "mean": 0.05059486040609137,
+     "standard_error": 0.00026248056201458276,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.006679351391765109,
+     "standard_error": 0.00017987931964588526
+    },
+    "predicted": {
+     "mean": 0.05001087663190439,
+     "standard_error": 8.035938826511822e-06
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.04074907472065451,
+     "standard_error": 0.0004945546031624632
+    }
+   },
+   "automatic": {
+    "data_sets": 394,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 6
+    },
+    "below_0.05": {
+     "mean": 0.05059486040609137,
+     "standard_error": 0.00026248056201458276,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.00667832411579114,
+     "standard_error": 0.0001798652220010373
+    },
+    "predicted": {
+     "mean": 0.05001083409419825,
+     "standard_error": 8.034475224062158e-06
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.04074907472065451,
+     "standard_error": 0.0004945546031624632
+    }
+   },
+   "no_leak": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.0505703125,
+     "standard_error": 0.00026117498066607415,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.005726607930575797,
+     "standard_error": 0.00015481421701131514
+    },
+    "predicted": {
+     "mean": 0.04999962857754699,
+     "standard_error": 5.93452096109252e-06
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.040693250712809895,
+     "standard_error": 0.00048361568233095634
+    }
+   },
+   "oracle_controls": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.0506328125,
+     "standard_error": 0.00026041950578026306,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.006405154217682931,
+     "standard_error": 0.00017497598664454434
+    },
+    "predicted": {
+     "mean": 0.05000144544512782,
+     "standard_error": 7.321452696242436e-06
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.04069653877466299,
+     "standard_error": 0.0004898210697860287
+    }
+   },
+   "sva_minus_no_leak": {
+    "mean": 7.931472081218264e-06,
+    "standard_error": 5.0799563324253976e-05
+   },
+   "failing_test": {
+    "sva": {
+     "surrogates": 6
+    },
+    "sva_50": {
+     "surrogates": 6
+    }
+   },
+   "agreement": {
+    "both_fitted": 394,
+    "above_0.3_with_50": 0,
+    "of_these_within_0.05": 0
+   }
+  },
+  "weakly_related": {
+   "numbers_chosen": {
+    "2": 400
+   },
+   "none": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.09356249999999999,
+     "standard_error": 0.0011191761327715194,
+     "inflated": true
+    },
+    "leftover": {
+     "mean": 0.3979112128771106,
+     "standard_error": 5.599597398421581e-18
+    },
+    "predicted": {
+     "mean": 0.12101926227268404,
+     "standard_error": 5.0322045500394196e-18
+    },
+    "effects_below_0.05": {
+     "mean": 0.9332499999999999,
+     "standard_error": 0.0020165744919799665
+    },
+    "false_share_of_calls": {
+     "mean": 0.05105920771427499,
+     "standard_error": 0.0017757936237680562
+    }
+   },
+   "known": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.0496875,
+     "standard_error": 0.0007984862420994211,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 1.2155500595078369e-16,
+     "standard_error": 4.114450918100385e-18
+    },
+    "predicted": {
+     "mean": 0.05000000000000004,
+     "standard_error": 1.0421375727412951e-18
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.03866472899771777,
+     "standard_error": 0.0015747748281717219
+    }
+   },
+   "sva": {
+    "data_sets": 310,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 90
+    },
+    "below_0.05": {
+     "mean": 0.04870967741935484,
+     "standard_error": 0.0009622948013816091,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.023743166108803924,
+     "standard_error": 0.0007195990101738646
+    },
+    "predicted": {
+     "mean": 0.05042192889351997,
+     "standard_error": 0.00010846788942784654
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.037800465360450106,
+     "standard_error": 0.0018268583241389206
+    }
+   },
+   "sva_50": {
+    "data_sets": 308,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 92
+    },
+    "below_0.05": {
+     "mean": 0.048640422077922074,
+     "standard_error": 0.0009521291787254232,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.022604153974439378,
+     "standard_error": 0.0006962397182105012
+    },
+    "predicted": {
+     "mean": 0.05026307723092501,
+     "standard_error": 0.00010001744417489909
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.0373768721319724,
+     "standard_error": 0.0018251713832381417
+    }
+   },
+   "automatic": {
+    "data_sets": 310,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 90
+    },
+    "below_0.05": {
+     "mean": 0.04870967741935484,
+     "standard_error": 0.0009622948013816091,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.023743166108803924,
+     "standard_error": 0.0007195990101738646
+    },
+    "predicted": {
+     "mean": 0.05042192889351997,
+     "standard_error": 0.00010846788942784654
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.037800465360450106,
+     "standard_error": 0.0018268583241389206
+    }
+   },
+   "no_leak": {
+    "data_sets": 361,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 39
+    },
+    "below_0.05": {
+     "mean": 0.04904778393351801,
+     "standard_error": 0.0008766137922394532,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.019940816522206653,
+     "standard_error": 0.0005667804271757146
+    },
+    "predicted": {
+     "mean": 0.050175045827030834,
+     "standard_error": 7.634255540769181e-05
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.03911097775406705,
+     "standard_error": 0.001732826259003437
+    }
+   },
+   "oracle_controls": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.048984375,
+     "standard_error": 0.0008249357833431871,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.02087341805745632,
+     "standard_error": 0.0005696710422348204
+    },
+    "predicted": {
+     "mean": 0.05004121751763106,
+     "standard_error": 7.596173363942733e-05
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.038117761928213485,
+     "standard_error": 0.0015560603570131878
+    }
+   },
+   "sva_minus_no_leak": {
+    "mean": 0.00013440860215053753,
+    "standard_error": 0.0003235582193670375
+   },
+   "failing_test": {
+    "sva": {
+     "surrogates": 90
+    },
+    "sva_50": {
+     "surrogates": 92
+    }
+   },
+   "agreement": {
+    "both_fitted": 308,
+    "above_0.3_with_50": 0,
+    "of_these_within_0.05": 0
+   }
+  },
+  "more_related": {
+   "numbers_chosen": {
+    "2": 400
+   },
+   "none": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.45964062499999997,
+     "standard_error": 0.001866186306474952,
+     "inflated": true
+    },
+    "leftover": {
+     "mean": 0.7958224257542215,
+     "standard_error": 8.51582214340635e-18
+    },
+    "predicted": {
+     "mean": 0.4062853562876992,
+     "standard_error": 5.911573288073119e-18
+    },
+    "effects_below_0.05": {
+     "mean": 0.839,
+     "standard_error": 0.002848899448940843
+    },
+    "false_share_of_calls": {
+     "mean": 0.6466292646487279,
+     "standard_error": 0.0015727024325389316
+    }
+   },
+   "known": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.04934374999999999,
+     "standard_error": 0.0008528212591709854,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 2.0215507971656978e-16,
+     "standard_error": 6.625909382239902e-18
+    },
+    "predicted": {
+     "mean": 0.05000000000000004,
+     "standard_error": 1.0421375727412951e-18
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.04184604733001393,
+     "standard_error": 0.0014813808119222712
+    }
+   },
+   "sva": {
+    "data_sets": 242,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 158
+    },
+    "below_0.05": {
+     "mean": 0.1684917355371901,
+     "standard_error": 0.009670857420058725,
+     "inflated": true
+    },
+    "leftover": {
+     "mean": 0.2123075177423556,
+     "standard_error": 0.011375926711940583
+    },
+    "predicted": {
+     "mean": 0.16915866953564665,
+     "standard_error": 0.009239824832386345
+    },
+    "effects_below_0.05": {
+     "mean": 0.9896694214876033,
+     "standard_error": 0.0022410984894784707
+    },
+    "false_share_of_calls": {
+     "mean": 0.21289307136780494,
+     "standard_error": 0.013530868816053896
+    }
+   },
+   "sva_50": {
+    "data_sets": 208,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 192
+    },
+    "below_0.05": {
+     "mean": 0.05793269230769231,
+     "standard_error": 0.004916478140794199,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.03674278476595963,
+     "standard_error": 0.007053207652983116
+    },
+    "predicted": {
+     "mean": 0.058634743481650015,
+     "standard_error": 0.004852727434329638
+    },
+    "effects_below_0.05": {
+     "mean": 0.9971153846153846,
+     "standard_error": 0.0017675648127235236
+    },
+    "false_share_of_calls": {
+     "mean": 0.05010545173251213,
+     "standard_error": 0.0061343250956603645
+    }
+   },
+   "automatic": {
+    "data_sets": 242,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 158
+    },
+    "below_0.05": {
+     "mean": 0.1684917355371901,
+     "standard_error": 0.009670857420058725,
+     "inflated": true
+    },
+    "leftover": {
+     "mean": 0.2123075177423556,
+     "standard_error": 0.011375926711940583
+    },
+    "predicted": {
+     "mean": 0.16915866953564665,
+     "standard_error": 0.009239824832386345
+    },
+    "effects_below_0.05": {
+     "mean": 0.9896694214876033,
+     "standard_error": 0.0022410984894784707
+    },
+    "false_share_of_calls": {
+     "mean": 0.21289307136780494,
+     "standard_error": 0.013530868816053896
+    }
+   },
+   "no_leak": {
+    "data_sets": 272,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 128
+    },
+    "below_0.05": {
+     "mean": 0.059099264705882365,
+     "standard_error": 0.0013807324948510089,
+     "inflated": true
+    },
+    "leftover": {
+     "mean": 0.0576999381436978,
+     "standard_error": 0.002000337598645942
+    },
+    "predicted": {
+     "mean": 0.059032652416688584,
+     "standard_error": 0.000707694332790722
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.053006982434770165,
+     "standard_error": 0.0022554474294094445
+    }
+   },
+   "oracle_controls": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.049578125,
+     "standard_error": 0.0008576273811499857,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.023113070023019724,
+     "standard_error": 0.0005740760386341354
+    },
+    "predicted": {
+     "mean": 0.05007488709654681,
+     "standard_error": 7.255314061101804e-05
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.04062815962388086,
+     "standard_error": 0.0014936898329908383
+    }
+   },
+   "sva_minus_no_leak": {
+    "mean": 0.11101878612716762,
+    "standard_error": 0.011268296277146393
+   },
+   "failing_test": {
+    "sva": {
+     "surrogates": 158
+    },
+    "sva_50": {
+     "surrogates": 192
+    }
+   },
+   "agreement": {
+    "both_fitted": 208,
+    "above_0.3_with_50": 3,
+    "of_these_within_0.05": 2
+   }
+  },
+  "more_samples": {
+   "numbers_chosen": {
+    "2": 400
+   },
+   "none": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.6396093749999999,
+     "standard_error": 0.001971428955406198,
+     "inflated": true
+    },
+    "leftover": {
+     "mean": 1.1937336386313322,
+     "standard_error": 1.829102360790622e-17
+    },
+    "predicted": {
+     "mean": 0.5866663575121275,
+     "standard_error": 5.481110870581291e-18
+    },
+    "effects_below_0.05": {
+     "mean": 0.8030625,
+     "standard_error": 0.0033060033468977684
+    },
+    "false_share_of_calls": {
+     "mean": 0.7551734387849375,
+     "standard_error": 0.0010326732917331394
+    }
+   },
+   "known": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.051046875,
+     "standard_error": 0.0008810791635500425,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 3.2616842234044137e-16,
+     "standard_error": 1.046951723983311e-17
+    },
+    "predicted": {
+     "mean": 0.05000000000000004,
+     "standard_error": 1.0421375727412951e-18
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.039538323066401426,
+     "standard_error": 0.0014633920174541707
+    }
+   },
+   "sva": {
+    "data_sets": 358,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 37,
+     "posterior weights support fewer surrogate directions than n_sv": 5
+    },
+    "below_0.05": {
+     "mean": 0.6232367318435754,
+     "standard_error": 0.005793251550565587,
+     "inflated": true
+    },
+    "leftover": {
+     "mean": 0.8863730415957194,
+     "standard_error": 0.010111890536125157
+    },
+    "predicted": {
+     "mean": 0.6137722325001459,
+     "standard_error": 0.004632105665575591
+    },
+    "effects_below_0.05": {
+     "mean": 0.8896648044692738,
+     "standard_error": 0.003203697729638501
+    },
+    "false_share_of_calls": {
+     "mean": 0.7193149179158727,
+     "standard_error": 0.0037379223570878552
+    }
+   },
+   "sva_50": {
+    "data_sets": 197,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 198,
+     "posterior weights support fewer surrogate directions than n_sv": 5
+    },
+    "below_0.05": {
+     "mean": 0.21595812182741117,
+     "standard_error": 0.020940725499251984,
+     "inflated": true
+    },
+    "leftover": {
+     "mean": 0.2977462352046283,
+     "standard_error": 0.033862514435989005
+    },
+    "predicted": {
+     "mean": 0.20894422558111866,
+     "standard_error": 0.019953144337078996
+    },
+    "effects_below_0.05": {
+     "mean": 0.9630710659898477,
+     "standard_error": 0.004984870420148383
+    },
+    "false_share_of_calls": {
+     "mean": 0.2190289505503218,
+     "standard_error": 0.02249503172867706
+    }
+   },
+   "automatic": {
+    "data_sets": 358,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 37,
+     "posterior weights support fewer surrogate directions than n_sv": 5
+    },
+    "below_0.05": {
+     "mean": 0.6232367318435754,
+     "standard_error": 0.005793251550565587,
+     "inflated": true
+    },
+    "leftover": {
+     "mean": 0.8863730415957194,
+     "standard_error": 0.010111890536125157
+    },
+    "predicted": {
+     "mean": 0.6137722325001459,
+     "standard_error": 0.004632105665575591
+    },
+    "effects_below_0.05": {
+     "mean": 0.8896648044692738,
+     "standard_error": 0.003203697729638501
+    },
+    "false_share_of_calls": {
+     "mean": 0.7193149179158727,
+     "standard_error": 0.0037379223570878552
+    }
+   },
+   "no_leak": {
+    "data_sets": 314,
+    "errors": {
+     "local-FDR density became nonpositive; data are numerically degenerate": 84,
+     "posterior weights support fewer surrogate directions than n_sv": 2
+    },
+    "below_0.05": {
+     "mean": 0.4659036624203821,
+     "standard_error": 0.010085286605975458,
+     "inflated": true
+    },
+    "leftover": {
+     "mean": 0.6462567170149187,
+     "standard_error": 0.015826261037177294
+    },
+    "predicted": {
+     "mean": 0.44962766492504846,
+     "standard_error": 0.008608764171051405
+    },
+    "effects_below_0.05": {
+     "mean": 0.9320063694267515,
+     "standard_error": 0.003500917773749251
+    },
+    "false_share_of_calls": {
+     "mean": 0.5898701064013409,
+     "standard_error": 0.009573469269950265
+    }
+   },
+   "oracle_controls": {
+    "data_sets": 400,
+    "errors": {},
+    "below_0.05": {
+     "mean": 0.05050000000000001,
+     "standard_error": 0.0009089265095426437,
+     "inflated": false
+    },
+    "leftover": {
+     "mean": 0.02789851548359925,
+     "standard_error": 0.0007165905539661809
+    },
+    "predicted": {
+     "mean": 0.05026120223213418,
+     "standard_error": 8.063576372197423e-05
+    },
+    "effects_below_0.05": {
+     "mean": 1.0,
+     "standard_error": 0.0
+    },
+    "false_share_of_calls": {
+     "mean": 0.040194615052756705,
+     "standard_error": 0.0014946121687142938
+    }
+   },
+   "sva_minus_no_leak": {
+    "mean": 0.15364224137931035,
+    "standard_error": 0.009408845306630022
+   },
+   "failing_test": {
+    "sva": {
+     "surrogates": 37,
+     "posterior weights support fewer surrogate directions than n_sv": 5
+    },
+    "sva_50": {
+     "surrogates": 198,
+     "posterior weights support fewer surrogate directions than n_sv": 5
+    }
+   },
+   "agreement": {
+    "both_fitted": 197,
+    "above_0.3_with_50": 48,
+    "of_these_within_0.05": 46
+   }
+  }
+ },
+ "R_subset": {
+  "R": "4.6.1",
+  "sva": "3.60.0",
+  "data_sets": 100,
+  "R_rate_where_surva_stops": {
+   "unrelated": {
+    "sva": {
+     "mean": 0.05336538461538461,
+     "standard_error": 0.005133210698091977
+    },
+    "sva_50": {
+     "mean": 0.05336538461538461,
+     "standard_error": 0.005133210698091977
+    }
+   },
+   "unrelated_no_effect": {
+    "sva": {
+     "mean": 0.04444444444444444,
+     "standard_error": 0.0038194444444444448
+    },
+    "sva_50": {
+     "mean": 0.04444444444444444,
+     "standard_error": 0.0038194444444444448
+    }
+   },
+   "unrelated_more_features": {
+    "sva": {
+     "mean": 0.044062500000000004,
+     "standard_error": 0.002812499999999999
+    },
+    "sva_50": {
+     "mean": 0.044062500000000004,
+     "standard_error": 0.002812499999999999
+    }
+   },
+   "weakly_related": {
+    "sva": {
+     "mean": 0.04918478260869565,
+     "standard_error": 0.003175344173531668
+    },
+    "sva_50": {
+     "mean": 0.04973958333333334,
+     "standard_error": 0.0030903689498302436
+    }
+   },
+   "more_related": {
+    "sva": {
+     "mean": 0.1502840909090909,
+     "standard_error": 0.017286711003148103
+    },
+    "sva_50": {
+     "mean": 0.04606481481481481,
+     "standard_error": 0.0022246140022869725
+    }
+   },
+   "more_samples": {
+    "sva": {
+     "mean": 0.6233333333333333,
+     "standard_error": 0.02870251426960407
+    },
+    "sva_50": {
+     "mean": 0.10286458333333333,
+     "standard_error": 0.027305941016585945
+    }
+   }
+  },
+  "largest_p_value_difference": {
+   "none": 5.161157501376579e-09,
+   "sva": 3.1385130727645816e-07,
+   "sva_50": 1.6084842868746563e-07,
+   "no_leak": 3.053996244783974e-08,
+   "oracle_controls": 3.678116700100986e-10
+  },
+  "limits": {
+   "none": 1e-10,
+   "sva": 1e-06,
+   "sva_50": 1e-06,
+   "no_leak": 1e-06,
+   "oracle_controls": 1e-10
+  },
+  "problems": [
+   {
+    "scenario": "unrelated",
+    "data_set": 9,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 9,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 10,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 11,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 11,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 12,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 12,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 23,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 27,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 27,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 31,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 31,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 46,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 46,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 49,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 53,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 53,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 61,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 61,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 62,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.01875
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 62,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.01875
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 72,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 72,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 79,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 81,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 81,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 85,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 85,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 90,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0875
+   },
+   {
+    "scenario": "unrelated",
+    "data_set": 90,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0875
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 7,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 7,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 7,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 22,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 22,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 22,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 51,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 51,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 51,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 54,
+    "analysis": "none",
+    "difference": 1.1969136792799873e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 64,
+    "analysis": "oracle_controls",
+    "difference": 1.4531920111693353e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 69,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 69,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 69,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 72,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 72,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 72,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 76,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 76,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 76,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 87,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 87,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 87,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 94,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 94,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 94,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 96,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 96,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "unrelated_no_effect",
+    "data_set": 96,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 3,
+    "analysis": "none",
+    "difference": 3.8381875455684167e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 6,
+    "analysis": "none",
+    "difference": 3.698921169359437e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 6,
+    "analysis": "oracle_controls",
+    "difference": 2.885585104195343e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 16,
+    "analysis": "oracle_controls",
+    "difference": 1.6867129914999168e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 19,
+    "analysis": "oracle_controls",
+    "difference": 2.443095725723765e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 22,
+    "analysis": "none",
+    "difference": 1.4266501313642266e-09,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 37,
+    "analysis": "none",
+    "difference": 5.161157501376579e-09,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 40,
+    "analysis": "none",
+    "difference": 1.3071710380785362e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 58,
+    "analysis": "none",
+    "difference": 1.5427192856520833e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 58,
+    "analysis": "oracle_controls",
+    "difference": 2.1737400768273574e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 61,
+    "analysis": "none",
+    "difference": 6.022415899309408e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 67,
+    "analysis": "none",
+    "difference": 2.239348706467581e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 67,
+    "analysis": "oracle_controls",
+    "difference": 1.4008083581984465e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 73,
+    "analysis": "none",
+    "difference": 5.554712245725568e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 75,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.046875
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 75,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.046875
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 81,
+    "analysis": "none",
+    "difference": 3.00034996847387e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 83,
+    "analysis": "none",
+    "difference": 1.5382839446687058e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 84,
+    "analysis": "none",
+    "difference": 1.808402316783031e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 86,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04125
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 86,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04125
+   },
+   {
+    "scenario": "unrelated_more_features",
+    "data_set": 96,
+    "analysis": "none",
+    "difference": 2.5311885920586974e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 0,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 0,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 2,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 3,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 3,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 5,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 5,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 11,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 11,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 13,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 13,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 14,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 14,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 14,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 19,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 19,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 20,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 20,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 26,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 27,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 27,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 28,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 29,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 29,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 30,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.08125
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 34,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 34,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 34,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 38,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 39,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.01875
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 39,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.01875
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 47,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 47,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 48,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 52,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 52,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 53,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 53,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 54,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 54,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 70,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 72,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 72,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 73,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 73,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 75,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 75,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 75,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 79,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.075
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 79,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.075
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 83,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 83,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 90,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 91,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 91,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 92,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 92,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 95,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 97,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.08125
+   },
+   {
+    "scenario": "weakly_related",
+    "data_set": 97,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.08125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 0,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 0,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 0,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 3,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 5,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 6,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 10,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.3125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 10,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 14,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.1125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 14,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 14,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 15,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.11875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 15,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 16,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 16,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 18,
+    "analysis": "oracle_controls",
+    "difference": 3.678116700100986e-10,
+    "changed_calls": 0
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 19,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 19,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 19,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 22,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 22,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 24,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 25,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.075
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 26,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 27,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.1375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 27,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.01875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 28,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.475
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 28,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 28,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.08125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 29,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 29,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 30,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.075
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 30,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 31,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.075
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 31,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 31,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 33,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 33,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 34,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 35,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 36,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.11875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 36,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 37,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.08125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 38,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 38,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.08125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 38,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 39,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 40,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 40,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 40,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 41,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.3625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 41,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 43,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.09375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 43,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 43,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 44,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.26875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 44,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 45,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 48,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 48,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 49,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 50,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 51,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.1375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 51,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 52,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 52,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 53,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 53,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 54,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 54,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 55,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.11875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 55,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 55,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 56,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.1
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 56,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 56,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.075
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 57,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 58,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 58,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 59,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 59,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 60,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 60,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 60,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 62,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.15
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 62,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 62,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.075
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 66,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.21875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 66,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 68,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 68,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 69,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 70,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.08125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 71,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.2125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 71,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 72,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 73,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.01875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 73,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.01875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 75,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 75,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 75,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 78,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 78,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 79,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.2875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 79,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 79,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 80,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.075
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 80,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 83,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.08125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 83,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 84,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 85,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.25625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 85,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 85,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.09375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 86,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 86,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.075
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 88,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 90,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.25
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 90,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 91,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 92,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.35
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 92,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 93,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 93,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 95,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.175
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 95,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 95,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 96,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 96,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.01875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 98,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.16875
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 98,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.075
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 98,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 99,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.40625
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 99,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.08125
+   },
+   {
+    "scenario": "more_related",
+    "data_set": 99,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.08125
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 0,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.56875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 2,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 3,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.5
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 3,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 5,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.075
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 7,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 10,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.33125
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 11,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.71875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 11,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 11,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.675
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 12,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.3625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 13,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 14,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.2625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 21,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.01875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 22,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 25,
+    "analysis": "sva",
+    "surva": "posterior weights support fewer surrogate directions than n_sv",
+    "R": "",
+    "R_below_0.05": 0.64375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 25,
+    "analysis": "sva_50",
+    "surva": "posterior weights support fewer surrogate directions than n_sv",
+    "R": "",
+    "R_below_0.05": 0.64375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 25,
+    "analysis": "no_leak",
+    "surva": "posterior weights support fewer surrogate directions than n_sv",
+    "R": "",
+    "R_below_0.05": 0.3125
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 26,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 27,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 28,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 29,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 31,
+    "analysis": "sva",
+    "surva": "posterior weights support fewer surrogate directions than n_sv",
+    "R": "",
+    "R_below_0.05": 0.69375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 31,
+    "analysis": "sva_50",
+    "surva": "posterior weights support fewer surrogate directions than n_sv",
+    "R": "",
+    "R_below_0.05": 0.69375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 32,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 32,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.7
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 33,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.7375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 33,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.7625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 33,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.70625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 34,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.46875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 35,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 37,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 37,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.01875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 37,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.26875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 39,
+    "analysis": "sva",
+    "surva": "posterior weights support fewer surrogate directions than n_sv",
+    "R": "",
+    "R_below_0.05": 0.65
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 39,
+    "analysis": "sva_50",
+    "surva": "posterior weights support fewer surrogate directions than n_sv",
+    "R": "",
+    "R_below_0.05": 0.01875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 40,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.41875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 42,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 44,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 47,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 47,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.11875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 48,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.075
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 49,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 50,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.51875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 50,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.025
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 51,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.5875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 51,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 51,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.40625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 52,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 52,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 55,
+    "analysis": "sva",
+    "surva": "posterior weights support fewer surrogate directions than n_sv",
+    "R": "",
+    "R_below_0.05": 0.7
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 55,
+    "analysis": "sva_50",
+    "surva": "posterior weights support fewer surrogate directions than n_sv",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 56,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.59375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 57,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 59,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 60,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.6625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 60,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 61,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 62,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.6125
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 62,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.10625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 62,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.6
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 64,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 67,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 69,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.075
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 70,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.35625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 71,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.01875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 72,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 76,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 76,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.49375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 77,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 78,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.03125
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 80,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.01875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 83,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.45625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 84,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.075
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 85,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.775
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 85,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.775
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 85,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.58125
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 88,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.0625
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 92,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.125
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 93,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.48125
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 93,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 95,
+    "analysis": "sva",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.69375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 95,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.04375
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 95,
+    "analysis": "no_leak",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.575
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 98,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.06875
+   },
+   {
+    "scenario": "more_samples",
+    "data_set": 99,
+    "analysis": "sva_50",
+    "surva": "local-FDR density became nonpositive; data are numerically degenerate",
+    "R": "",
+    "R_below_0.05": 0.05
+   }
+  ],
+  "below_0.05": {
+   "base": {},
+   "no_effect": {},
+   "random_effects": {},
+   "weak_effects": {},
+   "more_features": {},
+   "more_samples": {
+    "none": {
+     "surva": 0.6379374999999999,
+     "R": 0.6379374999999999
+    },
+    "sva": {
+     "surva": 0.6205882352941177,
+     "R": 0.6205882352941177
+    },
+    "sva_50": {
+     "surva": 0.2710336538461538,
+     "R": 0.2710336538461538
+    },
+    "no_leak": {
+     "surva": 0.47370129870129873,
+     "R": 0.47370129870129873
+    },
+    "oracle_controls": {
+     "surva": 0.048875,
+     "R": 0.048875
+    }
+   },
+   "more_of_both": {},
+   "not_confounded": {},
+   "neither": {},
+   "unrelated": {
+    "none": {
+     "surva": 0.009500000000000001,
+     "R": 0.009500000000000001
+    },
+    "sva": {
+     "surva": 0.05043103448275861,
+     "R": 0.05043103448275861
+    },
+    "sva_50": {
+     "surva": 0.050502873563218385,
+     "R": 0.050502873563218385
+    },
+    "no_leak": {
+     "surva": 0.051171875,
+     "R": 0.051171875
+    },
+    "oracle_controls": {
+     "surva": 0.051062500000000004,
+     "R": 0.051062500000000004
+    }
+   },
+   "unrelated_no_effect": {
+    "none": {
+     "surva": 0.008624999999999999,
+     "R": 0.008624999999999999
+    },
+    "sva": {
+     "surva": 0.0489010989010989,
+     "R": 0.0489010989010989
+    },
+    "sva_50": {
+     "surva": 0.0489010989010989,
+     "R": 0.0489010989010989
+    },
+    "no_leak": {
+     "surva": 0.0489010989010989,
+     "R": 0.0489010989010989
+    },
+    "oracle_controls": {
+     "surva": 0.0485625,
+     "R": 0.0485625
+    }
+   },
+   "unrelated_more_features": {
+    "none": {
+     "surva": 0.0091875,
+     "R": 0.0091875
+    },
+    "sva": {
+     "surva": 0.04985331632653062,
+     "R": 0.04985331632653062
+    },
+    "sva_50": {
+     "surva": 0.04985331632653062,
+     "R": 0.04985331632653062
+    },
+    "no_leak": {
+     "surva": 0.049768750000000014,
+     "R": 0.049768750000000014
+    },
+    "oracle_controls": {
+     "surva": 0.049806249999999996,
+     "R": 0.049806249999999996
+    }
+   },
+   "weakly_related": {
+    "none": {
+     "surva": 0.094375,
+     "R": 0.094375
+    },
+    "sva": {
+     "surva": 0.046347402597402595,
+     "R": 0.046347402597402595
+    },
+    "sva_50": {
+     "surva": 0.04588815789473684,
+     "R": 0.04588815789473684
+    },
+    "no_leak": {
+     "surva": 0.046264367816091945,
+     "R": 0.046264367816091945
+    },
+    "oracle_controls": {
+     "surva": 0.046937499999999986,
+     "R": 0.046937499999999986
+    }
+   },
+   "more_related": {
+    "none": {
+     "surva": 0.46162499999999995,
+     "R": 0.46162499999999995
+    },
+    "sva": {
+     "surva": 0.15479910714285713,
+     "R": 0.15479910714285713
+    },
+    "sva_50": {
+     "surva": 0.048777173913043474,
+     "R": 0.048777173913043474
+    },
+    "no_leak": {
+     "surva": 0.0568359375,
+     "R": 0.0568359375
+    },
+    "oracle_controls": {
+     "surva": 0.0480625,
+     "R": 0.0480625
+    }
+   }
+  }
+ }
+}
