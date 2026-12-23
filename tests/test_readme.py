@@ -18,6 +18,7 @@ def test_all_readme_examples_run_in_order(tmp_path):
     readme = Path(__file__).resolve().parents[1] / "README.md"
     blocks = re.findall(r"```python\n(.*?)```", readme.read_text(encoding="utf-8"), re.S)
     assert any("combat(expression, batch, condition)" in block for block in blocks)
+    assert any("combat_seq(counts, batch, condition)" in block for block in blocks)
     script = tmp_path / "example.py"
     script.write_text("\n".join(blocks) + "\nassert corrected.shape == expression.shape\n",
                       encoding="utf-8")

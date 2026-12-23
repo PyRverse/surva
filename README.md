@@ -4,7 +4,7 @@
 covariates while protecting effects specified in a biological model. It implements
 the iterative reweighted SVA algorithm, supervised SVA, the `svaseq` moderated-log
 path, and Buja–Eyuboglu permutation dimension estimation. After 0.1.0rc2 (on GitHub,
-not yet released) it also has ComBat, which removes known batch effects.
+not yet released) it also has ComBat and ComBat-seq, which remove known batch effects.
 
 Version **0.1.0rc2** is a release candidate of a bounded research implementation
 adapted from [Bioconductor sva 3.60.0](https://bioconductor.org/packages/sva/).
@@ -21,13 +21,12 @@ package. It follows sva 3.60.0 from Bioconductor 3.23.
 
 **Works:** `sva` with its default iterative method, supervised SVA, `svaseq`, the
 default estimate of the number of surrogates (`num.sv`), the F test (`f.pvalue`) and,
-after 0.1.0rc2, `ComBat`.
+after 0.1.0rc2, `ComBat` and `ComBat_seq`.
 
 **Missing or limited:**
 
-- There is no ComBat-seq yet. It is planned next. Use `combat` on log-scale data, not on
-  counts. Frozen SVA, two-step SVA and the Leek estimate are also missing. Surva does not
-  replace the whole R package.
+- Frozen SVA, two-step SVA and the Leek estimate are missing. Surva does not replace the
+  whole R package.
 - On real RNA-seq counts, differences from R can exceed our 1e-7 limit. They grow when
   few residual degrees of freedom are left.
 - False positives have not been studied for Surva. Agreement with R does not show that
@@ -108,6 +107,31 @@ are ([Nygaard et al. 2016](https://doi.org/10.1093/biostatistics/kxv027)). For t
 the original data and put the batch in the model. See
 [the limits of ComBat](https://github.com/PyRverse/surva/blob/main/docs/support.md#combat).
 
+### Known batches in raw counts: ComBat-seq
+
+Use `combat_seq` for raw counts, such as RNA-seq read counts. It fits a negative-binomial model
+to each gene and returns whole numbers again. This continues the example above.
+
+```python
+from surva import combat_seq
+
+counts = rng.negative_binomial(5, 0.05, size=(500, 20))
+counts[200:400] *= 1 + batch.astype(int)
+corrected_counts = combat_seq(counts, batch, condition)
+```
+
+The third argument is the biological group. Its values are always categories. Other effects to
+keep go into `covariates=`. Every batch needs two samples or more. Genes that have only zeros
+in a batch are returned unchanged. DataFrames keep their labels.
+
+**The warning above applies to corrected counts too.** They look like raw counts and any
+count-based test accepts them, but the test does not know that a batch effect was estimated,
+with the group in the model. Differences between groups can look more certain than they are
+([Li et al. 2023](https://doi.org/10.1093/biostatistics/kxab039)). For tests, keep the raw
+counts and put the batch in the model. See
+[the limits of ComBat-seq](https://github.com/PyRverse/surva/blob/main/docs/support.md#combat-seq)
+and [the comparison with R](https://github.com/PyRverse/surva/blob/main/docs/combatseq.md).
+
 ### More options
 
 Run [the complete synthetic example](https://github.com/PyRverse/surva/blob/main/examples/quickstart.py):
@@ -143,8 +167,7 @@ features before IRW. Missing values (except in `combat`), sparse inputs, unsuppo
 methods and degenerate weighted fits are rejected. Surva cannot identify confounded
 biological and nuisance effects from a design that does not distinguish them.
 
-The package does not yet implement ComBat-seq, and has no frozen SVA,
-two-step SVA, Leek dimension estimation, feature filtering, or a full Bioconductor
+The package has no frozen SVA, two-step SVA, Leek dimension estimation, feature filtering, or a full Bioconductor
 object/API layer. Existing Python tools already cover some related functionality; see
 [alternatives and provenance](https://github.com/PyRverse/surva/blob/main/docs/provenance.md).
 
@@ -160,8 +183,8 @@ python -m build
 
 Read [CONTRIBUTING.md](https://github.com/PyRverse/surva/blob/main/CONTRIBUTING.md) before extending numerical scope.
 Surva is **GPL-3.0-or-later**: its SVA adaptation includes Artistic-2.0 upstream
-work, and its R stats numerical adaptation includes GPL-2.0-or-later upstream
-work. [NOTICE.md](https://github.com/PyRverse/surva/blob/main/NOTICE.md) records attribution and modifications; complete
+work, and its edgeR and R stats numerical adaptations include GPL-2.0-or-later
+upstream work. [NOTICE.md](https://github.com/PyRverse/surva/blob/main/NOTICE.md) records attribution and modifications; complete
 license texts are included. Surva is an independent PyRverse project and does
 not imply upstream endorsement.
 

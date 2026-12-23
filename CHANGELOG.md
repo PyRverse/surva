@@ -15,8 +15,12 @@
   See the [comparison with R](docs/combat.md) and [its limits](docs/support.md#combat).
 - New pages: [how results are judged against R](docs/acceptance.md) and
   [coming from R](docs/coming-from-r.md). The README lists what works and what is missing.
-- Scope: ComBat and ComBat-seq now belong in Surva. ComBat-seq is planned next and is not
-  available yet.
+- New function `combat_seq`, a port of `ComBat_seq` from sva 3.60.0 with the parts of edgeR
+  4.10.7 that it needs: group, covariates, `full_mod`, shrinkage of batch effects and
+  dispersions, and random subsets of genes with a seed. It takes raw counts and returns whole
+  numbers. `return_fit=True` also returns the estimates. Labels work as in `combat`.
+  See the [comparison with R](docs/combatseq.md) and [its limits](docs/support.md#combat-seq).
+- Scope: ComBat and ComBat-seq now belong in Surva.
 
 ## 0.1.0rc2
 

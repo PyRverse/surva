@@ -10,10 +10,11 @@ They are the project's own rules. No independent statistician has reviewed them.
 | sva | 3.60.0 | 3.62.1 |
 | edgeR (used by ComBat-seq) | 4.10.7 | 5.0.1 |
 | limma (used by `psva`) | 3.68.4 | 4.0.1 |
-| Use | All comparisons recorded so far, with R 4.6.1 | Target for new methods |
+| Use | All comparisons recorded so far, with R 4.6.1 | Second run of ComBat-seq (edgeR only); target for new methods |
 
-New methods, starting with ComBat-seq, target Bioconductor 3.24. The 3.23 results stay
-as a second check. ComBat was [compared](combat.md) with sva 3.60.0 only, because its R
+New methods target Bioconductor 3.24. ComBat-seq is an exception: its limits
+[were set](combatseq-protocol.md) against sva 3.60.0 with edgeR 4.10.7 (3.23), and edgeR 5.0.1
+was run beside it to show how much R changes. ComBat was [compared](combat.md) with sva 3.60.0 only, because its R
 code is identical in 3.62.1. The R code, compiled code and exported
 functions of sva 3.62.1 and 3.60.0 are identical, so no change is expected for
 the methods Surva already has. That is a reading of the source: the recorded
@@ -54,7 +55,7 @@ the features where Surva differs by more than R does. This puts a difference in
 context. It does not turn a failure under 1 or 2 into a pass.
 
 The SVA comparisons recorded so far cover the first judgement and parts of the second.
-Only the [ComBat comparison](combat.md) includes the third.
+Only the comparisons of [ComBat](combat.md) and [ComBat-seq](combatseq.md) include the third.
 
 ## Rules for every comparison
 
