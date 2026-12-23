@@ -98,6 +98,13 @@ def local_fdr(pvalues):
 
     This private helper requires finite probabilities and at least two rows.
     Ties reproduce R's average-rank indexing, including truncation to integers.
+
+    The smoothing spline can swing below zero next to a sharp peak of the density, for
+    example if most p-values are tiny. R then divides by the negative density. Its next step,
+    which makes the values nondecreasing in p, replaces the negative ratio by the value of the
+    next smaller p-value, and so does this function. That fails if the density is negative at
+    the smallest p-values, where R returns a negative local FDR and thus a weight above 1.
+    There the density before smoothing is used instead.
     """
     pvalues = np.asarray(pvalues, dtype=float)
     if len(pvalues) < 2 or not np.isfinite(pvalues).all():
@@ -106,11 +113,18 @@ def local_fdr(pvalues):
     p = np.clip(pvalues, 1e-8, 1 - 1e-8)
     x = special.ndtri(p)
     grid, density = _density(x)
-    smooth = _smooth_density(grid, density, x)
-    if np.any(smooth <= 0) or not np.isfinite(smooth).all():
-        raise ValueError("local-FDR density became nonpositive; data are numerically degenerate")
-    lfdr = np.minimum(pi0 * stats.norm.pdf(x) / smooth, 1)
-    ordered = np.maximum.accumulate(lfdr[np.argsort(p, kind="stable")])
+    fitted = _smooth_density(grid, density, x)
+    order = np.argsort(p, kind="stable")
+    positive = np.logical_or.accumulate(fitted[order] > 0)
+    first = order[~positive]  # No smaller p-value has a usable density.
+    fitted[first] = np.interp(x[first], grid, density)
+    if not np.isfinite(fitted).all() or np.any(fitted[first] <= 0):
+        raise ValueError("the density of the p-values could not be estimated, so there is no "
+                         "local FDR; look for extreme or repeated values in the data")
+    lfdr = np.zeros(len(p))
+    np.divide(pi0 * stats.norm.pdf(x), fitted, out=lfdr, where=fitted > 0)
+    lfdr = np.minimum(lfdr, 1)
+    ordered = np.maximum.accumulate(lfdr[order])
     ranks = stats.rankdata(p, method="average").astype(int) - 1
     return ordered[ranks]
 
