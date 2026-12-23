@@ -169,8 +169,11 @@ What differs from R:
   but in one simulated gene all were about 4.5 times too high. `edger_4_10_7=True` gives the old
   value. See [the details](bioc-3.24.md#the-corrected-constant-in-edger-501).
 - A warning names genes whose model fit stopped far from the best one, that is, more than one
-  standard error of the score away from the maximum of the likelihood. R says nothing. With the
-  corrected constant no fit in our comparisons has been that far off.
+  standard error of the score away from the maximum of the likelihood. R says nothing. **This can
+  also happen with the corrected constant**, though not in our recorded comparisons. The
+  [example](bioc-3.24.md#with-the-corrected-constant) has nearly Poisson counts and one extreme count
+  in another gene. The counts of such genes can be useless, and can differ from edgeR 5.0.1 by far
+  more than rounding.
 - `gene_subset_n` draws random genes with NumPy and `seed`. **R's random genes cannot be
   reproduced.** Without this argument nothing is random. `gene_subset_n` and `shrink_disp`
   raise an error without `shrink=True`, where R ignores them.
@@ -295,8 +298,8 @@ the batch effects and dispersions.
     draws other random genes. It uses the constant that edgeR 5.0.1 corrected, unless
     `edger_4_10_7=True`. The cases are listed under [ComBat-seq](#combat-seq).
 13. If the smoothed density of the p-values is negative at the smallest of them, R's `sva` returns
-    a probability above 1. Surva then uses the density before smoothing. This was seen only in
-    constructed p-values. Everywhere else a negative density is handled as in R. See
+    a probability above 1. Surva returns 1 for these features and R's values for all others. This was
+    seen only in constructed p-values. Everywhere else a negative density is handled as in R. See
     [negative densities](real-effects.md#negative-densities).
 14. If every feature gets a weight of zero, no surrogate can be estimated and `sva` raises an
     error. R continues with arbitrary directions. See
@@ -320,15 +323,19 @@ the batch effects and dispersions.
   relation it was [5%](real-effects.md#96-samples-with-a-weaker-relation-or-none). Rates were
   close to nominal in data [without any group effect](false-positives.md).
 - **`sva` stops if every feature gets a weight of zero**, with "posterior weights support fewer
-  surrogate directions than n_sv". No feature is then left to learn the surrogates from. In
-  simulations this happened with 96 samples and a hidden factor strongly related to the groups, in
-  less than 1% of the data sets. R returns a result there, which was often badly wrong. The same
-  error stopped 3 of 1000 [small data sets](false-positives.md) without a hidden effect, on which
-  one surrogate was forced. An earlier error, "local-FDR density became nonpositive", also stopped
+  surrogate directions than n_sv". No feature is then left to learn the surrogates from. This
+  happens if no p-value of the group is 0.8 or more. A strong hidden factor can cause it, related to
+  the groups or not, mostly with few features: with 200 features it stopped 2% to 4% of the
+  simulated data sets with a strong unrelated factor. **R returns a result there, which can be
+  [good or very bad](real-effects.md#where-surva-stops).** The same error stopped 3 of 1000
+  [small data sets](false-positives.md) without a hidden effect, on which one surrogate was forced,
+  because no feature seemed to depend on it. An earlier error, "local-FDR density became nonpositive", also stopped
   good fits and [is gone](real-effects.md#negative-densities).
-- **Posterior probabilities can differ from R by up to about 2e-4 if nearly every feature depends on
-  the hidden factor.** This broke the limit of 1e-6 in about 2% of such fits. One fit that had not
-  settled after 50 iterations differed by 0.015. No call changed. The
+- **Posterior probabilities can differ from R if nearly every feature depends on the hidden
+  factor.** This broke the limit of 1e-6 in about 2% of such fits, by less than 2e-4 in all but one.
+  That one had not settled after 50 iterations and differed by 0.015. No call changed. These are the
+  largest differences seen in simulations, not bounds: for constructed p-values with a very narrow
+  peak the local FDR differed by 0.018. The
   [main cause](real-effects.md#agreement-with-r) is known: R smooths with the last strength that it
   tried and Surva with the best one.
 - **Small or nearly saturated fits on real counts can exceed our limits.** In a recorded

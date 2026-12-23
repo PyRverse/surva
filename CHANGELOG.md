@@ -39,10 +39,12 @@ the [release page](docs/release-0.2.0rc1.md).
 - Two constants in the smoothing of the local false discovery rate now have R's values. All
   results of the iterative method change slightly. Most differences from R became smaller; the
   known failure at seed 75111 remains. See [the results](docs/speed.md).
-- **`sva` no longer stops with "local-FDR density became nonpositive".** With 96 samples this
-  happened on 2% to 58% of the simulated data sets where R returned a result. Surva now handles
-  such a density as R does. A safe rule covers one rare case in which R's probabilities are above
-  one. See [negative densities](docs/real-effects.md#negative-densities).
+- **`sva` no longer stops with "local-FDR density became nonpositive".** With 96 samples
+  this happened on 2% to 58% of the simulated data sets with the default five iterations, and on
+  up to 99% with 50. R returned a result. Surva now handles such a density as R does. Where R's
+  probabilities are above 1, which is very rare, Surva returns 1. See [negative densities](docs/real-effects.md#negative-densities).
+- If every feature gets a weight of zero, `sva` still stops, and the error now
+  [says why](docs/real-effects.md#where-surva-stops).
 - `sva` is about 6 times faster and `estimate_n_sv` about 2.7 times at 20,000 features by 100
   samples, with less memory. Results agree with the slower code within 1e-10 for the space of
   the surrogates, and a seed gives the same number of surrogates.

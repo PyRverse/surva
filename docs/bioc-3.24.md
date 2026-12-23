@@ -125,9 +125,23 @@ On 2026-12-23 the ComBat-seq comparisons were run again under a
 - That holds with the package versions of the archive, NumPy 2.4.6 and SciPy 1.17.1. With NumPy
   2.5.5 and SciPy 1.18.1, 7 instead of 76 cells of `numeric_covariates` differ, with the code
   before this change too. The same 15 cases fail.
-- No fit ended far from the maximum with the corrected constant. The largest distance was 0.36
-  standard errors of the score, and the warning starts at 1. With the old constant it was 193,
-  in gene 284.
+- No fit in these cases ended far from the maximum with the corrected constant. The largest distance
+  was 0.36 standard errors of the score, and the warning starts at 1. With the old constant it was
+  193, in gene 284. These distances were computed apart and are not in the committed scripts.
+
+**Fits can still go wrong with the corrected constant.** A review found an example: 40 genes with
+Poisson counts around 10,000 in 3 batches of 4 samples, a group, a numeric covariate, and one count
+50 times the largest one in another gene. Two genes stopped up to 65 standard errors from the
+maximum, and `combat_seq` named both. In one of them counts of 9,951 and 31,176 became 1, in R too.
+Two more counts of that gene, 3,369 and 5,514, became 6,979 and 11,668 in Surva and 5,862 and
+9,718 with edgeR 5.0.1. This example is
+not in the committed scripts.
+
+**Dispersions.** One simulated batch with little variation was compared with both versions of edgeR
+([script](../reference/edger_dispersions.R)). The gene-wise dispersions agree within 1e-7, given R's
+common dispersion. The common dispersion agrees within 9.4e-7 with edgeR 5.0.1. **With
+`edger_4_10_7=True` it differs from edgeR 4.10.7 by 5.9e-6 and fails the limit of 1e-6.** It also
+changes by about 1e-5 when the samples are reordered. The two constants differ by 4e-3 here.
 
 ## Not done
 

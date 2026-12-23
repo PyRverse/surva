@@ -44,9 +44,10 @@ The numerical defaults, such as five iterations and 20 permutations, are the sam
 
 - **False positives.** The usual workflow can give far too many if a hidden factor is related to the
   groups. Surva repeats R here.
-- **An error where R returns a result.** With 96 samples, 200 features and a hidden factor strongly
-  related to the groups, `sva` stopped on less than 1% of the simulated data sets, because every
-  feature got a weight of zero. R's results were mostly badly wrong there. See
+- **An error where R returns a result.** `sva` stops if every feature gets a weight of zero. This
+  can happen with a strong hidden factor, related to the groups or not, mostly with few features. With 200
+  features it stopped 2% to 4% of the simulated data sets with a strong unrelated factor. R's
+  results were good on some of them and very bad on others. See
   [where Surva stops](real-effects.md#where-surva-stops).
 - **Posterior probabilities** exceed the limit of 1e-6 in about 2% of the fits in which nearly
   every feature depends on the hidden factor, almost always by less than 2e-4. The cause is
@@ -54,7 +55,9 @@ The numerical defaults, such as five iterations and 20 permutations, are the sam
 - **`svaseq` on small count data** exceeds the limits. No call changed, but many of those
   fits have no calls at all.
 - **ComBat-seq** can differ from R in some counts, and in many (921 of 4,410 at worst) for very
-  high ones, by less than 0.05% there.
+  high ones, by less than 0.05% there. A fit can still stop far from the best one in nearly Poisson
+  genes. `combat_seq` then warns, and such genes can
+  [differ much more](bioc-3.24.md#with-the-corrected-constant) from R.
 - Seed 75111 of the [stress study](stress.md) still exceeds 1e-7.
 
 The [support page](support.md#known-limitations) describes each of them.

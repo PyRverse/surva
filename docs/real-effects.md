@@ -173,9 +173,20 @@ close to zero, so the replacement is harmless. In all 8590 fits compared, R's pr
 between 0 and 1.
 
 **What Surva does now.** The same. Only if the density is negative at the smallest p-values does
-this fail, because there is no smaller p-value to use. R then returns a probability above 1. Surva
-uses the density before smoothing instead, which is positive. No simulated data set needed this; it
-takes nearly equal p-values with one slightly smaller, and three constructed examples show it.
+this fail, because there is no smaller p-value to use. R then returns a negative local FDR and a
+probability above 1. Surva sets the local FDR of these p-values to 0, which is R's value limited to
+the range from 0 to 1. All other features keep R's values. No simulated data set needed this. It takes
+nearly equal p-values, usually with one slightly smaller.
+
+A first version used the density before smoothing at these p-values. A review found that this could
+raise the local FDR of every other feature, in one example to 1. It was replaced on the same day.
+None of the fits below needed either rule, so their results are the same. Only the entry
+"constructed" in the results file belongs to the first version.
+
+**Constructed p-values.** 18 sets with a sharp peak were compared with R, feature by feature
+([results](constructed-density-results.json)). R has negative values in 13 of them. **All 18
+failed the limit of 1e-7**, which was expected because of the
+[difference in smoothing](#agreement-with-r). The largest difference is 2.5e-5.
 
 ### Error rates of the fits that used to stop
 
@@ -229,6 +240,10 @@ slightly, and all recorded comparisons would have to be repeated, so it is left 
 other 17 fits were not examined further. This trial was made after the results were seen and is
 not in the committed scripts.
 
+**1.6e-4 is the largest difference of the local FDR seen in simulated data, not a bound.** For 5000
+constructed p-values, 90% of them within about 0.1% of 0.001, a review found a difference of 0.018. With
+the last smoothing strength it was 3e-6. This check is not in the committed scripts either.
+
 ### The earlier runs, repeated
 
 All three scripts were run again in full: [`real-effects-rerun.json`](real-effects-rerun.json),
@@ -267,13 +282,37 @@ gave the same numbers in every digit.
 
 ## Where Surva stops
 
-One error remains in these simulations, "posterior weights support fewer surrogate directions than
-n_sv". It occurred only in `more_samples`, in 9 of 1400 data sets with 5 iterations and in 10 with
-50. In the four cases looked at, every feature seemed to depend on the group, so every feature got
-a weight of exactly zero and nothing was left to learn the surrogates from. R then continues with
-arbitrary directions. In the four data sets of the comparison with R (first 100), 64% to 70% of
-the unaffected features had p < 0.05 in R with 5 iterations. With 50 iterations two of the four
-recovered. Surva keeps the error, because such a result cannot be trusted.
+One error remains, "posterior weights support fewer surrogate directions than n_sv". In the
+simulations above it occurred only in `more_samples`, in 9 of 1400 data sets with 5 iterations and
+in 10 with 50.
+
+**The cause.** The share of features without a group effect is estimated from the p-values of the
+group that are 0.8 or more. If there is none, the estimate is zero. Every feature then counts as
+affected by the group and gets a weight of exactly zero, also features with a large p-value. Nothing is
+left to learn the surrogates from. This was so in all 9 fits with 5 iterations. R continues with
+arbitrary directions, from which a later iteration can recover.
+
+**A relation to the groups is not needed.** A strong hidden factor makes the p-values of all
+features move together, so by chance none may reach 0.8. With few features this is more likely. In a
+[further simulation](corrections-protocol.md#addition-a-changed-rule-small-data-sets-and-dispersions)
+the hidden factor was strong and unrelated to the groups
+([results](zero-weights-results.json)):
+
+| Features | Samples | Surva stopped, of 300 | R: at most 10% of unaffected features with p < 0.05 |
+| ---: | ---: | ---: | ---: |
+| 200 | 24 | 11 | 6 of 11 |
+| 200 | 96 | 7 | 5 of 7 |
+| 500 | 24 | 1 | 1 of 1 |
+| 1000 | 24 | 0 | |
+
+**R's result can be good or very bad there.** In the other 7 of these 19 data sets 12% to 92% of the
+unaffected features had p < 0.05. In the four data sets of `more_samples` that were compared with
+R (first 100) it was 64% to 70% with 5 iterations, and with 50 two of the four recovered. The result
+of R does not show which case it is. Surva therefore still stops, also where R's result would have
+been good, and the message names the cause. Whether a safe rule could replace this error is open.
+
+The same error has a second cause: no feature seems to depend on the surrogates. This stopped 3 of
+1000 data sets [without a hidden effect](false-positives.md), on which one surrogate was forced.
 
 ## Comparison with R
 
@@ -325,6 +364,8 @@ python reference/real_effects.py new-results.json        # about an hour; exits 
 python reference/real_effects_iterations.py new-file.json # no R needed
 python reference/real_effects_96.py new-96.json           # about 20 minutes; exits 1, see above
 python reference/negative_density.py new-density.json     # about 90 minutes; exits 1, see above
+python reference/negative_density.py constructed new-constructed.json # exits 1, see above
+python reference/zero_weights.py new-zero-weights.json    # a few minutes
 ```
 
 All but the second need Rscript with sva 3.60.0 on PATH.
