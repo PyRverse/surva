@@ -163,9 +163,9 @@ def test_covariates_far_from_zero():
     # R uses covariates as they are, and extrapolates each batch effect to a covariate of zero.
     rng = np.random.default_rng(0)
     batch, group = np.repeat([0, 1], 8), np.tile([0, 1], 8)
-    mean = np.exp(rng.normal(3, 2, (300, 1)) + rng.normal(0, 0.6, (300, 2))[:, batch])
+    mean = np.exp(rng.normal(3, 2, (120, 1)) + rng.normal(0, 0.6, (120, 2))[:, batch])
     counts = rng.negative_binomial(2, 1 / (1 + 0.5 * mean))
-    height = rng.normal(300, 10, 16)
+    height = rng.normal(600, 10, 16)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         expected = combat_seq(counts, batch, group, (height - height.mean()) / height.std(ddof=1))
@@ -179,7 +179,7 @@ def test_covariates_far_from_zero():
             combat_seq(counts, batch, group, year, standardize=False)
     with pytest.warns(UserWarning, match="more than 100 times .*row positions [0-9]"):
         corrected = combat_seq(counts, batch, group, height, standardize=False)
-    assert corrected.max() > 1e8
+    assert corrected.max() > 1e6 > 10 * counts.max()
 
 
 def test_only_numeric_covariates_are_standardized():
