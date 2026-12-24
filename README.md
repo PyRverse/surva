@@ -6,8 +6,7 @@ known batch effects (`combat`, `combat_seq`) and removes hidden effects from new
 (`fsva`). It needs only NumPy and SciPy, not R. The numbers are
 [compared with sva 3.60.0](https://github.com/PyRverse/surva/blob/main/docs/acceptance.md).
 
-This is version **0.2.0rc1**, a release candidate that is not yet released. Surva is an independent
-project. It is not made or endorsed by the authors of the R package.
+This is version **0.2.0rc1**, a release candidate. Surva is an independent project. It is not made or endorsed by the authors of the R package.
 
 ## What is missing
 
@@ -39,13 +38,13 @@ That result can be [good or very bad](https://github.com/PyRverse/surva/blob/mai
 
 ## Install
 
-Python 3.11 or newer is required. Until 0.2.0rc1 is released, install it from GitHub:
+Python 3.11 or newer is required:
 
 ```bash
-python -m pip install "surva @ git+https://github.com/PyRverse/surva"
+python -m pip install "surva==0.2.0rc1"
 ```
 
-The version on PyPI, 0.1.0rc2, has only `sva`, `svaseq`, `estimate_n_sv` and `f_pvalues`, and
+The older version, 0.1.0rc2, has only `sva`, `svaseq`, `estimate_n_sv` and `f_pvalues`, and
 reads tables by position.
 
 ## First example

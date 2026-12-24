@@ -1,6 +1,6 @@
 # Support matrix
 
-This matrix describes version 0.2.0rc1, which is [not yet released](release-0.2.0rc1.md).
+This matrix describes version 0.2.0rc1, with its [evidence](release-0.2.0rc1.md).
 “Needs 0.2.0rc1” marks what 0.1.0rc2 does not have. “Reference checked” means compared with sva
 3.60.0 in R 4.6.1, on committed synthetic examples unless a page is named. It does not mean
 universal parity or downstream biological calibration. See [validation](validation.md) for
