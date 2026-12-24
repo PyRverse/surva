@@ -1,7 +1,6 @@
 # Release record for 0.2.0rc1
 
-**Not yet released.** This page describes the state prepared for release. Nothing has been tagged
-or uploaded. The reference is sva 3.60.0 with edgeR 4.10.7 (Bioconductor 3.23) in R 4.6.1. One
+**Release candidate of 2026-12-23.** The reference is sva 3.60.0 with edgeR 4.10.7 (Bioconductor 3.23) in R 4.6.1. One
 constant of ComBat-seq is that of [edgeR 5.0.1](bioc-3.24.md#the-corrected-constant-in-edger-501),
 which corrected a mistake. `edger_4_10_7=True` gives the old one.
 
@@ -72,7 +71,7 @@ The [support page](support.md#known-limitations) describes each of them.
 
 **No independent statistician has reviewed this version.**
 
-## Before a release
+## Checks before the tag
 
 - CI passes on the release commit: tests, Ruff and both archives in clean environments.
 - The first README example runs from the built wheel.

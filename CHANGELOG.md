@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0rc1 (not yet released)
+## 0.2.0rc1 (2026-12-23)
 
 Known batches (ComBat, ComBat-seq), new samples (frozen SVA), labelled tables and faster fits. See
 the [release page](docs/release-0.2.0rc1.md).
